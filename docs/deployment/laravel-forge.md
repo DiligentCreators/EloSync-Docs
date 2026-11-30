@@ -101,6 +101,11 @@ APP_DEBUG=false
 APP_KEY=
 APP_URL=https://api.example.com
 FRONTEND_URL=https://app.example.com
+# Prefer explicit LB/CIDR list when known. Wildcard requires the edge proxy to overwrite X-Forwarded-*.
+TRUSTED_PROXIES=*
+# Optional Host / X-Forwarded-Host patterns beyond APP_URL subdomains (branded domains terminating here).
+# TRUSTED_HOSTS=^(.+\.)?example\.com$
+TELESCOPE_ENABLED=false
 CORS_ALLOWED_ORIGINS=https://app.example.com
 
 CACHE_STORE=redis

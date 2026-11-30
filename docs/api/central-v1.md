@@ -181,6 +181,7 @@ Also accepts `billing.manage` as an alternate permission.
 | GET | `/tenants/{tenant}/impersonation-sessions` | `impersonation.list` | Paginated history for the workspace; optional `search` on reason / admin |
 | POST | `/tenants/{tenant}/impersonate` | `impersonation.start` | Creates session; audits reason, IP, user-agent |
 | POST | `/impersonation/{impersonation}/end` | `impersonation.end` (or session owner) | Sets `ended_at`, `duration_seconds` |
+| POST | `/impersonation/{impersonation}/return` | Active tenant impersonation PAT | Ends session and returns a fresh `central_token` (no client-held admin resume bearer) |
 
 Start returns session metadata plus a short-lived `tenant_token` and `workspace` (`id`, `slug`, `domain`) for SPA shared-host hints. List responses never include tokens.
 

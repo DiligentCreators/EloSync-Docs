@@ -1,3 +1,9 @@
+## Security PR-4 — Hardening leftovers (2026-12-01)
+
+- **EloSync-Backend:** Impersonation resume is server-issued (`POST …/impersonation/{id}/return`, `POST …/user-impersonation/{id}/return`) so SPAs do not stash admin/actor bearers. User FormRequests authorize before unique email probes; staff/central emails remain platform-global unique (documented). List sort allowlists (`TenantUserService`, Leads, Products, Central users, …) reject invalid/sensitive columns with `422`. Reserved workspace slugs reuse/expand `short-links.reserved_slugs` on register/create/update. Production `TrustHosts` + `TRUSTED_PROXIES` / `TRUSTED_HOSTS`; portal `portal.user` tenant bind middleware. `LeadPolicy` delete/restore/forceDelete match assignee visibility. Postmark webhook compare is constant-time; Telescope defaults off outside local. CSP remains deferred (SPA + third-party surface). Pest: `ImpersonationReturnTest`, `SortAllowlistTest`, `ReservedWorkspaceSlugTest`, `AuthBeforeValidationTest`, `LeadPolicyDeleteScopeTest`, `PortalTenantBindTest`.
+- **EloSync-Frontend:** Impersonation begin clears Central/actor bearers; End calls return endpoints and applies issued tokens (no `resumeToken` in `sessionStorage`).
+- **EloSync-Docs:** Authentication / deployment proxy notes + this changelog. CSP gap noted until a dedicated SPA header pass.
+
 ## Security PR-3 — Tokens + email (2026-12-01)
 
 - **EloSync-Backend:** Portal Sanctum tokens always get `expires_at` from workspace/Central `session_lifetime_minutes` (clamped 1–43200). Tenant `session_lifetime_minutes` rejects `0` (never-expire deprecated); migration/clamp normalizes legacy zeros to `120`. Integration API tokens mint with scoped abilities and are blocked from users/roles/impersonate/developers; password change / role change / suspend revoke them. Profile email change requires `current_password`, clears `email_verified_at`, and sends verification. Profile password change always revokes other sessions + integration tokens (client flag ignored). 2FA confirm/disable also revokes other sessions + integration tokens. Impersonation `resumeToken` deferred to PR-4. Pest: `PortalTokenExpiryTest`, `DeveloperApiTokenSecurityTest`, `ProfileSecurityHardeningTest`.
@@ -16,7 +22,6 @@
 - **EloSync-Docs:** Central API + Meta App Setup permission notes; customer-portal / projects API sanitize notes; this changelog.
 - **Ops:** Rotate Meta Lead Ads app secret + webhook verify token after deploy.
 - **Deferred (PR-4):** SPA/API `Content-Security-Policy` — not small/safe in this PR (Vite, third-party scripts, hosting).
-
 
 ## Lemon Squeezy Marketplace checkout redirect (2026-11-09)
 

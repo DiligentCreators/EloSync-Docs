@@ -160,10 +160,12 @@ Login and registration issue tokens through `TenantAuthBootstrapService::issueAc
 
 Central administrators with `impersonation.start` impersonate a workspace owner via `POST /api/central/v1/tenants/{tenant}/impersonate` (required `reason`, 5–1000 chars). The SPA:
 
-1. Stashes the active Central Sanctum token as **`resumeToken`** in `sessionStorage` (via `impersonationStorage`) before swapping to the short-lived tenant bearer returned by the start response.
+1. Clears the Central admin bearer from browser storage (do **not** stash it as `resumeToken`) and swaps to the short-lived tenant bearer from the start response.
 2. Clears any prior `dc_saas_tenant_domain` hint and sets it from the start response `workspace.domain` / `workspace.slug` so subsequent tenant calls target the impersonated workspace.
-3. Ends the session with `POST /api/central/v1/impersonation/{id}/end`, passing **`skipSessionExpiry: true`** on the axios request so a transient 401 during token handoff does not clear the stashed Central session before `endImpersonation()` restores `resumeToken`.
-3. Restores the Central admin context from `resumeToken` even when the end API fails (local cleanup + redirect to `/central/dashboard`).
+3. Ends with `POST /api/central/v1/impersonation/{id}/return` authenticated by the active tenant impersonation PAT (not the Central admin bearer). The response includes a fresh `central_token`.
+4. Applies `central_token` locally and redirects to `/central/dashboard`. If return fails, impersonation state is cleared and the admin must sign in again.
+
+`POST /api/central/v1/impersonation/{id}/end` remains for Central-authenticated operators ending a session without issuing a resume token.
 
 History and audit surfaces (tenant details tabs):
 
@@ -178,7 +180,17 @@ See [Central API v1 — Impersonation](/api/central-v1#impersonation) and [Admin
 
 ### Tenant user impersonation
 
-Workspace owners (permission `users.impersonate`) can start a same-workspace session as another non-owner user via `POST /api/tenant/v1/users/{user}/impersonate`. The SPA stashes the actor Sanctum token, swaps to the returned `target_token`, and restores the actor on `POST /api/tenant/v1/user-impersonation/{id}/end`. Nested impersonation is blocked when the active bearer token name is `impersonation` or `user-impersonation`. Owner targets are always refused. Admin password reset revokes the target’s tokens. Role grant/clone/assign and privileged email changes follow the [privilege ceiling](/api/tenant-v1-users#privilege-ceiling-roles--users). See [Tenant Users API](/api/tenant-v1-users#user-impersonation-login-as-user).
+Workspace owners (permission `users.impersonate`) can start a same-workspace session as another non-owner user via `POST /api/tenant/v1/users/{user}/impersonate`. The SPA swaps to the returned `target_token` without stashing the actor bearer, then restores via `POST /api/tenant/v1/user-impersonation/{id}/return` (returns `actor_token`). Nested impersonation is blocked when the active bearer token name is `impersonation` or `user-impersonation`. Owner targets are always refused. Admin password reset revokes the target’s tokens. Role grant/clone/assign and privileged email changes follow the [privilege ceiling](/api/tenant-v1-users#privilege-ceiling-roles--users). See [Tenant Users API](/api/tenant-v1-users#user-impersonation-login-as-user).
+
+## Content-Security-Policy (remaining gap)
+
+Portal/project HTML is sanitized (Security PR-1). A strict browser CSP (`script-src 'self'`, etc.) is still **deferred**: the SPA, Vite, passkeys, and third-party embeds need a dedicated header pass (CDN/Nginx + SPA meta) rather than a small API-only header. Track as a follow-up; do not claim CSP is enforced yet.
+
+## Email uniqueness (enumeration note)
+
+- **Tenant staff (`users.email` / `users.username`)** and **Central admins (`central_users.email`)** are **platform-global unique** (login resolution by email). Unique rules are intentionally not tenant-scoped.
+- User create/update FormRequests **authorize before** unique validation so unauthorized callers get `403` instead of a `422` unique probe.
+- Public workspace registration still validates owner email uniqueness globally.
 
 ## Token ↔ workspace binding
 
