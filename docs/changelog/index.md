@@ -1,3 +1,11 @@
+## Security PR-1 — Meta Lead Ads authz + portal project XSS (2026-12-01)
+
+- **EloSync-Backend:** Central `MetaLeadAdsSettingsController` now `Gate::authorize`s `SystemSetting` viewAny/update (same as WhatsApp Cloud). Low-privilege Central users get `403`. Project descriptions sanitized with `DocumentHtmlSanitizer` on create/update; portal project resource re-sanitizes for legacy rows. Catalog **projects 1.10.0 → 1.10.1**. Pest: `MetaLeadAdsSettingsAuthorizationTest`, project + portal description sanitize cases.
+- **EloSync-Frontend:** Portal project overview renders via `RichTextHtml` (DOMPurify) instead of raw `dangerouslySetInnerHTML`.
+- **EloSync-Docs:** Central API + Meta App Setup permission notes; customer-portal / projects API sanitize notes; this changelog.
+- **Ops:** Rotate Meta Lead Ads app secret + webhook verify token after deploy.
+- **Deferred (PR-4):** SPA/API `Content-Security-Policy` — not small/safe in this PR (Vite, third-party scripts, hosting).
+
 ## Lemon Squeezy Marketplace checkout redirect (2026-11-09)
 
 - **EloSync-Backend:** Billable Marketplace Subscribe with Lemon Squeezy as default always stays **Pending** until the payment webhook, returns a real Lemon Squeezy checkout URL, and requires Variant product mapping even if `capabilities` were incomplete. Settings → Default payment gateway now syncs `payment_gateways.is_default` (so choosing LS no longer silently settles via Manual). Migrate-only upsert for `payment_gateways.code=lemonsqueezy` (idempotent; does not clobber credentials / is_default / is_active).

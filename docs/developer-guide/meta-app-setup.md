@@ -138,7 +138,7 @@ META_GRAPH_VERSION=v21.0
 
 ### 2. Save credentials via Central API
 
-Authenticated Central admin:
+Authenticated Central user with **`system-settings.list`** (GET) / **`system-settings.update`** (PUT) — same Gate as WhatsApp Cloud settings. Low-privilege Central users receive `403`.
 
 ```http
 PUT /api/central/v1/integrations/meta-lead-ads
@@ -158,6 +158,8 @@ Confirm with `GET /api/central/v1/integrations/meta-lead-ads`:
 - `configured` = `true`
 - `oauth_redirect_uri` = `https://{api}/api/oauth/leads/meta/callback`
 - `webhook_url` = `https://{api}/webhooks/leads/meta`
+
+**Ops:** After deploying the Meta settings authorization fix, rotate the Meta app secret and webhook verify token in Meta Developer + Central (assume prior exposure if any low-privilege Central account existed).
 
 ### 3. Queue worker
 
