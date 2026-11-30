@@ -26,7 +26,7 @@ Also see Central [settings.md](/user-guide/central-settings-overview) for platfo
 | Group | Fields |
 |-------|--------|
 | **General** | Workspace Name, Application Name (optional override), Company Name, Timezone (single clock for reminders, dues, meetings, attendance), Locale, Currency |
-| **Security** | Session timeout (minutes); `0` / Never timeout keeps users signed in until they sign out |
+| **Security** | Session timeout (minutes, 1–43200); never-expire is deprecated |
 | **Branding** | Support email + invoice company profile (always). Logo, favicon, button color, and auth page images **require Branded** — otherwise Central defaults apply |
 | **Mail** | SMTP host/port/user/password/encryption, From name/address |
 | **Developers** | API tokens and outbound event webhooks (`settings.manage_developers`) |

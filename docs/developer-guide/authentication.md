@@ -72,7 +72,7 @@ Tenant routes also run `tenancy` + `tenant.available`. Workspace resolution pref
 
 When a Bearer token is present, that token's workspace wins even if `X-Tenant-Domain` points at another tenant (shared-host SPA + Central impersonation). The SPA also omits `X-Tenant-Domain` whenever a Bearer is attached. A true missing-workspace case with no Bearer still returns **400** with `code: workspace_required`; the SPA treats that as session expiry on authenticated API calls (not `skipAuth`) so idle token-clear races hard-redirect to login instead of toasting.
 
-Tenant token TTL comes from the workspace `session_lifetime_minutes` setting (`0` = non-expiring token), falling back to Central when unset. Remember-me still extends a positive TTL to at least 30 days.
+Tenant and Customer Portal token TTL come from the workspace `session_lifetime_minutes` setting (`1`–`43200`; never-expire `0` is rejected and legacy zeros migrate/clamp to `120`), falling back to Central when unset. Remember-me still extends a positive TTL to at least 30 days.
 
 The tenant SPA always stores the bearer token in **`localStorage`** (`dc_saas_token_tenant`) so new browser tabs share the same session. **Keep me signed in for 30 days** only affects the `remember` flag sent at login (server TTL). Central tokens still use `localStorage` when remember-me is checked and `sessionStorage` otherwise. Legacy tenant tokens found only in `sessionStorage` are promoted to `localStorage` on read.
 
@@ -128,7 +128,11 @@ Profile **Security** tab (tenant + Central) exposes password change, TOTP two-fa
 | Passkeys (manage) | `GET/POST/DELETE /api/tenant/v1/me/passkeys*` | same under `/api/central/v1` |
 | Passkeys (login) | `GET/POST /api/tenant/v1/auth/passkeys/login*` | `GET/POST /api/central/v1/auth/passkeys/login*` |
 
-**Sessions** — Sanctum `personal_access_tokens` with `token_type = session`; metadata columns `ip_address`, `user_agent`, `last_active_at`. Integration and impersonation tokens are excluded from listings. Password change revokes other sessions by default (`revoke_other_sessions`, default `true`). `session.last_active` middleware throttles `last_active_at` updates on `/me/*`.
+**Sessions** — Sanctum `personal_access_tokens` with `token_type = session`; metadata columns `ip_address`, `user_agent`, `last_active_at`. Integration and impersonation tokens are excluded from listings. Profile password change **always** revokes other sessions and integration API tokens (client `revoke_other_sessions` is ignored). Confirming or disabling 2FA also revokes other sessions + integration tokens. Profile email change requires `current_password`, clears `email_verified_at`, and sends a verification email. `session.last_active` middleware throttles `last_active_at` updates on `/me/*`.
+
+**Integration API tokens** — Created with scoped Sanctum abilities (`integration`, not `*`). Middleware `deny.integration` blocks users/roles/impersonation/developers routes (`403` `integration_token_forbidden`). Tokens are revoked on profile password change, role change, admin password reset, and suspend.
+
+**Deferred (Security PR-4)** — Impersonation `resumeToken` remains client-held in SPA storage; move to a server-side resume session when hardening leftovers land.
 
 **Two-factor** — Fortify `TwoFactorAuthenticatable` on `User` and `CentralUser` (headless API only; Fortify web routes are not mounted). Password login returns `{ two_factor_required: true, challenge_token }` when TOTP is confirmed; `POST /auth/two-factor/challenge` issues the normal login payload. On tenant APIs, tenancy may be resolved from the challenge token’s stored `tenant_id` (same as email-based login) so shared SPAs do not need a workspace header on the challenge step.
 
