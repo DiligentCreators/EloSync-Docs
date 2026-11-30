@@ -1,3 +1,8 @@
+## Security PR-2 — Privilege ceiling (2026-12-01)
+
+- **EloSync-Backend:** Tenant role permission grants are capped to permissions the actor already holds (workspace Owner / `superadmin` exempt). Cloning protected roles is forbidden; reserved clone names (e.g. `superadmin`) are rejected; clone also refuses sources whose permissions exceed the actor. Role assignment rejects roles that outrank the actor while keeping API blocks on assigning Owner. User email changes are denied when the target outranks the actor; admin password reset always revokes the target’s Sanctum tokens and writes `tenant_user_password_reset` audit. Impersonation remains non-Owner. Pest: `PrivilegeCeilingTest`, `UserTakeoverMitigationTest`.
+- **EloSync-Docs:** Tenant Users API + Tenant RBAC / authentication notes for the privilege ceiling.
+
 ## Security PR-1 — Meta Lead Ads authz + portal project XSS (2026-12-01)
 
 - **EloSync-Backend:** Central `MetaLeadAdsSettingsController` now `Gate::authorize`s `SystemSetting` viewAny/update (same as WhatsApp Cloud). Low-privilege Central users get `403`. Project descriptions sanitized with `DocumentHtmlSanitizer` on create/update; portal project resource re-sanitizes for legacy rows. Catalog **projects 1.10.0 → 1.10.1**. Pest: `MetaLeadAdsSettingsAuthorizationTest`, project + portal description sanitize cases.
