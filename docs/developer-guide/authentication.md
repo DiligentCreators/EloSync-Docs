@@ -72,7 +72,7 @@ Tenant routes also run `tenancy` + `tenant.available`. Workspace resolution pref
 
 When a Bearer token is present, that token's workspace wins even if `X-Tenant-Domain` points at another tenant (shared-host SPA + Central impersonation). The SPA also omits `X-Tenant-Domain` whenever a Bearer is attached. A true missing-workspace case with no Bearer still returns **400** with `code: workspace_required`; the SPA treats that as session expiry on authenticated API calls (not `skipAuth`) so idle token-clear races hard-redirect to login instead of toasting.
 
-Tenant token TTL comes from the workspace `session_lifetime_minutes` setting (`0` = non-expiring token), falling back to Central when unset. Remember-me still extends a positive TTL to at least 30 days.
+Tenant and Customer Portal token TTL come from the workspace `session_lifetime_minutes` setting (`1`–`43200`; never-expire `0` is rejected and legacy zeros migrate/clamp to `120`), falling back to Central when unset. Remember-me still extends a positive TTL to at least 30 days.
 
 The tenant SPA always stores the bearer token in **`localStorage`** (`dc_saas_token_tenant`) so new browser tabs share the same session. **Keep me signed in for 30 days** only affects the `remember` flag sent at login (server TTL). Central tokens still use `localStorage` when remember-me is checked and `sessionStorage` otherwise. Legacy tenant tokens found only in `sessionStorage` are promoted to `localStorage` on read.
 
@@ -128,7 +128,11 @@ Profile **Security** tab (tenant + Central) exposes password change, TOTP two-fa
 | Passkeys (manage) | `GET/POST/DELETE /api/tenant/v1/me/passkeys*` | same under `/api/central/v1` |
 | Passkeys (login) | `GET/POST /api/tenant/v1/auth/passkeys/login*` | `GET/POST /api/central/v1/auth/passkeys/login*` |
 
-**Sessions** — Sanctum `personal_access_tokens` with `token_type = session`; metadata columns `ip_address`, `user_agent`, `last_active_at`. Integration and impersonation tokens are excluded from listings. Password change revokes other sessions by default (`revoke_other_sessions`, default `true`). `session.last_active` middleware throttles `last_active_at` updates on `/me/*`.
+**Sessions** — Sanctum `personal_access_tokens` with `token_type = session`; metadata columns `ip_address`, `user_agent`, `last_active_at`. Integration and impersonation tokens are excluded from listings. Profile password change **always** revokes other sessions and integration API tokens (client `revoke_other_sessions` is ignored). Confirming or disabling 2FA also revokes other sessions + integration tokens. Profile email change requires `current_password`, clears `email_verified_at`, and sends a verification email. `session.last_active` middleware throttles `last_active_at` updates on `/me/*`.
+
+**Integration API tokens** — Created with scoped Sanctum abilities (`integration`, not `*`). Middleware `deny.integration` blocks users/roles/impersonation/developers routes (`403` `integration_token_forbidden`). Tokens are revoked on profile password change, role change, admin password reset, and suspend.
+
+**Deferred (Security PR-4)** — Impersonation `resumeToken` remains client-held in SPA storage; move to a server-side resume session when hardening leftovers land.
 
 **Two-factor** — Fortify `TwoFactorAuthenticatable` on `User` and `CentralUser` (headless API only; Fortify web routes are not mounted). Password login returns `{ two_factor_required: true, challenge_token }` when TOTP is confirmed; `POST /auth/two-factor/challenge` issues the normal login payload. On tenant APIs, tenancy may be resolved from the challenge token’s stored `tenant_id` (same as email-based login) so shared SPAs do not need a workspace header on the challenge step.
 
@@ -156,10 +160,12 @@ Login and registration issue tokens through `TenantAuthBootstrapService::issueAc
 
 Central administrators with `impersonation.start` impersonate a workspace owner via `POST /api/central/v1/tenants/{tenant}/impersonate` (required `reason`, 5–1000 chars). The SPA:
 
-1. Stashes the active Central Sanctum token as **`resumeToken`** in `sessionStorage` (via `impersonationStorage`) before swapping to the short-lived tenant bearer returned by the start response.
+1. Clears the Central admin bearer from browser storage (do **not** stash it as `resumeToken`) and swaps to the short-lived tenant bearer from the start response.
 2. Clears any prior `dc_saas_tenant_domain` hint and sets it from the start response `workspace.domain` / `workspace.slug` so subsequent tenant calls target the impersonated workspace.
-3. Ends the session with `POST /api/central/v1/impersonation/{id}/end`, passing **`skipSessionExpiry: true`** on the axios request so a transient 401 during token handoff does not clear the stashed Central session before `endImpersonation()` restores `resumeToken`.
-3. Restores the Central admin context from `resumeToken` even when the end API fails (local cleanup + redirect to `/central/dashboard`).
+3. Ends with `POST /api/central/v1/impersonation/{id}/return` authenticated by the active tenant impersonation PAT (not the Central admin bearer). The response includes a fresh `central_token`.
+4. Applies `central_token` locally and redirects to `/central/dashboard`. If return fails, impersonation state is cleared and the admin must sign in again.
+
+`POST /api/central/v1/impersonation/{id}/end` remains for Central-authenticated operators ending a session without issuing a resume token.
 
 History and audit surfaces (tenant details tabs):
 
@@ -174,7 +180,17 @@ See [Central API v1 — Impersonation](/api/central-v1#impersonation) and [Admin
 
 ### Tenant user impersonation
 
-Workspace owners (permission `users.impersonate`) can start a same-workspace session as another non-owner user via `POST /api/tenant/v1/users/{user}/impersonate`. The SPA stashes the actor Sanctum token, swaps to the returned `target_token`, and restores the actor on `POST /api/tenant/v1/user-impersonation/{id}/end`. Nested impersonation is blocked when the active bearer token name is `impersonation` or `user-impersonation`. See [Tenant Users API](/api/tenant-v1-users#user-impersonation-login-as-user).
+Workspace owners (permission `users.impersonate`) can start a same-workspace session as another non-owner user via `POST /api/tenant/v1/users/{user}/impersonate`. The SPA swaps to the returned `target_token` without stashing the actor bearer, then restores via `POST /api/tenant/v1/user-impersonation/{id}/return` (returns `actor_token`). Nested impersonation is blocked when the active bearer token name is `impersonation` or `user-impersonation`. Owner targets are always refused. Admin password reset revokes the target’s tokens. Role grant/clone/assign and privileged email changes follow the [privilege ceiling](/api/tenant-v1-users#privilege-ceiling-roles--users). See [Tenant Users API](/api/tenant-v1-users#user-impersonation-login-as-user).
+
+## Content-Security-Policy (remaining gap)
+
+Portal/project HTML is sanitized (Security PR-1). A strict browser CSP (`script-src 'self'`, etc.) is still **deferred**: the SPA, Vite, passkeys, and third-party embeds need a dedicated header pass (CDN/Nginx + SPA meta) rather than a small API-only header. Track as a follow-up; do not claim CSP is enforced yet.
+
+## Email uniqueness (enumeration note)
+
+- **Tenant staff (`users.email` / `users.username`)** and **Central admins (`central_users.email`)** are **platform-global unique** (login resolution by email). Unique rules are intentionally not tenant-scoped.
+- User create/update FormRequests **authorize before** unique validation so unauthorized callers get `403` instead of a `422` unique probe.
+- Public workspace registration still validates owner email uniqueness globally.
 
 ## Token ↔ workspace binding
 

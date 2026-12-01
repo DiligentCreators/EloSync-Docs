@@ -1,3 +1,28 @@
+## Security PR-4 — Hardening leftovers (2026-12-01)
+
+- **EloSync-Backend:** Impersonation resume is server-issued (`POST …/impersonation/{id}/return`, `POST …/user-impersonation/{id}/return`) so SPAs do not stash admin/actor bearers. User FormRequests authorize before unique email probes; staff/central emails remain platform-global unique (documented). List sort allowlists (`TenantUserService`, Leads, Products, Central users, …) reject invalid/sensitive columns with `422`. Reserved workspace slugs reuse/expand `short-links.reserved_slugs` on register/create/update. Production `TrustHosts` + `TRUSTED_PROXIES` / `TRUSTED_HOSTS`; portal `portal.user` tenant bind middleware. `LeadPolicy` delete/restore/forceDelete match assignee visibility. Postmark webhook compare is constant-time; Telescope defaults off outside local. CSP remains deferred (SPA + third-party surface). Pest: `ImpersonationReturnTest`, `SortAllowlistTest`, `ReservedWorkspaceSlugTest`, `AuthBeforeValidationTest`, `LeadPolicyDeleteScopeTest`, `PortalTenantBindTest`.
+- **EloSync-Frontend:** Impersonation begin clears Central/actor bearers; End calls return endpoints and applies issued tokens (no `resumeToken` in `sessionStorage`).
+- **EloSync-Docs:** Authentication / deployment proxy notes + this changelog. CSP gap noted until a dedicated SPA header pass.
+
+## Security PR-3 — Tokens + email (2026-12-01)
+
+- **EloSync-Backend:** Portal Sanctum tokens always get `expires_at` from workspace/Central `session_lifetime_minutes` (clamped 1–43200). Tenant `session_lifetime_minutes` rejects `0` (never-expire deprecated); migration/clamp normalizes legacy zeros to `120`. Integration API tokens mint with scoped abilities and are blocked from users/roles/impersonate/developers; password change / role change / suspend revoke them. Profile email change requires `current_password`, clears `email_verified_at`, and sends verification. Profile password change always revokes other sessions + integration tokens (client flag ignored). 2FA confirm/disable also revokes other sessions + integration tokens. Impersonation `resumeToken` deferred to PR-4. Pest: `PortalTokenExpiryTest`, `DeveloperApiTokenSecurityTest`, `ProfileSecurityHardeningTest`.
+- **EloSync-Frontend:** Removed never-timeout toggle; session lifetime min 1. Profile email change asks for current password; password change UI always signs out other devices.
+- **EloSync-Docs:** Authentication / tenant settings / developers API + this changelog. Notes PR-4 deferral for server-side impersonation resume.
+
+## Security PR-2 — Privilege ceiling (2026-12-01)
+
+- **EloSync-Backend:** Tenant role permission grants are capped to permissions the actor already holds (workspace Owner / `superadmin` exempt). Cloning protected roles is forbidden; reserved clone names (e.g. `superadmin`) are rejected; clone also refuses sources whose permissions exceed the actor. Role assignment rejects roles that outrank the actor while keeping API blocks on assigning Owner. User email changes are denied when the target outranks the actor; admin password reset always revokes the target’s Sanctum tokens and writes `tenant_user_password_reset` audit. Impersonation remains non-Owner. Pest: `PrivilegeCeilingTest`, `UserTakeoverMitigationTest`.
+- **EloSync-Docs:** Tenant Users API + Tenant RBAC / authentication notes for the privilege ceiling.
+
+## Security PR-1 — Meta Lead Ads authz + portal project XSS (2026-12-01)
+
+- **EloSync-Backend:** Central `MetaLeadAdsSettingsController` now `Gate::authorize`s `SystemSetting` viewAny/update (same as WhatsApp Cloud). Low-privilege Central users get `403`. Project descriptions sanitized with `DocumentHtmlSanitizer` on create/update; portal project resource re-sanitizes for legacy rows. Catalog **projects 1.10.0 → 1.10.1**. Pest: `MetaLeadAdsSettingsAuthorizationTest`, project + portal description sanitize cases.
+- **EloSync-Frontend:** Portal project overview renders via `RichTextHtml` (DOMPurify) instead of raw `dangerouslySetInnerHTML`.
+- **EloSync-Docs:** Central API + Meta App Setup permission notes; customer-portal / projects API sanitize notes; this changelog.
+- **Ops:** Rotate Meta Lead Ads app secret + webhook verify token after deploy.
+- **Deferred (PR-4):** SPA/API `Content-Security-Policy` — not small/safe in this PR (Vite, third-party scripts, hosting).
+
 ## FBR Invoicing Batch 4 docs (2026-11-15)
 
 - **EloSync-Docs:** User / developer / invoices API notes for Batch 4: invoice number year/month prefix (Settings → General → Document number prefixes; FBR-only switches; counter restarts per year/month in workspace TZ); FBR invoice PDF (**SALES TAX INVOICE**, draft watermark before submit, IRN/QR/**Verified by FBR** text badge after; `fbrPdf` / `:fbr` cache); bulk **Send N to FBR** on Invoices (max 25; `POST …/fbr-invoicing/invoices/bulk-submit`, permission `fbr-invoicing.submit`, per-item submitted/failed/skipped). Staff role gains `accounting.export`.
@@ -38,7 +63,6 @@
 - **EloSync-Backend:** Free Marketplace module `fbr-invoicing` (hard deps **invoices** + **products**; optional companies/contacts). Central shared `fbr_hs_uoms` / `fbr_registration_scenarios`; tenant encrypted credentials; `product_fbr_profiles`; invoice validate→submit with FBR number + submission audit; Artisan `fbr:sync-hs-uom` / `fbr:sync-scenarios`; Central catalog API. Pest: `FbrInvoicingModuleTest`.
 - **EloSync-Frontend:** Billing → FBR Invoicing credentials page; invoice Validate/Submit actions; company FBR buyer fields when entitled; Playwright smoke `test:e2e:fbr-invoicing`.
 - **EloSync-Docs:** User / developer / deployment guides + module-dependencies. No historical client importer (manual pilot onboarding).
-
 ## Lemon Squeezy Marketplace checkout redirect (2026-11-09)
 
 - **EloSync-Backend:** Billable Marketplace Subscribe with Lemon Squeezy as default always stays **Pending** until the payment webhook, returns a real Lemon Squeezy checkout URL, and requires Variant product mapping even if `capabilities` were incomplete. Settings → Default payment gateway now syncs `payment_gateways.is_default` (so choosing LS no longer silently settles via Manual). Migrate-only upsert for `payment_gateways.code=lemonsqueezy` (idempotent; does not clobber credentials / is_default / is_active).

@@ -36,7 +36,7 @@ Attendance group keys (system defaults when unset): `office_start_time` (`09:00`
 
 `meetings_default_provider` is `none` \| `google_meet` \| `zoom` (default `none`) under the `general` group. It preselects the Meetings schedule form; OAuth connections remain on Meetings → Integrations.
 
-`session_lifetime_minutes` is an integer under the `security` group (`0`–`43200`). `0` means never expire: public bootstrap exposes it, SPA idle logout is skipped, and `TenantAuthBootstrapService::issueAccessToken()` creates a Sanctum token with `expires_at = null`. When unset, resolution falls back to Central `session_lifetime_minutes`.
+`session_lifetime_minutes` is an integer under the `security` group (`1`–`43200`). Never-expire (`0`) is **deprecated and rejected** on write; legacy `0` rows migrate/clamp to `120`. Public bootstrap exposes the resolved positive lifetime; SPA idle logout and Sanctum `expires_at` always use that value. When unset, resolution falls back to Central `session_lifetime_minutes`.
 
 Leads group keys (Settings → Leads when Leads is installed; system defaults when unset):
 
