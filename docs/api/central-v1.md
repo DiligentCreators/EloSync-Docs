@@ -212,6 +212,10 @@ Tenant **Audit Logs** (`GET /tenants/{tenant}/audit-logs`, `tenants.read`) inclu
 | PUT | `/system-settings` | `{ "settings": { "key": value } }` — per-key validation; may include `mail_webhook_events` / `mail_webhook_secret` |
 | POST | `/system-settings/test-mail` | `{ "email": "…" }` — sends test mail using runtime SMTP config |
 | POST | `/system-settings/branding/{asset}` | Multipart `file` upload. Assets: `logo`, `favicon`, `auth-image-login`, `auth-image-register`, `auth-image-forgot-password`, `auth-image-reset-password`, `auth-image-email-verify` |
+| GET | `/integrations/meta-lead-ads` | Platform Meta Lead Ads credentials summary (secrets masked). Requires `system-settings.list` (`Gate::authorize` on `SystemSetting`, same as WhatsApp Cloud). |
+| PUT | `/integrations/meta-lead-ads` | Update Meta Lead Ads App ID / secret / webhook verify token / Graph version. Requires `system-settings.update`. |
+| GET | `/integrations/whatsapp-cloud` | Platform WhatsApp Cloud credentials summary. Requires `system-settings.list`. |
+| PUT | `/integrations/whatsapp-cloud` | Update WhatsApp Cloud credentials. Requires `system-settings.update`. |
 | GET | `/email-logs` | Paginated delivery logs (`has_body`; bodies omitted) |
 | GET | `/email-logs/{uuid}` | Log detail including `body_html` / `body_text` |
 | POST | `/email-logs/{uuid}/resend` | Resend from stored body (`email-logs.resend`, throttle 6/min) |
