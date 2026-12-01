@@ -29,6 +29,8 @@ Tenant customer-billing module on the frozen platform — the second Phase 3 (Bi
 - Trash filtering plus **Restore** and **Delete permanently**
 - Module licensing (`module:payments`) + Spatie permissions — **free Marketplace opt-in** (Billing category), **requires Invoices**; optional soft dep on Accounting
 - Audit + activity logging; assignment notification
+- Tenant online capture via Customer Portal (**1.6.0**; multi-gateway in Payment Gateways **1.0.0**) — install the free [Payment Gateways](/user-guide/tenant-payment-gateways) module (requires Payments) and Customer Portal; unpaid invoices with a balance show **Pay now** for every ready workspace gateway (Stripe, Creem, or Kelviq). One ready gateway → **Pay now**; several → pick a provider, then **Pay now**. Successful checkout posts a gateway payment and applies it to the invoice. See [Payments — User Guide](/user-guide/payments#online-payments-customer-portal)
+- Live Stripe refunds of those card payments (**1.7.0**) — on a posted Stripe payment, **Refund via Stripe** sends the amount back to the card (partial or full, up to the refundable balance) and records the same ledger refund, invoice reversals, and accounting entry as a manual refund. Cash, bank, cheque, and other methods keep **Record refund** (ledger only). A refund created in the Stripe Dashboard is recorded once when `refund.created` arrives. See [Payments — User Guide](/user-guide/payments#online-payments-customer-portal)
 
 ## Permissions
 
@@ -38,10 +40,8 @@ Enable Payments from Marketplace (free) — **Invoices must already be installed
 
 ## Related modules
 
-**Required:** [Invoices](/user-guide/invoices-overview) — Payments cannot be installed or record allocations without it. **Optional:** Contacts and Companies (customer pickers only appear/validate when entitled); [Accounting](/user-guide/accounting-overview) for deposit accounts + auto-journals. See [Module Dependencies](/architecture/module-dependencies).
+**Required:** [Invoices](/user-guide/invoices-overview) — Payments cannot be installed or record allocations without it. **Optional:** Contacts and Companies (customer pickers only appear/validate when entitled); [Accounting](/user-guide/accounting-overview) for deposit accounts + auto-journals; the free [Payment Gateways](/user-guide/tenant-payment-gateways) module (requires Payments) plus [Customer Portal](/user-guide/customer-portal) for **Pay now**. See [Module Dependencies](/architecture/module-dependencies).
 
 ## Explicitly deferred
 
-- Partial refunds of a posted payment (today, voiding reverses the full allocation set)
-- Tenant Stripe online capture via Customer Portal (**1.6.0**) and live Stripe refunds of those card payments (**1.7.0**). Cash, bank, and cheque refunds stay ledger-only.
 - Multi-currency conversion

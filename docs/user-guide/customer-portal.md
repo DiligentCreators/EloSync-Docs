@@ -24,7 +24,7 @@ After login, the portal shell shows sections only when the related workspace mod
 | Section | Module | Actions |
 |---------|--------|---------|
 | Projects | `projects` (+ `tasks` for task list) | List/view shared projects, customer-visible tasks, milestones, timeline |
-| Invoices | `invoices` | List, view, download PDF |
+| Invoices | `invoices` | List, view, download PDF, Pay now (when a workspace gateway is ready) |
 | Payments | `payments` | List, view, download receipt PDF |
 | Quotations | `quotations` | List, view, PDF, get accept link |
 | Contracts | `contracts` | List, view, PDF, get accept link |
@@ -46,9 +46,14 @@ One-shot e-sign pages (`/#/accept/quotations|contracts/...`) still work without 
 - Portal users never receive `invoices.view` or other staff permissions.
 - Disabling a portal account blocks login without deleting the Contact.
 
-## Online invoice payment (1.4.0)
+## Online invoice payment
 
-When the workspace has **Payments** entitled and Stripe configured (**Payments → Stripe**, sandbox or live), unpaid invoices with a balance show **Pay now**. Stripe Checkout opens in the browser; after success you return to the invoice and the payment appears once the webhook posts it.
+Install the free **[Payment Gateways](/user-guide/tenant-payment-gateways)** module (it requires **Payments**), then connect Stripe, Creem, and/or Kelviq under **Billing → Payment Gateways**. When at least one gateway is ready, unpaid invoices with a balance show **Pay now** in the Customer Portal.
+
+- One ready gateway → **Pay now**
+- Several ready gateways → pick a provider, then **Pay now**
+
+Checkout opens in the browser; after success you return to the invoice and the payment appears once the webhook posts it. The Payments list **Method** shows the provider name (Stripe, Creem, or Kelviq). Setup, webhooks, and Stripe minimum-charge behavior are in [Payment Gateways (workspace)](/user-guide/tenant-payment-gateways).
 
 ## Deferred
 
