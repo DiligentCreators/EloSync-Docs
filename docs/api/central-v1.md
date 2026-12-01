@@ -25,10 +25,10 @@ Paginated list endpoints populate `meta` (`current_page`, `last_page`, `per_page
 | POST | `/auth/forgot-password` | |
 | POST | `/auth/reset-password` | Body: `email`, `token`, `password`, `password_confirmation` |
 | GET | `/me` | Current user + roles/permissions (+ `avatar_url`) |
-| POST | `/me` | Update profile (`name`, `email`) |
+| POST | `/me` | Update profile (`name`, `email`). Email change requires `current_password`, clears verification, sends verify mail. |
 | POST | `/me/avatar` | Upload profile picture (`multipart/form-data` field `file`; jpg/png/webp, max 2 MB) |
 | DELETE | `/me/avatar` | Remove profile picture |
-| POST | `/me/change-password` | Body: `old_password`, `password`, `password_confirmation`, optional `revoke_other_sessions` (default `true`). Throttled (`auth-sensitive`). |
+| POST | `/me/change-password` | Body: `old_password`, `password`, `password_confirmation`. Always revokes other sessions (+ integration tokens). Optional `revoke_other_sessions` is ignored. Throttled (`auth-sensitive`). |
 | GET | `/me/sessions` | List active bearer sessions for the current user. |
 | DELETE | `/me/sessions/{token}` | Revoke one session by token id. |
 | POST | `/me/sessions/revoke-others` | Revoke all sessions except the current token. |
@@ -170,6 +170,7 @@ Invoices are created by the Billing Engine (consolidated run or purchase settlem
 | GET | `/payment-gateways/{id}/capabilities` | `payment-gateways.read` | Capabilities + currencies + `requires_product_mapping` |
 | GET | `/payment-gateways/{id}/module-prices` | `payment-gateways.read` | Gateway ↔ module product/price mappings |
 | PUT | `/payment-gateways/{id}/module-prices` | `payment-gateways.update` | Replace mappings (`{ mappings: [...] }`); 422 if gateway does not require mapping |
+| POST | `/payment-gateways/{id}/sync-catalog` | `payment-gateways.update` | Create missing provider products/plans from EloSync billable modules and upsert mappings (`{ overwrite?: bool, module_ids?: int[] }`). Supported for Kelviq, Stripe, Creem. |
 
 Also accepts `billing.manage` as an alternate permission.
 
@@ -180,6 +181,7 @@ Also accepts `billing.manage` as an alternate permission.
 | GET | `/tenants/{tenant}/impersonation-sessions` | `impersonation.list` | Paginated history for the workspace; optional `search` on reason / admin |
 | POST | `/tenants/{tenant}/impersonate` | `impersonation.start` | Creates session; audits reason, IP, user-agent |
 | POST | `/impersonation/{impersonation}/end` | `impersonation.end` (or session owner) | Sets `ended_at`, `duration_seconds` |
+| POST | `/impersonation/{impersonation}/return` | Active tenant impersonation PAT | Ends session and returns a fresh `central_token` (no client-held admin resume bearer) |
 
 Start returns session metadata plus a short-lived `tenant_token` and `workspace` (`id`, `slug`, `domain`) for SPA shared-host hints. List responses never include tokens.
 
@@ -190,7 +192,7 @@ Tenant **Audit Logs** (`GET /tenants/{tenant}/audit-logs`, `tenants.read`) inclu
 | Method | Path | Notes |
 |--------|------|-------|
 | POST | `/stripe/webhook` | Cashier-compatible path (`config('cashier.path')` + `/webhook`) |
-| POST | `/webhooks/gateways/{code}` | Gateway-agnostic ingress for all drivers |
+| POST | `/webhooks/gateways/{code}` | Gateway-agnostic ingress for all drivers (`stripe`, `creem`, `kelviq`, …) |
 | POST | `/webhooks/email/{provider}` | Email delivery webhooks (Central) |
 | POST | `/webhooks/email/{provider}/{tenant}` | Email delivery webhooks (Tenant custom mail) |
 
@@ -211,6 +213,10 @@ Tenant **Audit Logs** (`GET /tenants/{tenant}/audit-logs`, `tenants.read`) inclu
 | PUT | `/system-settings` | `{ "settings": { "key": value } }` — per-key validation; may include `mail_webhook_events` / `mail_webhook_secret` |
 | POST | `/system-settings/test-mail` | `{ "email": "…" }` — sends test mail using runtime SMTP config |
 | POST | `/system-settings/branding/{asset}` | Multipart `file` upload. Assets: `logo`, `favicon`, `auth-image-login`, `auth-image-register`, `auth-image-forgot-password`, `auth-image-reset-password`, `auth-image-email-verify` |
+| GET | `/integrations/meta-lead-ads` | Platform Meta Lead Ads credentials summary (secrets masked). Requires `system-settings.list` (`Gate::authorize` on `SystemSetting`, same as WhatsApp Cloud). |
+| PUT | `/integrations/meta-lead-ads` | Update Meta Lead Ads App ID / secret / webhook verify token / Graph version. Requires `system-settings.update`. |
+| GET | `/integrations/whatsapp-cloud` | Platform WhatsApp Cloud credentials summary. Requires `system-settings.list`. |
+| PUT | `/integrations/whatsapp-cloud` | Update WhatsApp Cloud credentials. Requires `system-settings.update`. |
 | GET | `/email-logs` | Paginated delivery logs (`has_body`; bodies omitted) |
 | GET | `/email-logs/{uuid}` | Log detail including `body_html` / `body_text` |
 | POST | `/email-logs/{uuid}/resend` | Resend from stored body (`email-logs.resend`, throttle 6/min) |

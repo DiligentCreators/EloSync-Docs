@@ -18,12 +18,13 @@ Production runbooks and operational checklists for hosting EloSync.
 | [Production Runbook](./platform-production-runbook) | Primary deploy / go-live checklist |
 | [Platform note @mentions](./platform-note-mentions-production-readiness) | Full page + drawer `@` mentions across note modules — **Go** |
 | [Website module catalog sync](./website-module-catalog-sync-production-readiness) | Marketing catalog + `/marketplace/` grid — **Go** |
-| [Owner credentials + stale workspace header](./owner-credentials-stale-tenant-header-production-readiness) | Central owner login + shared-host X-Tenant fix — **Go** |
+| [Owner credentials + stale workspace header](./owner-access-stale-tenant-header-production-readiness) | Central owner login + shared-host X-Tenant fix — **Go** |
 | [Email-only tenant password reset](./email-only-tenant-password-reset-production-readiness) | Shared-host forgot/reset without workspace name — **Go** |
 | [Calendar named-provider sync 1.10.0](./calendar-named-provider-sync-1-10-0-production-readiness) | Named-calendar Google/Outlook calendars + watches — **Go** |
 | [Calendar named calendars 1.9.0](./calendar-named-calendars-1-9-0-production-readiness) | Named team/department calendars — **Go** |
 | [Calendar webhook inbound 1.8.0](./calendar-webhook-inbound-1-8-0-production-readiness) | Provider watches + public webhooks — **Go** |
 | [Calendar overlay push 1.7.0](./calendar-overlay-provider-push-1-7-0-production-readiness) | Project/Contact/Company overlay push — **Go** |
+| [Staff ↔ portal login cross-links](./staff-portal-login-cross-links-production-readiness) | Reciprocal guest login footers + shared-host `?workspace=` — **Go** |
 | [Customer Portal 1.3.0 depth](./customer-portal-1-3-0-production-readiness) | Magic-link, portal 2FA, public KB + Help Desk 1.15.0 reopen — **Go** |
 | [Help Desk 1.15.0 customer reply reopen](./help-desk-1-15-0-production-readiness) | Closed/resolved reopen on customer reply + notify — **Go** |
 | [Customer Portal 1.1.0 projects/tasks](./customer-portal-1-1-0-production-readiness) | Shared projects + customer-visible tasks — **Go** |
@@ -69,7 +70,8 @@ Production runbooks and operational checklists for hosting EloSync.
 | [Tenant RBAC](./tenant-rbac) | RBAC production checklist |
 | [Central Settings](./central-settings) | System settings ops |
 | [Tenant Settings](./tenant-settings) | Workspace branding & mail ops |
-| [Payment Gateways](./payment-gateways) | Stripe / Creem production ops |
+| [Payment Gateways](./payment-gateways) | Stripe / Creem / Kelviq production ops |
+| [Kelviq production readiness](./kelviq-production-readiness) | Sandbox audit + live cutover checklist |
 | [Module Development](./module-development) | Shipping modules to production |
 | [Leads](./leads) | Leads module ops |
 | [Contacts](./contacts) | Contacts module ops |

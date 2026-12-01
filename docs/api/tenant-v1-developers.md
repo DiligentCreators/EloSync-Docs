@@ -16,7 +16,7 @@ List integration tokens for the workspace (plaintext omitted).
 
 Body: `{ "name": string, "expires_at"?: ISO-8601 }`.
 
-Response includes one-time `token` (`es_…`).
+Response includes one-time `token` (`es_…`). Tokens are minted with scoped abilities (`integration`) — not `*`. They cannot call users/roles/impersonation/developers routes (`403` `integration_token_forbidden`). Password change, role change, and suspend revoke them by default.
 
 ### POST `/developers/api-tokens/{token}/rotate`
 

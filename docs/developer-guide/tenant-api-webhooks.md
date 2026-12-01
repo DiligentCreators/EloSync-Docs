@@ -8,7 +8,8 @@ UI: **Settings → Developers** (`settings.manage_developers`).
 
 - Sanctum personal access tokens with `token_type=integration` and name prefix `integration:`.
 - Plaintext bearer secret uses prefix `es_` and is returned **once** on create/rotate.
-- Authz is unchanged Spatie permissions on the **creating user** (abilities remain `['*']`).
+- Authz is still Spatie permissions on the **creating user**, but tokens mint with scoped abilities (`integration`, not `*`) and middleware blocks users/roles/impersonation/developers (`403` `integration_token_forbidden`).
+- Password change, role change, and suspend revoke integration tokens by default.
 - Call existing `/api/tenant/v1/*` with `Authorization: Bearer es_…` plus tenant headers (`X-Tenant-Domain`).
 - Do **not** put SPA/marketing origins in `sanctum.stateful` — Bearer-only SPA auth remains.
 

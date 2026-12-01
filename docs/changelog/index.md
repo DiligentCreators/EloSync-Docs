@@ -1,3 +1,148 @@
+## Security PR-4 — Hardening leftovers (2026-12-01)
+
+- **EloSync-Backend:** Impersonation resume is server-issued (`POST …/impersonation/{id}/return`, `POST …/user-impersonation/{id}/return`) so SPAs do not stash admin/actor bearers. User FormRequests authorize before unique email probes; staff/central emails remain platform-global unique (documented). List sort allowlists (`TenantUserService`, Leads, Products, Central users, …) reject invalid/sensitive columns with `422`. Reserved workspace slugs reuse/expand `short-links.reserved_slugs` on register/create/update. Production `TrustHosts` + `TRUSTED_PROXIES` / `TRUSTED_HOSTS`; portal `portal.user` tenant bind middleware. `LeadPolicy` delete/restore/forceDelete match assignee visibility. Postmark webhook compare is constant-time; Telescope defaults off outside local. CSP remains deferred (SPA + third-party surface). Pest: `ImpersonationReturnTest`, `SortAllowlistTest`, `ReservedWorkspaceSlugTest`, `AuthBeforeValidationTest`, `LeadPolicyDeleteScopeTest`, `PortalTenantBindTest`.
+- **EloSync-Frontend:** Impersonation begin clears Central/actor bearers; End calls return endpoints and applies issued tokens (no `resumeToken` in `sessionStorage`).
+- **EloSync-Docs:** Authentication / deployment proxy notes + this changelog. CSP gap noted until a dedicated SPA header pass.
+
+## Security PR-3 — Tokens + email (2026-12-01)
+
+- **EloSync-Backend:** Portal Sanctum tokens always get `expires_at` from workspace/Central `session_lifetime_minutes` (clamped 1–43200). Tenant `session_lifetime_minutes` rejects `0` (never-expire deprecated); migration/clamp normalizes legacy zeros to `120`. Integration API tokens mint with scoped abilities and are blocked from users/roles/impersonate/developers; password change / role change / suspend revoke them. Profile email change requires `current_password`, clears `email_verified_at`, and sends verification. Profile password change always revokes other sessions + integration tokens (client flag ignored). 2FA confirm/disable also revokes other sessions + integration tokens. Impersonation `resumeToken` deferred to PR-4. Pest: `PortalTokenExpiryTest`, `DeveloperApiTokenSecurityTest`, `ProfileSecurityHardeningTest`.
+- **EloSync-Frontend:** Removed never-timeout toggle; session lifetime min 1. Profile email change asks for current password; password change UI always signs out other devices.
+- **EloSync-Docs:** Authentication / tenant settings / developers API + this changelog. Notes PR-4 deferral for server-side impersonation resume.
+
+## Security PR-2 — Privilege ceiling (2026-12-01)
+
+- **EloSync-Backend:** Tenant role permission grants are capped to permissions the actor already holds (workspace Owner / `superadmin` exempt). Cloning protected roles is forbidden; reserved clone names (e.g. `superadmin`) are rejected; clone also refuses sources whose permissions exceed the actor. Role assignment rejects roles that outrank the actor while keeping API blocks on assigning Owner. User email changes are denied when the target outranks the actor; admin password reset always revokes the target’s Sanctum tokens and writes `tenant_user_password_reset` audit. Impersonation remains non-Owner. Pest: `PrivilegeCeilingTest`, `UserTakeoverMitigationTest`.
+- **EloSync-Docs:** Tenant Users API + Tenant RBAC / authentication notes for the privilege ceiling.
+
+## Security PR-1 — Meta Lead Ads authz + portal project XSS (2026-12-01)
+
+- **EloSync-Backend:** Central `MetaLeadAdsSettingsController` now `Gate::authorize`s `SystemSetting` viewAny/update (same as WhatsApp Cloud). Low-privilege Central users get `403`. Project descriptions sanitized with `DocumentHtmlSanitizer` on create/update; portal project resource re-sanitizes for legacy rows. Catalog **projects 1.10.0 → 1.10.1**. Pest: `MetaLeadAdsSettingsAuthorizationTest`, project + portal description sanitize cases.
+- **EloSync-Frontend:** Portal project overview renders via `RichTextHtml` (DOMPurify) instead of raw `dangerouslySetInnerHTML`.
+- **EloSync-Docs:** Central API + Meta App Setup permission notes; customer-portal / projects API sanitize notes; this changelog.
+- **Ops:** Rotate Meta Lead Ads app secret + webhook verify token after deploy.
+- **Deferred (PR-4):** SPA/API `Content-Security-Policy` — not small/safe in this PR (Vite, third-party scripts, hosting).
+
+## FBR Invoicing Batch 4 docs (2026-11-15)
+
+- **EloSync-Docs:** User / developer / invoices API notes for Batch 4: invoice number year/month prefix (Settings → General → Document number prefixes; FBR-only switches; counter restarts per year/month in workspace TZ); FBR invoice PDF (**SALES TAX INVOICE**, draft watermark before submit, IRN/QR/**Verified by FBR** text badge after; `fbrPdf` / `:fbr` cache); bulk **Send N to FBR** on Invoices (max 25; `POST …/fbr-invoicing/invoices/bulk-submit`, permission `fbr-invoicing.submit`, per-item submitted/failed/skipped). Staff role gains `accounting.export`.
+
+## FBR Invoicing R3 + Batch 3 docs (2026-11-14)
+
+- **EloSync-Docs:** User / developer / deployment guides + changelog for R3 and Batch 3: line editor keeps typed 0% in live totals with amber “FBR will reject 0%” warning and empty rate → product FBR profile per-line note; Validate retries once on contradictory FBR results then try-again (duplicate `item_errors` shown once); seller address required (settings + readiness; validate/submit blocked while empty); proforma convert copies issue date (today), due date, payment terms and includes further tax in the invoice total; after IRN, partial/full payments keep the FBR lock; trash/restore/permanent delete for companies/contacts/products with permanent delete refused when used on an FBR-submitted document; share FBR invoice by email (PDF IRN + QR) and WhatsApp only when `whatsapp-cloud` entitled; local QA uses log mail and no real WhatsApp. Bulk send / watermark / month-year prefix still not shipped (Batch 4+).
+
+## FBR Invoicing retest-2 + Batch 2 Proforma + R2-8 docs (2026-11-14)
+
+- **EloSync-Docs:** User / developer / deployment guides + changelog for QA retest-2 and Batch 2: seller NTN save 7–9 / FBR wire 7 or 13 via `nic_validate` with warning; tax-rate omitted→profile (+ notice) vs explicit 0% kept and blocked; submit inconsistency retry once (no double-submit); readiness read-only after submit; API invoice currency defaults to workspace currency on FBR tenants; blocked Live-switch audited; token hint bullets + last 4; line editor 0% warning / empty→profile rate; Proforma on Estimates (never FBR HTTP; banner; validity/due/payment/delivery/advance terms; estimated GST/further tax — 1200 @ retail 1500 × 18% = 270 / 1470; Expired display; convert → Draft then Validate/Submit); R2-8 payments only after IRN (UI disabled + API 422; non-FBR unchanged). Bulk send / watermark / month-year prefix still not shipped.
+- **EloSync-Frontend (general):** First-time page tours now close when you leave the page, so they no longer cover other forms.
+
+## FBR Invoicing Batch 1 docs (2026-11-14)
+
+- **EloSync-Docs:** User / developer / deployment guides updated for Batch 1 as shipped: credentials environment badge, admin-only Live + typed `LIVE`, local Live guard, environment-change audit, masked last-4 token hints, blank token keeps saved token, 7 canonical provinces with aliases; gated buyer FBR fields (NTN 7 / CNIC 13, registration type never auto-set); optional import columns with row-level errors and no Verify; document-level errors as `Invoice: message`; readiness checklist from saved data; 0% tax blocked on validate and submit for standard-rate/3rd-schedule with amount match (zero-rated/exempt and non-FBR unaffected); buyer-verify informational sandbox status. Developer guide only: `local:fbr-backfill-submitted-status`.
+
+## Central FBR Catalog CRUD + empty default catalog (2026-11-13)
+
+- **EloSync-Backend:** Removed starter HS/UoM and scenario seed inserts. Soft-delete + update APIs for HS/UoM and scenarios. Pest covers update/delete.
+- **EloSync-Frontend:** FBR Catalog row actions — create / edit / delete for HS/UoM and scenarios.
+
+## Central FBR Catalog sample CSVs (2026-11-13)
+
+- **EloSync-Frontend:** FBR Catalog page and import dialogs offer **Sample HS/UoM** and **Sample scenarios** downloads before upload.
+
+## Central FBR Catalog upload UI (2026-11-13)
+
+- **EloSync-Frontend:** Central **Catalog → FBR Catalog** page lists shared HS/UoM + scenarios and imports CSV via multipart upload (no SSH/`artisan` required). Gated by `modules.list` / `modules.update`.
+- **EloSync-Backend:** `fbr-catalog` routes require `modules.list`/`modules.update`; import endpoints throttled. Pest: `FbrCatalogImportTest`.
+
+## FBR HS/UoM catalog sync hardening (2026-11-13)
+
+- **EloSync-Backend:** `fbr_hs_uoms.description` widened to `TEXT`. `fbr:sync-hs-uom` / Central CSV import: preserve leading-zero HS codes, default empty `unit_name` to **Others**, rejoin broken description quotes. Pest: `FbrHsUomCatalogSyncTest`.
+
+## FBR Invoicing module 1.0.0 (2026-11-10)
+
+- **EloSync-Backend:** Free Marketplace module `fbr-invoicing` (hard deps **invoices** + **products**; optional companies/contacts). Central shared `fbr_hs_uoms` / `fbr_registration_scenarios`; tenant encrypted credentials; `product_fbr_profiles`; invoice validate→submit with FBR number + submission audit; Artisan `fbr:sync-hs-uom` / `fbr:sync-scenarios`; Central catalog API. Pest: `FbrInvoicingModuleTest`.
+- **EloSync-Frontend:** Billing → FBR Invoicing credentials page; invoice Validate/Submit actions; company FBR buyer fields when entitled; Playwright smoke `test:e2e:fbr-invoicing`.
+- **EloSync-Docs:** User / developer / deployment guides + module-dependencies. No historical client importer (manual pilot onboarding).
+## Lemon Squeezy Marketplace checkout redirect (2026-11-09)
+
+- **EloSync-Backend:** Billable Marketplace Subscribe with Lemon Squeezy as default always stays **Pending** until the payment webhook, returns a real Lemon Squeezy checkout URL, and requires Variant product mapping even if `capabilities` were incomplete. Settings → Default payment gateway now syncs `payment_gateways.is_default` (so choosing LS no longer silently settles via Manual). Migrate-only upsert for `payment_gateways.code=lemonsqueezy` (idempotent; does not clobber credentials / is_default / is_active).
+- **EloSync-Frontend:** Marketplace Subscribe no longer toasts “Module subscription started” when an external/pending purchase returns no checkout URL — shows an error instead. Manual / immediate-settle success toast unchanged.
+- **EloSync-Docs:** This changelog.
+
+## Lemon Squeezy API key length validation (2026-11-09)
+
+- **EloSync-Backend:** Payment gateway config `secret_key` / `webhook_secret` max length raised from 255 → 4096 so Lemon Squeezy JWT API keys save successfully. Pest covers a long JWT-shaped key on `lemonsqueezy`.
+
+## Central Lemon Squeezy payment gateway (2026-11-09)
+
+- **EloSync-Backend:** `LemonSqueezyGateway` implements `PaymentGatewayInterface` (JSON:API client + `X-Signature` HMAC). Seeds `payment_gateways.code=lemonsqueezy`. Marketplace checkout uses mapped **variant** ids + store relationship; custom checkout data carries `tenant_id` for webhook correlation. No catalog sync (Lemon Squeezy has no product-create API). Webhook: `POST /webhooks/gateways/lemonsqueezy`. Env: `LEMONSQUEEZY_ENABLED`, `LEMONSQUEEZY_ENV`, `LEMONSQUEEZY_API_KEY`, `LEMONSQUEEZY_STORE_ID`, `LEMONSQUEEZY_WEBHOOK_SECRET`. Pest: `LemonSqueezyGatewayTest`, `LemonSqueezyWebhookTest`.
+- **EloSync-Frontend:** Central Payment Gateways configure (API key / store id / webhook secret) + product-mapping UI for variant IDs; Settings billing default gateway select includes `lemonsqueezy`.
+- **EloSync-Docs:** [Lemon Squeezy gateway](/developer-guide/lemonsqueezy), overview/webhooks/user-guide/deployment/CHANGELOG updates.
+- **Follow-up:** tenant-owned Lemon Squeezy keys for customer invoice checkout — after Central sandbox E2E.
+
+## Staff ↔ customer portal login cross-links (2026-11-09)
+
+- **EloSync-Frontend:** Tenant workspace login shows a secondary **Customer portal sign-in** link; portal login shows **Workspace sign-in** for team members. `withWorkspaceQuery()` preserves shared-host `?workspace=` (also on portal forgot / magic-link back links). Vitest helper coverage + Playwright smoke for the guest hop. Auth stores/guards stay isolated.
+- **EloSync-Docs:** User/developer guides + [production readiness / audit](/deployment/staff-portal-login-cross-links-production-readiness) (**Go**).
+
+## Portal Stripe min-amount messaging + gateway method labels (2026-11-09)
+
+- **EloSync-Backend:** Portal Stripe Checkout preflight rejects balances below Stripe’s published presentment minimums; maps `amount_too_small` (e.g. low PKR after settlement FX) to a clear validation message. `PortalPaymentResource` exposes `gateway_provider`; receipts show Stripe/Creem/Kelviq instead of generic Gateway. Catalog PATCH: payment-gateways **1.0.0 → 1.0.1**, payments **1.9.0 → 1.9.1**, customer-portal **1.7.0 → 1.7.1**.
+- **EloSync-Frontend:** Portal and staff Payments Method column/detail use the gateway provider label when `method=gateway`.
+- **EloSync-Docs:** User/developer tenant payment gateways notes for minimum charges and provider labels.
+
+## Tenant Payment Gateways module 1.0.0 (2026-11-08)
+
+- **EloSync-Backend:** Free opt-in module `payment-gateways` (`is_billable=false`, not default-included). Required dep **payments**; optional **customer-portal**. Table `tenant_payment_gateway_connections` (migrates legacy Stripe rows; rebuild migration if an abandoned Connect-shaped table exists). Multi-enable Stripe / Creem / Kelviq with workspace default; enable requires checkout-ready config. Staff API `/payment-gateways/*`; portal checkout accepts `provider`; webhooks `POST /webhooks/tenant/{tenant}/gateways/{provider}/customer-payments` (legacy Stripe URL kept). Catalog bumps: payments **1.8.0 → 1.9.0**, customer-portal **1.6.0 → 1.7.0**. Pest: `PaymentGateway/*` (+ updated portal/Stripe tests).
+- **EloSync-Frontend:** Billing → **Payment Gateways** page (configure / test / default / disconnect); Payments list links here; portal invoice provider picker when multiple gateways are ready. Headed e2e: `test:e2e:payment-gateways:headed` (8 shared-session tests). Playwright payments workflow + Stripe headed suite updated.
+- **EloSync-Docs:** [User guide](/user-guide/tenant-payment-gateways), [developer guide](/developer-guide/tenant-payment-gateways), [production readiness](/deployment/tenant-payment-gateways-1-0-0-production-readiness) (Go).
+
+## Stripe/Creem catalog sync docs + Stripe Pest coverage (2026-11-08)
+
+- **EloSync-Backend:** Pest proves Stripe Sync catalog creates Product + Prices and upserts Product Mapping (parity with Creem/Kelviq coverage).
+- **EloSync-Docs:** Stripe and Creem guides document **Sync catalog** for sandbox and live (replacing “manual only” / “never auto-create” wording).
+
+## Queued payment gateway catalog sync (2026-11-08)
+
+- **EloSync-Backend:** `POST …/sync-catalog` returns **202** and runs `SyncPaymentGatewayCatalogJob` on Horizon queue `catalog-sync`; `GET …/sync-catalog/{id}` for status. Artisan command remains synchronous.
+- **EloSync-Frontend:** Product Mapping Sync polls the run until completed/failed (no 30s browser timeout).
+- **EloSync-Docs:** Kelviq sync note + this changelog.
+
+## Kelviq catalog sync maps even when publish fails (2026-11-08)
+
+- **EloSync-Backend:** Catalog sync upserts `elosync-{slug}` mappings after product/plan/prices succeed; Kelviq publish is best-effort and no longer blocks Product Mapping when it returns HTML 500 or leaves `isLatest` false.
+- **EloSync-Docs:** Kelviq sync note + this changelog.
+
+## Kelviq catalog sync tolerates already-published plans (2026-11-08)
+
+- **EloSync-Backend:** Catalog sync skips publish when the Kelviq plan is already `isLatest`, and if publish returns 400/500 it re-checks and still upserts mappings when published. Clearer Kelviq HTTP error messages (incl. HTML 500). Pest coverage for already-published / failed-republish paths.
+- **EloSync-Docs:** Kelviq sync note + this changelog.
+
+## Gateway catalog sync hardening (2026-11-07)
+
+- **EloSync-Backend:** Catalog sync no longer reports success when credentials fail with zero items. Kelviq sync creates a BOOLEAN `elosync-access` feature for FLAT prices, recovers from existing product/plan conflicts, and surfaces the first provider error. New Artisan `payment-gateways:sync-catalog {gateway}`. `storage:verify-pack-mappings --gateway=kelviq` resolves by gateway **code**.
+- **EloSync-Frontend:** Sync toast/error shows the first failed module message from `sync-catalog`.
+- **EloSync-Docs:** Kelviq guide CLI notes + this changelog.
+
+## Gateway catalog sync (Kelviq / Stripe / Creem) (2026-11-07)
+
+- **EloSync-Backend:** `POST /payment-gateways/{id}/sync-catalog` creates missing provider catalog objects from billable EloSync modules and upserts `payment_gateway_module_prices`. Kelviq: product + plan (`elosync-{slug}`) + MONTHLY/YEARLY prices + publish. Stripe: Product + Price per cycle. Creem: Product per cycle (`every-month` / `every-year`). Optional `overwrite` + `module_ids`. Capability `catalog_sync`. Pest: `GatewayCatalogSyncTest`.
+- **EloSync-Frontend:** Product mapping dialog **Sync catalog** / **Sync & overwrite**.
+- **EloSync-Docs:** User guide, Kelviq guide, central API, this changelog.
+
+## Central Kelviq payment gateway (sandbox) (2026-11-07)
+
+- **EloSync-Backend:** `KelviqGateway` implements `PaymentGatewayInterface` (HTTP client + webhook HMAC + 300s replay window). Seeds `payment_gateways.code=kelviq`. Marketplace checkout uses tenant UUID as Kelviq `customerId` and mapped `planIdentifier` / `MONTHLY|YEARLY`. Maps `invoice.paid` renewals; pause → `suspended` / resume → `active`. Webhook: `POST /webhooks/gateways/kelviq`. Env: `KELVIQ_ENABLED`, `KELVIQ_ENV`, `KELVIQ_SERVER_API_KEY`, `KELVIQ_WEBHOOK_SECRET`. Pest: `KelviqGatewayTest`, `KelviqWebhookTest`.
+- **EloSync-Frontend:** Payment Gateways configure + product-mapping UI for Kelviq; Settings billing default gateway select includes `kelviq`. Headed e2e: `test:e2e:billing:kelviq:headed`.
+- **EloSync-Docs:** [Kelviq gateway](/developer-guide/kelviq), [production readiness](/deployment/kelviq-production-readiness), overview/webhooks/user-guide/CHANGELOG updates.
+- **Follow-up (shipped 2026-11-08):** tenant-owned Kelviq keys for customer invoice checkout — see [Tenant Payment Gateways 1.0.0](/changelog/#tenant-payment-gateways-module-1-0-0-2026-11-08).
+- **Go-live:** business verification + payouts, publish production plans, production keys + `KELVIQ_ENV=production`, production webhook on `https://api.elosync.com/webhooks/gateways/kelviq`.
+
+## Tasks create: allow null recurrence interval (2026-11-01)
+
+- **EloSync-Backend:** Store/update task validation accepts `nullable` `recurrence_interval` so the SPA can clear recurrence fields when Repeat is off. Update path coerces null/off recurrence interval to `1` (non-nullable column). Pest regression in `TaskRecurrenceTest`.
+- **EloSync-Docs:** This changelog.
+
 ## Quotations UI/UX redesign — Module 4 (2026-10-29)
 
 - **EloSync-Frontend:** Quotes list restyled to match batch1 mocks — compact KPI strip, status view chips (All / Draft / Sent / Accepted / Expired), column visibility prefs (default-hidden: company, phone, email, opportunity, latest note), Trash banner + **Move to Trash** wording, empty-state triad. Detail/peek: Draft → Sent → Accepted → Invoiced status trail (`PipelineStageBar`), ready-to-bill callout, relabelled **Mark as sent** / **Email quote** / **Share link**. Convert to invoice enabled for **Draft, Sent, and Accepted** (matches current backend `isConvertible()`), confirm creates a **draft** invoice only. Create form keeps rich-text Notes/Terms toolbar and **Create and view** / **Create and send**. Public accept/share success icons use theme success tokens.
@@ -93,7 +238,7 @@
 
 - **EloSync-Backend:** `InitializeTenancy` prefers Bearer-token workspace over a conflicting `X-Tenant-*` header, and prefers email → workspace over a stale header on login / forgot / reset. Central `POST /tenants/{tenant}/owner-credentials` (`tenants.update`) updates owner login email and/or password (revokes tokens on password change; syncs contact email when it matched the previous owner email). Impersonation start returns `workspace` slug/domain. Pest: `StaleWorkspaceHeaderAuthTest`, `TenantUpdateOwnerCredentialsTest`, impersonation start payload.
 - **EloSync-Frontend:** Tenant axios omits `X-Tenant-Domain` when a Bearer is attached; Central impersonation clears/replaces `dc_saas_tenant_domain` from the start response. Tenant details **Owner login** dialog for email/password. Headed Playwright `npm run test:e2e:owner-credentials:headed` (one Central session).
-- **EloSync-Docs:** Authentication, Central API, Admin UI, [production readiness](/deployment/owner-credentials-stale-tenant-header-production-readiness), and this changelog.
+- **EloSync-Docs:** Authentication, Central API, Admin UI, [production readiness](/deployment/owner-access-stale-tenant-header-production-readiness), and this changelog.
 - **Go-live:** Deploy Backend and Frontend together. No migrate. Hard-refresh the SPA after Frontend deploy.
 
 ## Customizable tenant dashboard layouts (2026-10-21)

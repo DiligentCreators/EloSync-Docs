@@ -61,7 +61,7 @@ On the login page you can **Sign in with passkey** when your browser supports We
 
 ### Session timeout
 
-If you are idle longer than your workspace **Session timeout** (or the Central default when the workspace has not overridden it), or your access token expires or is revoked, the application signs you out and returns you to `/login` (or `/central/login` for Central). Workspaces can enable **Never timeout** so idle logout is disabled.
+If you are idle longer than your workspace **Session timeout** (or the Central default when the workspace has not overridden it), or your access token expires or is revoked, the application signs you out and returns you to `/login` (or `/central/login` for Central). Never-expire sessions are no longer supported — every workspace uses a positive timeout (1–43200 minutes).
 
 You should not remain on workspace pages seeing load errors after a real session expiry.
 

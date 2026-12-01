@@ -30,6 +30,7 @@ Marketplace Operations module (`customer-portal` **1.3.0**). Flat namespaces (no
 
 - Staff: `src/pages/customer-portal/`, Contact invite actions, nav under Operations
 - Portal SPA: `src/pages/portal/*`, `PortalLayout` / `PortalAuthLayout`, `usePortalAuthStore` (isolated token storage). Shared-host login/forgot/magic-link: email first, then searchable company picker from the central lookup (invite/reset/magic links still carry `?workspace=`).
+- Guest auth cross-links (footer only; no shared form): tenant `/#/login` → **Customer portal sign-in**; portal `/#/portal/login` → **Workspace sign-in**. `withWorkspaceQuery()` keeps shared-host `?workspace=` on those hops and on portal forgot / magic-link → login back links. Readiness: [staff-portal-login-cross-links](/deployment/staff-portal-login-cross-links-production-readiness).
 - Routes: `/#/portal/login`, magic-link request + `/#/portal/magic-login/:token`, invite/reset, Security (2FA), Knowledge Base, Announcements, authenticated `/#/portal/...`
 - `FrontendUrl::portalInvite()` / `portalResetPassword()` / `portalMagicLogin()`
 
@@ -52,6 +53,8 @@ Two gates — both required for a task to appear in the portal:
 2. Task `visible_to_portal = true` (default `false` — internal)
 
 Staff set both toggles on project/task forms when Customer Portal is installed. Unsharing a project clears all of that project's task portal flags. Soft modules: `projects` for list/show/timeline; `tasks` for nested tasks. Timeline exposes only customer-safe activity types (`created`, `status_changed`, `milestone_*` completed/updated/created) — no assignee/members/notes internals.
+
+Project `description` HTML is sanitized on staff create/update (`DocumentHtmlSanitizer`), again in the portal project resource (legacy rows), and once more in the portal SPA via `RichTextHtml` / DOMPurify before `dangerouslySetInnerHTML`. Catalog **projects 1.10.0 → 1.10.1**.
 
 ## Hard exclusions (still deferred)
 

@@ -11,6 +11,8 @@ Gateway-agnostic payment infrastructure for EloSync Central. The **Billing Engin
 | `BillingEngine` | Purchase / consolidate / handle normalized `GatewayEvent` — **no Stripe/Cashier imports** |
 | `StripeGateway` | Cashier Checkout + Stripe SDK + webhook normalization |
 | `CreemGateway` | Creem REST (HTTP client) + webhook normalization |
+| `KelviqGateway` | Kelviq REST (HTTP client) + webhook normalization |
+| `LemonSqueezyGateway` | Lemon Squeezy JSON:API (HTTP client) + webhook normalization |
 | `ManualGateway` | Synchronous offline settlement |
 | `PaymentGatewayService` | Admin enable/disable/default/config/mode/test/logs |
 | `GatewayWebhookController` | `POST /webhooks/gateways/{code}` → driver → Billing Engine |
@@ -40,11 +42,15 @@ flowchart TB
     MG[ManualGateway]
     SG[StripeGateway]
     CG[CreemGateway]
+    KG[KelviqGateway]
+    LG[LemonSqueezyGateway]
   end
 
   subgraph Providers["External"]
     Stripe[Stripe API / Cashier]
     Creem[Creem API]
+    Kelviq[Kelviq API]
+    Lemon[Lemon Squeezy API]
   end
 
   PG --> PGC
@@ -56,8 +62,12 @@ flowchart TB
   IF --> MG
   IF --> SG
   IF --> CG
+  IF --> KG
+  IF --> LG
   SG --> Stripe
   CG --> Creem
+  KG --> Kelviq
+  LG --> Lemon
 ```
 
 ## Checkout / activation sequence
@@ -137,7 +147,7 @@ erDiagram
 
 Gateways with `checkout` + `subscriptions` capabilities (`requiresProductMapping()`) store provider product/price references in `payment_gateway_module_prices`. Modules never store Stripe (or any provider) IDs.
 
-Admin API: `GET/PUT /payment-gateways/{id}/module-prices`. Central UI: **Billing → Payment Gateways → Product mapping**.
+Admin API: `GET/PUT /payment-gateways/{id}/module-prices` and `POST /payment-gateways/{id}/sync-catalog` (returns **202**; job on Horizon `catalog-sync`). Kelviq / Stripe / Creem create missing provider products from EloSync catalog prices and upsert Product Mapping. Central UI: **Billing → Payment Gateways → Product mapping** → **Sync catalog** / **Sync & overwrite**. CLI: `php artisan payment-gateways:sync-catalog {stripe|creem|kelviq} --overwrite`. Re-sync after switching sandbox ↔ live so mappings match that mode’s catalog.
 
 ## Adding a new gateway
 
@@ -157,3 +167,4 @@ Admin API: `GET/PUT /payment-gateways/{id}/module-prices`. Central UI: **Billing
 - [Billing Engine](/developer-guide/billing-engine)
 - [Stripe / Cashier notes](/developer-guide/stripe-cashier)
 - [Creem gateway](/developer-guide/creem)
+- [Kelviq gateway](/developer-guide/kelviq)
