@@ -174,7 +174,7 @@ See [Central API v1 — Impersonation](/api/central-v1#impersonation) and [Admin
 
 ### Tenant user impersonation
 
-Workspace owners (permission `users.impersonate`) can start a same-workspace session as another non-owner user via `POST /api/tenant/v1/users/{user}/impersonate`. The SPA stashes the actor Sanctum token, swaps to the returned `target_token`, and restores the actor on `POST /api/tenant/v1/user-impersonation/{id}/end`. Nested impersonation is blocked when the active bearer token name is `impersonation` or `user-impersonation`. See [Tenant Users API](/api/tenant-v1-users#user-impersonation-login-as-user).
+Workspace owners (permission `users.impersonate`) can start a same-workspace session as another non-owner user via `POST /api/tenant/v1/users/{user}/impersonate`. The SPA stashes the actor Sanctum token, swaps to the returned `target_token`, and restores the actor on `POST /api/tenant/v1/user-impersonation/{id}/end`. Nested impersonation is blocked when the active bearer token name is `impersonation` or `user-impersonation`. Owner targets are always refused. Admin password reset revokes the target’s tokens. Role grant/clone/assign and privileged email changes follow the [privilege ceiling](/api/tenant-v1-users#privilege-ceiling-roles--users). See [Tenant Users API](/api/tenant-v1-users#user-impersonation-login-as-user).
 
 ## Token ↔ workspace binding
 

@@ -12,10 +12,10 @@ When the **Employees** module is installed, creating a user shows **Create emplo
 |--------|-----|
 | View | Search, filter by status, open a row |
 | Create | **New user** → name, email, password, roles; optionally **Create employee record**, **Exclude from lead assignment**, and **Receive all-users daily summary** |
-| Edit | Row menu → **Edit** → update details, roles, lead-assignment exclusion, and all-users daily summary |
+| Edit | Row menu → **Edit** → update details, roles, lead-assignment exclusion, and all-users daily summary. You cannot change the email of someone who has permissions you do not. |
 | Create employee record | Row menu → **Create employee record** when Employees is installed and the user has no linked employee yet (`employees.create`) |
 | Activate / Deactivate | Suspend / Unsuspend (when available) |
-| Reset password | Row menu → change password |
+| Reset password | Row menu → change password (signs the person out of all workspace sessions) |
 | Login as user | Row menu → **Login as user** (requires `users.impersonate`; Owner only by default). Cannot target yourself or the workspace Owner. Reason is required; ends via the amber banner. |
 | Resend verification | Row menu → **Resend verification** (unverified users; requires `users.verify`) |
 | Mark email verified | Row menu → **Mark as verified** when the member never received the email (requires `users.verify`) |
@@ -34,12 +34,14 @@ Open **Administration → Roles**.
 | Action | How |
 |--------|-----|
 | Create | **New role** → name |
-| Edit | Row menu → **Edit** → toggle permissions |
-| Clone | Row menu → **Clone** |
+| Edit | Row menu → **Edit** → toggle permissions you already hold (Owners may grant any installed-module permission) |
+| Clone | Row menu → **Clone** (cannot clone the Owner role or reuse reserved names such as `superadmin`) |
 | Delete | Row menu → **Delete** (not allowed for Owner / system defaults) |
 | Matrix | **Permissions matrix** — read-only overview by module group |
 
 Example roles you might create: Sales Manager, Sales Agent, Finance, Support. Defaults often include Owner (`superadmin`), Administrator, Manager, and Staff.
+
+You can only assign roles whose permissions are within your own access (Owners excepted). The Owner role itself cannot be assigned through user management.
 
 ## Permissions
 
@@ -48,6 +50,7 @@ Permissions are checked actions such as `users.list` or `leads.create`.
 - Granted to **roles**, not directly to users (standard setup).
 - Grouped by area (Users, Roles, Settings, Leads, Tasks, …) when editing a role.
 - Role edit and the **Permissions matrix** only list **core** areas (Users, Roles, Settings, Dashboard, Marketplace, Email logs) plus permissions for modules your workspace currently owns.
+- Non-owners can only turn on permissions they already have; Owners are exempt.
 - Change access by editing roles; the matrix itself is read-only.
 
 ## Modules and access

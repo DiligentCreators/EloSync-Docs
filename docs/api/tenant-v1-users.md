@@ -72,6 +72,18 @@ Example create payload fragment:
 
 These columns are not mass-assignable on the `User` model; `TenantUserService` applies them via `forceFill` after validation.
 
+## Privilege ceiling (roles & users)
+
+Workspace **Owners** (`superadmin`) may grant any installed-module permission and assign any non-protected role. Other actors:
+
+| Surface | Rule |
+|---------|------|
+| `PUT /roles/{role}` permissions | May grant only permissions they already hold (module-installed check still applies) |
+| `POST /roles/{role}/clone` | Cannot clone protected roles (`superadmin`); cannot use reserved names; cannot clone a role whose permissions exceed theirs |
+| `POST/PUT /users` `role` | Cannot assign a role that contains permissions they do not hold; protected Owner role remains API-blocked |
+| `PUT /users/{user}` email | Denied (`422` on `email`) when the target holds permissions the actor does not |
+| `POST /users/{user}/change-password` | Always revokes the target’s Sanctum tokens; audits `tenant_user_password_reset` |
+
 ## User impersonation (login as user)
 
 Same-workspace support handoff. Not a marketplace module; gated by Spatie permission only.
@@ -96,6 +108,7 @@ Behavior:
 - Audits `user_impersonation_started`
 - Rejects nested impersonation when the current bearer token is named `impersonation` (Central) or `user-impersonation`
 - Rejects suspended targets (`422` on `user`)
+- Rejects workspace Owner targets (`403`) even if the actor was granted `users.impersonate`
 
 Response `201` includes session fields plus `target_token` and `expires_at`.
 
