@@ -23,6 +23,46 @@
 - **Ops:** Rotate Meta Lead Ads app secret + webhook verify token after deploy.
 - **Deferred (PR-4):** SPA/API `Content-Security-Policy` — not small/safe in this PR (Vite, third-party scripts, hosting).
 
+## FBR Invoicing Batch 4 docs (2026-11-15)
+
+- **EloSync-Docs:** User / developer / invoices API notes for Batch 4: invoice number year/month prefix (Settings → General → Document number prefixes; FBR-only switches; counter restarts per year/month in workspace TZ); FBR invoice PDF (**SALES TAX INVOICE**, draft watermark before submit, IRN/QR/**Verified by FBR** text badge after; `fbrPdf` / `:fbr` cache); bulk **Send N to FBR** on Invoices (max 25; `POST …/fbr-invoicing/invoices/bulk-submit`, permission `fbr-invoicing.submit`, per-item submitted/failed/skipped). Staff role gains `accounting.export`.
+
+## FBR Invoicing R3 + Batch 3 docs (2026-11-14)
+
+- **EloSync-Docs:** User / developer / deployment guides + changelog for R3 and Batch 3: line editor keeps typed 0% in live totals with amber “FBR will reject 0%” warning and empty rate → product FBR profile per-line note; Validate retries once on contradictory FBR results then try-again (duplicate `item_errors` shown once); seller address required (settings + readiness; validate/submit blocked while empty); proforma convert copies issue date (today), due date, payment terms and includes further tax in the invoice total; after IRN, partial/full payments keep the FBR lock; trash/restore/permanent delete for companies/contacts/products with permanent delete refused when used on an FBR-submitted document; share FBR invoice by email (PDF IRN + QR) and WhatsApp only when `whatsapp-cloud` entitled; local QA uses log mail and no real WhatsApp. Bulk send / watermark / month-year prefix still not shipped (Batch 4+).
+
+## FBR Invoicing retest-2 + Batch 2 Proforma + R2-8 docs (2026-11-14)
+
+- **EloSync-Docs:** User / developer / deployment guides + changelog for QA retest-2 and Batch 2: seller NTN save 7–9 / FBR wire 7 or 13 via `nic_validate` with warning; tax-rate omitted→profile (+ notice) vs explicit 0% kept and blocked; submit inconsistency retry once (no double-submit); readiness read-only after submit; API invoice currency defaults to workspace currency on FBR tenants; blocked Live-switch audited; token hint bullets + last 4; line editor 0% warning / empty→profile rate; Proforma on Estimates (never FBR HTTP; banner; validity/due/payment/delivery/advance terms; estimated GST/further tax — 1200 @ retail 1500 × 18% = 270 / 1470; Expired display; convert → Draft then Validate/Submit); R2-8 payments only after IRN (UI disabled + API 422; non-FBR unchanged). Bulk send / watermark / month-year prefix still not shipped.
+- **EloSync-Frontend (general):** First-time page tours now close when you leave the page, so they no longer cover other forms.
+
+## FBR Invoicing Batch 1 docs (2026-11-14)
+
+- **EloSync-Docs:** User / developer / deployment guides updated for Batch 1 as shipped: credentials environment badge, admin-only Live + typed `LIVE`, local Live guard, environment-change audit, masked last-4 token hints, blank token keeps saved token, 7 canonical provinces with aliases; gated buyer FBR fields (NTN 7 / CNIC 13, registration type never auto-set); optional import columns with row-level errors and no Verify; document-level errors as `Invoice: message`; readiness checklist from saved data; 0% tax blocked on validate and submit for standard-rate/3rd-schedule with amount match (zero-rated/exempt and non-FBR unaffected); buyer-verify informational sandbox status. Developer guide only: `local:fbr-backfill-submitted-status`.
+
+## Central FBR Catalog CRUD + empty default catalog (2026-11-13)
+
+- **EloSync-Backend:** Removed starter HS/UoM and scenario seed inserts. Soft-delete + update APIs for HS/UoM and scenarios. Pest covers update/delete.
+- **EloSync-Frontend:** FBR Catalog row actions — create / edit / delete for HS/UoM and scenarios.
+
+## Central FBR Catalog sample CSVs (2026-11-13)
+
+- **EloSync-Frontend:** FBR Catalog page and import dialogs offer **Sample HS/UoM** and **Sample scenarios** downloads before upload.
+
+## Central FBR Catalog upload UI (2026-11-13)
+
+- **EloSync-Frontend:** Central **Catalog → FBR Catalog** page lists shared HS/UoM + scenarios and imports CSV via multipart upload (no SSH/`artisan` required). Gated by `modules.list` / `modules.update`.
+- **EloSync-Backend:** `fbr-catalog` routes require `modules.list`/`modules.update`; import endpoints throttled. Pest: `FbrCatalogImportTest`.
+
+## FBR HS/UoM catalog sync hardening (2026-11-13)
+
+- **EloSync-Backend:** `fbr_hs_uoms.description` widened to `TEXT`. `fbr:sync-hs-uom` / Central CSV import: preserve leading-zero HS codes, default empty `unit_name` to **Others**, rejoin broken description quotes. Pest: `FbrHsUomCatalogSyncTest`.
+
+## FBR Invoicing module 1.0.0 (2026-11-10)
+
+- **EloSync-Backend:** Free Marketplace module `fbr-invoicing` (hard deps **invoices** + **products**; optional companies/contacts). Central shared `fbr_hs_uoms` / `fbr_registration_scenarios`; tenant encrypted credentials; `product_fbr_profiles`; invoice validate→submit with FBR number + submission audit; Artisan `fbr:sync-hs-uom` / `fbr:sync-scenarios`; Central catalog API. Pest: `FbrInvoicingModuleTest`.
+- **EloSync-Frontend:** Billing → FBR Invoicing credentials page; invoice Validate/Submit actions; company FBR buyer fields when entitled; Playwright smoke `test:e2e:fbr-invoicing`.
+- **EloSync-Docs:** User / developer / deployment guides + module-dependencies. No historical client importer (manual pilot onboarding).
 ## Lemon Squeezy Marketplace checkout redirect (2026-11-09)
 
 - **EloSync-Backend:** Billable Marketplace Subscribe with Lemon Squeezy as default always stays **Pending** until the payment webhook, returns a real Lemon Squeezy checkout URL, and requires Variant product mapping even if `capabilities` were incomplete. Settings → Default payment gateway now syncs `payment_gateways.is_default` (so choosing LS no longer silently settles via Manual). Migrate-only upsert for `payment_gateways.code=lemonsqueezy` (idempotent; does not clobber credentials / is_default / is_active).
