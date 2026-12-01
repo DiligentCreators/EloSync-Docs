@@ -33,7 +33,7 @@ Does **not** redesign auth, tenancy, or audit write paths (platform freeze).
 | List responses omit tokens | **Pass** |
 | Audit list `properties` allowlisted (no before/after blobs) | **Pass** |
 | Pagination / sort allowlists | **Pass** |
-| Central session resume after end (`resumeToken` + `skipSessionExpiry`) | **Pass** |
+| Central session resume after end (server `…/return` → `central_token`; no client `resumeToken`) | **Pass** |
 | Impersonation **Expired** status (`is_expired` + UI badge) | **Pass** |
 | FE permission gates + **ErrorState** on tab fetch failure | **Pass** |
 | Pest Impersonation + TenantAuditLog | **Pass** |

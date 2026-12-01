@@ -116,6 +116,10 @@ Response `201` includes session fields plus `target_token` and `expires_at`.
 
 Authorizes when the current Sanctum PAT matches the session’s `personal_access_token_id`, or the actor still holds `users.impersonate` and owns the session. Ends the session, revokes the target PAT, audits `user_impersonation_ended`.
 
+### `POST /user-impersonation/{userImpersonation}/return`
+
+Authenticated by the active target impersonation PAT. Ends the session, revokes the target PAT, and returns a fresh `actor_token` so the SPA never needs to stash the actor bearer in browser storage.
+
 Central platform impersonation (`POST /api/central/v1/tenants/{tenant}/impersonate`) remains a separate product surface.
 
 ## Related
