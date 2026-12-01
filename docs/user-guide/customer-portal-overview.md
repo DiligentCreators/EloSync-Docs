@@ -13,7 +13,7 @@ Free **Operations** Marketplace module that gives invited Contacts a separate lo
 | Operators / workspace users | [customer-portal.md](/user-guide/customer-portal) |
 | Engineers | [customer-portal.md](/developer-guide/customer-portal) |
 | Production / ops | [customer-portal.md](/deployment/customer-portal) |
-| Production readiness | [Staff ↔ portal login cross-links](/deployment/staff-portal-login-cross-links-production-readiness) · [Stripe portal checkout / payments 1.6.0](/deployment/tenant-stripe-portal-checkout-production-readiness) · [1.3.0](/deployment/customer-portal-1-3-0-production-readiness) · [1.1.0](/deployment/customer-portal-1-1-0-production-readiness) · [1.0.0](/deployment/customer-portal-1-0-0-production-readiness) |
+| Production readiness | [Staff ↔ portal login cross-links](/deployment/staff-portal-login-cross-links-production-readiness) · [Payment Gateways 1.0.0](/deployment/tenant-payment-gateways-1-0-0-production-readiness) · [Stripe portal checkout / payments 1.6.0](/deployment/tenant-stripe-portal-checkout-production-readiness) · [1.3.0](/deployment/customer-portal-1-3-0-production-readiness) · [1.1.0](/deployment/customer-portal-1-1-0-production-readiness) · [1.0.0](/deployment/customer-portal-1-0-0-production-readiness) |
 | Tenant API | [../api/tenant-v1-customer-portal.md](/api/tenant-v1-customer-portal) |
 
 ## Capabilities (1.4.0)
@@ -26,7 +26,7 @@ Free **Operations** Marketplace module that gives invited Contacts a separate lo
 - Projects: staff **Share with customer portal** + per-task **Visible to customer**; portal shows milestones/tasks/timeline
 - Document PDF download; quotation/contract acceptance-link from portal (existing public accept pages)
 - Help Desk: customer creates tickets (contact stamped server-side) and public replies; closed/resolved tickets reopen on customer reply
-- **Online invoice Pay now (1.4.0)** — unpaid invoices when workspace Stripe is configured (Payments **1.6.0**); Stripe Checkout → webhook posts a gateway payment
+- **Online invoice Pay now** — unpaid invoices when at least one workspace gateway is ready (free [Payment Gateways](/user-guide/tenant-payment-gateways) module; requires Payments). Customers pick a provider when more than one is ready (Stripe, Creem, or Kelviq); Checkout → webhook posts a gateway payment
 
 ## Permissions (staff)
 
