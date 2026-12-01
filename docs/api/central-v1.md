@@ -25,10 +25,10 @@ Paginated list endpoints populate `meta` (`current_page`, `last_page`, `per_page
 | POST | `/auth/forgot-password` | |
 | POST | `/auth/reset-password` | Body: `email`, `token`, `password`, `password_confirmation` |
 | GET | `/me` | Current user + roles/permissions (+ `avatar_url`) |
-| POST | `/me` | Update profile (`name`, `email`) |
+| POST | `/me` | Update profile (`name`, `email`). Email change requires `current_password`, clears verification, sends verify mail. |
 | POST | `/me/avatar` | Upload profile picture (`multipart/form-data` field `file`; jpg/png/webp, max 2 MB) |
 | DELETE | `/me/avatar` | Remove profile picture |
-| POST | `/me/change-password` | Body: `old_password`, `password`, `password_confirmation`, optional `revoke_other_sessions` (default `true`). Throttled (`auth-sensitive`). |
+| POST | `/me/change-password` | Body: `old_password`, `password`, `password_confirmation`. Always revokes other sessions (+ integration tokens). Optional `revoke_other_sessions` is ignored. Throttled (`auth-sensitive`). |
 | GET | `/me/sessions` | List active bearer sessions for the current user. |
 | DELETE | `/me/sessions/{token}` | Revoke one session by token id. |
 | POST | `/me/sessions/revoke-others` | Revoke all sessions except the current token. |

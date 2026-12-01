@@ -112,8 +112,7 @@ See [Attendance](/user-guide/attendance).
 
 | Field | Behavior |
 |-------|----------|
-| **Session timeout (minutes)** | How long a signed-in user may stay idle before the app signs them out. Inherits the Central platform default when not customized. |
-| **Never timeout** | Sets timeout to `0` so users stay signed in until they use **Sign out** (or an admin revokes their token). Issues a non-expiring API token for that workspace. |
+| **Session timeout (minutes)** | How long a signed-in user may stay idle before the app signs them out (`1`–`43200`). Inherits the Central platform default when not customized. Never-expire (`0`) is no longer available. |
 
 Password length / special-character rules stay under Central Settings.
 

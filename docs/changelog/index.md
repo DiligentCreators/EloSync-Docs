@@ -1,3 +1,9 @@
+## Security PR-3 — Tokens + email (2026-12-01)
+
+- **EloSync-Backend:** Portal Sanctum tokens always get `expires_at` from workspace/Central `session_lifetime_minutes` (clamped 1–43200). Tenant `session_lifetime_minutes` rejects `0` (never-expire deprecated); migration/clamp normalizes legacy zeros to `120`. Integration API tokens mint with scoped abilities and are blocked from users/roles/impersonate/developers; password change / role change / suspend revoke them. Profile email change requires `current_password`, clears `email_verified_at`, and sends verification. Profile password change always revokes other sessions + integration tokens (client flag ignored). 2FA confirm/disable also revokes other sessions + integration tokens. Impersonation `resumeToken` deferred to PR-4. Pest: `PortalTokenExpiryTest`, `DeveloperApiTokenSecurityTest`, `ProfileSecurityHardeningTest`.
+- **EloSync-Frontend:** Removed never-timeout toggle; session lifetime min 1. Profile email change asks for current password; password change UI always signs out other devices.
+- **EloSync-Docs:** Authentication / tenant settings / developers API + this changelog. Notes PR-4 deferral for server-side impersonation resume.
+
 ## Security PR-2 — Privilege ceiling (2026-12-01)
 
 - **EloSync-Backend:** Tenant role permission grants are capped to permissions the actor already holds (workspace Owner / `superadmin` exempt). Cloning protected roles is forbidden; reserved clone names (e.g. `superadmin`) are rejected; clone also refuses sources whose permissions exceed the actor. Role assignment rejects roles that outrank the actor while keeping API blocks on assigning Owner. User email changes are denied when the target outranks the actor; admin password reset always revokes the target’s Sanctum tokens and writes `tenant_user_password_reset` audit. Impersonation remains non-Owner. Pest: `PrivilegeCeilingTest`, `UserTakeoverMitigationTest`.
@@ -10,6 +16,7 @@
 - **EloSync-Docs:** Central API + Meta App Setup permission notes; customer-portal / projects API sanitize notes; this changelog.
 - **Ops:** Rotate Meta Lead Ads app secret + webhook verify token after deploy.
 - **Deferred (PR-4):** SPA/API `Content-Security-Policy` — not small/safe in this PR (Vite, third-party scripts, hosting).
+
 
 ## Lemon Squeezy Marketplace checkout redirect (2026-11-09)
 
