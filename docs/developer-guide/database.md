@@ -724,7 +724,7 @@ Catalog (see `App\Support\SystemSettingDefinitions`):
 | localization | `date_format`, `time_format` |
 | mail | `mail_driver`, `mail_host`, `mail_port`, `mail_username`, `mail_password`, `mail_encryption`, `mail_from_name`, `mail_from_address` |
 | branding | `button_color`, `support_email`, `logo_path`, `favicon_path` |
-| security | `session_lifetime_minutes`, `password_min_length`, `password_require_special` |
+| security | `session_lifetime_minutes`, `password_min_length`, `password_require_uppercase`, `password_require_special` |
 | maintenance | `maintenance_mode`, `maintenance_message`, `maintenance_eta` |
 | billing | `invoice_prefix`, `proration_mode`, `trial_enabled`, `stripe_enabled`, `stripe_webhook_configured`, `default_payment_gateway` |
 

@@ -27,6 +27,7 @@ Central links: `{FRONTEND_URL}/central/reset-password/{token}?email=`
 Central Settings → Security:
 
 - `password_min_length`
+- `password_require_uppercase`
 - `password_require_special`
 
 Enforced by `App\Rules\PasswordRule` on registration, reset, and change-password flows. Do not duplicate validation in clients beyond UX hints.

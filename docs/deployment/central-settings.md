@@ -8,7 +8,7 @@
 4. Configure **Mail** in Central UI (or via API) with production SMTP; send a test email. Set **Operator notification email** if operators should receive new feedback, beta applications, and self-service workspace signups. Leave it blank to send none of those.
 5. Set Application Name, Company Name, timezone, locale, currency, date/time formats.
 6. Upload logo + favicon; set button color and support email.
-7. Confirm password policy (min length / special character) matches security policy.
+7. Confirm password policy (min length / uppercase / special character) matches security policy.
 8. Leave **Tenant maintenance** off unless intentionally draining the Tenant Application.
 9. Confirm **Registration enabled** matches go-live policy (closed → dedicated SPA page + API `403`).
 
