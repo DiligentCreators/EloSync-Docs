@@ -1,3 +1,9 @@
+## Central clear any workspace user lockout (2026-12-02)
+
+- **EloSync-Backend:** `POST /api/central/v1/tenants/{tenant}/clear-user-lockout` (`tenants.update`, body `email`, throttle 10/min) clears lockout for any user in that workspace. Audited as `workspace_user_lockout_cleared`. Pest: `TenantClearUserLockoutTest`.
+- **EloSync-Frontend:** Tenant details always shows **Clear login lockout** (email dialog; defaults to workspace contact email).
+- **EloSync-Docs:** Central API / Admin UI / auth / troubleshooting + this changelog.
+
 ## Central clear workspace owner lockout (2026-12-02)
 
 - **EloSync-Backend:** `POST /api/central/v1/tenants/{tenant}/clear-owner-lockout` (`tenants.update`, throttle 10/min) clears the workspace owner’s login lockout via `LoginLockoutService`. Tenant detail `owner` exposes `is_login_locked` / `locked_until` / `failed_login_attempts`. Platform audit `workspace_owner_lockout_cleared`. Pest: `TenantClearOwnerLockoutTest`.

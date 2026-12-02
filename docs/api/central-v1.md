@@ -64,6 +64,7 @@ Paginated list endpoints populate `meta` (`current_page`, `last_page`, `per_page
 | POST | `/tenants/{tenant}/verify-owner` | `tenants.verify` | Marks workspace owner email verified |
 | POST | `/tenants/{tenant}/owner-credentials` | `tenants.update` | Update owner login email and/or password. Body: optional `owner_email`, optional `password` + `password_confirmation` (at least one required). Password change revokes owner Sanctum tokens. When the contact `tenants.email` matched the previous owner email, it is synced to the new address. |
 | POST | `/tenants/{tenant}/clear-owner-lockout` | `tenants.update` | Clears persisted login lockout on the workspace owner (`failed_login_attempts` / `locked_until` + auth-login RateLimiter). Throttled `10/min`. Audited as `workspace_owner_lockout_cleared`. Tenant detail `owner` includes `is_login_locked`, `locked_until`, `failed_login_attempts`. |
+| POST | `/tenants/{tenant}/clear-user-lockout` | `tenants.update` | Body: `email` (required). Clears login lockout for any user in that workspace. 422 if email is missing from the workspace or the user is soft-deleted. Throttled `10/min`. Audited as `workspace_user_lockout_cleared`. |
 | POST | `/tenants/{tenant}/branded-domain/mark-ssl-provisioned` | `tenants.update` | After Forge / proxy TLS is live for the workspace custom domain |
 | GET | `/tenants/{tenant}/entitlements` | `tenants.read` | `{ core, modules }` — licensing only |
 | POST | `/tenants/{tenant}/modules` | `module-subscriptions.create` | Install module — body: `module_id`, optional `billing_cycle` |
