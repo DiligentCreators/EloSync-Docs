@@ -84,4 +84,4 @@ Central administrators must also verify their invited email address before acces
 
 Failed Central login attempts email the targeted admin and the platform support mailbox (when configured). After too many failures the account locks temporarily.
 
-If an account is locked, another administrator with **Clear login lockout** (`users.clear-lockout`) can open **Users**, find the row marked **Locked**, and choose **Clear login lockout** so the person can sign in immediately without waiting for the lockout window. The same action is available in workspace **Administration → Users** for tenant accounts.
+If an account is locked, another administrator with **Clear login lockout** (`users.clear-lockout`) can open **Users**, find the row marked **Locked**, and choose **Clear login lockout** so the person can sign in immediately without waiting for the lockout window. The same action is available in workspace **Administration → Users** for tenant accounts. If the **workspace owner** is locked and no other workspace admin can help, a Central operator opens that tenant’s detail page and chooses **Clear owner lockout** (`tenants.update`).
