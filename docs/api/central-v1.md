@@ -88,7 +88,7 @@ Tenant create/update body: `company_name`, `workspace_name?`, `slug?`, `email`, 
 | DELETE | `/users/{user}/force` | `users.force.delete` | |
 | POST | `/users/{user}/suspend` | `users.suspend` | |
 | POST | `/users/{user}/unsuspend` | `users.unsuspend` | |
-| POST | `/users/{user}/clear-lockout` | `users.clear-lockout` | Clears `failed_login_attempts` / `locked_until`; not allowed on self or protected users |
+| POST | `/users/{user}/clear-lockout` | `users.clear-lockout` | Clears `failed_login_attempts` / `locked_until`; `throttle:10,1`; not allowed on self or protected users |
 | POST | `/users/{user}/change-password` | `users.reset-password` | |
 | GET | `/users/{user}/activity` | `users.read` (or self) | Up to 50 recent `spatie/laravel-activitylog` entries for the user |
 

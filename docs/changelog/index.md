@@ -1,3 +1,8 @@
+## Clear login lockout hardening (2026-12-02)
+
+- **EloSync-Backend:** Tenant clear-lockout writes `tenant_user_lockout_cleared`; Central + Tenant routes use `throttle:10,1`. Pest adds protected central user + cross-tenant isolation cases.
+- **EloSync-Docs:** Audit page updated for security-review follow-ups.
+
 ## Clear login lockout from Users (2026-12-02)
 
 - **EloSync-Backend:** `POST /users/{user}/clear-lockout` on Central and Tenant APIs clears persisted failed-login lockouts (`failed_login_attempts` / `locked_until`) via `LoginLockoutService` (also clears the `auth-login` RateLimiter key by email). New permission `users.clear-lockout` (seeded + granted to roles that already hold suspend/unsuspend). User list/show resources expose `is_login_locked`, `locked_until`, and `failed_login_attempts`. Pest: `ClearLoginLockoutTest` (Central + Tenant).
