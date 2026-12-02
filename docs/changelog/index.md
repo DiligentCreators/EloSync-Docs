@@ -1,8 +1,8 @@
 ## Clear login lockout from Users (2026-12-02)
 
-- **EloSync-Backend:** `POST /users/{user}/clear-lockout` on Central and Tenant APIs clears persisted failed-login lockouts (`failed_login_attempts` / `locked_until`) via `LoginLockoutService`. New permission `users.clear-lockout` (seeded + granted to roles that already hold suspend/unsuspend). User list/show resources expose `is_login_locked`, `locked_until`, and `failed_login_attempts`. Pest: `ClearLoginLockoutTest` (Central + Tenant).
-- **EloSync-Frontend:** Users row menu **Clear login lockout** when locked; status badge **Locked**; view sheet shows locked-until.
-- **EloSync-Docs:** Auth user/developer notes + Central/Tenant Users API + this changelog.
+- **EloSync-Backend:** `POST /users/{user}/clear-lockout` on Central and Tenant APIs clears persisted failed-login lockouts (`failed_login_attempts` / `locked_until`) via `LoginLockoutService` (also clears the `auth-login` RateLimiter key by email). New permission `users.clear-lockout` (seeded + granted to roles that already hold suspend/unsuspend). User list/show resources expose `is_login_locked`, `locked_until`, and `failed_login_attempts`. Pest: `ClearLoginLockoutTest` (Central + Tenant).
+- **EloSync-Frontend:** Users row menu **Clear login lockout** when locked; status badge **Locked**; view sheet shows locked-until. Headed Playwright: `tenant-users.clear-lockout.headed.spec.ts`.
+- **EloSync-Docs:** Auth user/developer notes + Central/Tenant Users API + [production audit](/developer-guide/clear-login-lockout-audit) + this changelog.
 
 ## Security PR-4 — Hardening leftovers (2026-12-01)
 

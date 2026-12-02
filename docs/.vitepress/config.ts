@@ -305,6 +305,7 @@ export default withMermaid(defineConfig({
           text: 'Auth, RBAC & Settings',
           items: [
             { text: 'Authentication', link: '/developer-guide/authentication' },
+            { text: 'Clear login lockout audit', link: '/developer-guide/clear-login-lockout-audit' },
             { text: 'Tenant RBAC', link: '/developer-guide/tenant-rbac' },
             { text: 'Central Settings', link: '/developer-guide/central-settings' },
             { text: 'Tenant Settings', link: '/developer-guide/tenant-settings' },
