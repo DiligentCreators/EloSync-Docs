@@ -81,6 +81,8 @@ Clears persisted failed-login lockout fields (`failed_login_attempts`, `locked_u
 | Middleware / policy | Value |
 |---------------------|-------|
 | Permission | `users.clear-lockout` |
+| Throttle | `throttle:10,1` |
+| Audit | `tenant_user_lockout_cleared` |
 | Policy | `TenantUserPolicy::clearLockout` — denies self; **allows** workspace owners (unlike suspend) |
 
 List/show include `is_login_locked`, `locked_until`, and `failed_login_attempts`.
