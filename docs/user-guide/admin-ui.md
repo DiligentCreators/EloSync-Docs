@@ -84,7 +84,8 @@ Header actions:
 
 - Lifecycle: edit, archive, delete, restore, force-delete
 - **Owner login** (`tenants.update`): when an owner exists — dialog to change the owner **login** email and/or set a new password (`POST /tenants/{id}/owner-credentials`). This is distinct from the workspace contact **Email** on Overview. Password changes revoke the owner's API sessions. Audited as `workspace_owner_credentials_updated`.
-- **Clear owner lockout** (`tenants.update`): shown when the owner is login-locked — confirms then `POST /tenants/{id}/clear-owner-lockout` so a sole locked owner can sign in again without waiting. Overview owner line includes **Locked** when applicable. Audited as `workspace_owner_lockout_cleared`.
+- **Clear login lockout** (`tenants.update`): always available — dialog asks for the workspace user **email**, then `POST /tenants/{id}/clear-user-lockout`. Use this when any member (not only the owner) is locked out. Audited as `workspace_user_lockout_cleared`.
+- **Clear owner lockout** (`tenants.update`): shown when the owner is login-locked — one-click confirm then `POST /tenants/{id}/clear-owner-lockout`. Overview owner line includes **Locked** when applicable. Audited as `workspace_owner_lockout_cleared`.
 - **Impersonate** (`impersonation.start`): reason dialog → `POST /tenants/{id}/impersonate`; end via `POST /impersonation/{id}/end`. The reason is stored on `impersonation_sessions` and in platform audit properties, and appears on the Impersonation and Audit Logs tabs. The start response includes `workspace` (`slug` / `domain`) so the SPA replaces any stale shared-host workspace hint before calling the tenant API.
 
 Plan subscription and usage-limit cards removed.

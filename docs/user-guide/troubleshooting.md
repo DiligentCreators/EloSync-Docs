@@ -13,7 +13,7 @@ Register with the same email address you applied with.
 An Owner or Admin opens **Administration → Users**, then the row menu, and chooses **Resend verification** or **Mark as verified**.
 
 **Sign-in says "Too many failed login attempts."**
-The account is temporarily locked after repeated wrong passwords. Wait for the countdown, or ask an admin with **Clear login lockout** to open **Users**, find the **Locked** row, and clear the lockout (Central **Users** for platform admins; workspace **Administration → Users** for tenant accounts). If the **workspace owner** is locked and no other workspace admin can unlock them, a Central operator with `tenants.update` opens that tenant’s detail page and chooses **Clear owner lockout**.
+The account is temporarily locked after repeated wrong passwords. Wait for the countdown, or ask an admin with **Clear login lockout** to open **Users**, find the **Locked** row, and clear the lockout (Central **Users** for platform admins; workspace **Administration → Users** for tenant accounts). A Central operator with `tenants.update` can also open the tenant detail page, choose **Clear login lockout**, and enter the locked user’s email (workspace contact email is often different from the Owner email).
 
 **A module won't install.**
 It probably needs another module first. See [Module dependencies](/user-guide/module-dependencies).
