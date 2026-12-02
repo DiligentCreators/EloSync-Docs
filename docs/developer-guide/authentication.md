@@ -105,7 +105,7 @@ On the shared tenant SPA (`/forgot-password`, `/reset-password/{token}`), users 
 | Email link | `{FRONTEND_URL}/reset-password/{token}?email=` | `{FRONTEND_URL}/central/reset-password/{token}?email=` |
 | Reset | `POST /api/tenant/v1/auth/reset-password` | `POST /api/central/v1/auth/reset-password` |
 
-Both reset endpoints use `App\Rules\PasswordRule`, which reads Central settings (`password_min_length`, `password_require_special`) plus always-on complexity rules.
+Both reset endpoints use `App\Rules\PasswordRule`, which reads Central settings (`password_min_length`, `password_require_uppercase`, `password_require_special`) plus always-on complexity rules.
 
 Set `FRONTEND_URL` in the backend `.env` so reset/invite emails open the SPA.
 

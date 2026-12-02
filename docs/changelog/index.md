@@ -1,3 +1,9 @@
+## Password uppercase toggle + lockout menu visibility (2026-12-02)
+
+- **EloSync-Backend:** Central setting `password_require_uppercase` (Security group; default on). `PasswordRule` / public bootstrap honor the toggle. Pest: SystemSettings + TenantAuth coverage.
+- **EloSync-Frontend:** Central Settings → Security **Require uppercase letter in passwords**. Password forms/validation follow the central policy. Users row menu always shows **Clear login lockout** (disabled with “Not locked” when the account is not locked).
+- **EloSync-Docs:** Central settings / auth / API notes + this changelog.
+
 ## Clear login lockout hardening (2026-12-02)
 
 - **EloSync-Backend:** Tenant clear-lockout writes `tenant_user_lockout_cleared`; Central + Tenant routes use `throttle:10,1`. Pest adds protected central user + cross-tenant isolation cases.
@@ -6,7 +12,7 @@
 ## Clear login lockout from Users (2026-12-02)
 
 - **EloSync-Backend:** `POST /users/{user}/clear-lockout` on Central and Tenant APIs clears persisted failed-login lockouts (`failed_login_attempts` / `locked_until`) via `LoginLockoutService` (also clears the `auth-login` RateLimiter key by email). New permission `users.clear-lockout` (seeded + granted to roles that already hold suspend/unsuspend). User list/show resources expose `is_login_locked`, `locked_until`, and `failed_login_attempts`. Pest: `ClearLoginLockoutTest` (Central + Tenant).
-- **EloSync-Frontend:** Users row menu **Clear login lockout** when locked; status badge **Locked**; view sheet shows locked-until. Headed Playwright: `tenant-users.clear-lockout.headed.spec.ts`.
+- **EloSync-Frontend:** Users row menu **Clear login lockout** (enabled when locked); status badge **Locked**; view sheet shows locked-until. Headed Playwright: `tenant-users.clear-lockout.headed.spec.ts`.
 - **EloSync-Docs:** Auth user/developer notes + Central/Tenant Users API + [production audit](/developer-guide/clear-login-lockout-audit) + this changelog.
 
 ## Security PR-4 — Hardening leftovers (2026-12-01)
