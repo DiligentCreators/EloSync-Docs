@@ -15,6 +15,7 @@ When the **Employees** module is installed, creating a user shows **Create emplo
 | Edit | Row menu → **Edit** → update details, roles, lead-assignment exclusion, and all-users daily summary. You cannot change the email of someone who has permissions you do not. |
 | Create employee record | Row menu → **Create employee record** when Employees is installed and the user has no linked employee yet (`employees.create`) |
 | Activate / Deactivate | Suspend / Unsuspend (when available) |
+| Clear login lockout | Row menu → **Clear login lockout** when status is **Locked** (too many failed sign-ins; requires `users.clear-lockout`) |
 | Reset password | Row menu → change password (signs the person out of all workspace sessions) |
 | Login as user | Row menu → **Login as user** (requires `users.impersonate`; Owner only by default). Cannot target yourself or the workspace Owner. Reason is required; ends via the amber banner. |
 | Resend verification | Row menu → **Resend verification** (unverified users; requires `users.verify`) |

@@ -72,6 +72,19 @@ Example create payload fragment:
 
 These columns are not mass-assignable on the `User` model; `TenantUserService` applies them via `forceFill` after validation.
 
+## Clear login lockout
+
+### `POST /users/{user}/clear-lockout`
+
+Clears persisted failed-login lockout fields (`failed_login_attempts`, `locked_until`) so the user can sign in without waiting for the lockout window.
+
+| Middleware / policy | Value |
+|---------------------|-------|
+| Permission | `users.clear-lockout` |
+| Policy | `TenantUserPolicy::clearLockout` — denies self; **allows** workspace owners (unlike suspend) |
+
+List/show include `is_login_locked`, `locked_until`, and `failed_login_attempts`.
+
 ## Privilege ceiling (roles & users)
 
 Workspace **Owners** (`superadmin`) may grant any installed-module permission and assign any non-protected role. Other actors:
