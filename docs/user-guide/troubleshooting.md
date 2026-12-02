@@ -12,6 +12,9 @@ Register with the same email address you applied with.
 **A teammate never got the verification email.**
 An Owner or Admin opens **Administration → Users**, then the row menu, and chooses **Resend verification** or **Mark as verified**.
 
+**Sign-in says "Too many failed login attempts."**
+The account is temporarily locked after repeated wrong passwords. Wait for the countdown, or ask an admin with **Clear login lockout** to open **Users**, find the **Locked** row, and clear the lockout (Central **Users** for platform admins; workspace **Administration → Users** for tenant accounts).
+
 **A module won't install.**
 It probably needs another module first. See [Module dependencies](/user-guide/module-dependencies).
 

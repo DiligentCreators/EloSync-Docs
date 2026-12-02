@@ -1,3 +1,9 @@
+## Clear login lockout from Users (2026-12-02)
+
+- **EloSync-Backend:** `POST /users/{user}/clear-lockout` on Central and Tenant APIs clears persisted failed-login lockouts (`failed_login_attempts` / `locked_until`) via `LoginLockoutService`. New permission `users.clear-lockout` (seeded + granted to roles that already hold suspend/unsuspend). User list/show resources expose `is_login_locked`, `locked_until`, and `failed_login_attempts`. Pest: `ClearLoginLockoutTest` (Central + Tenant).
+- **EloSync-Frontend:** Users row menu **Clear login lockout** when locked; status badge **Locked**; view sheet shows locked-until.
+- **EloSync-Docs:** Auth user/developer notes + Central/Tenant Users API + this changelog.
+
 ## Security PR-4 — Hardening leftovers (2026-12-01)
 
 - **EloSync-Backend:** Impersonation resume is server-issued (`POST …/impersonation/{id}/return`, `POST …/user-impersonation/{id}/return`) so SPAs do not stash admin/actor bearers. User FormRequests authorize before unique email probes; staff/central emails remain platform-global unique (documented). List sort allowlists (`TenantUserService`, Leads, Products, Central users, …) reject invalid/sensitive columns with `422`. Reserved workspace slugs reuse/expand `short-links.reserved_slugs` on register/create/update. Production `TrustHosts` + `TRUSTED_PROXIES` / `TRUSTED_HOSTS`; portal `portal.user` tenant bind middleware. `LeadPolicy` delete/restore/forceDelete match assignee visibility. Postmark webhook compare is constant-time; Telescope defaults off outside local. CSP remains deferred (SPA + third-party surface). Pest: `ImpersonationReturnTest`, `SortAllowlistTest`, `ReservedWorkspaceSlugTest`, `AuthBeforeValidationTest`, `LeadPolicyDeleteScopeTest`, `PortalTenantBindTest`.
