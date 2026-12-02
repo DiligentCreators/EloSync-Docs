@@ -38,7 +38,7 @@ Wrong-password attempts against a live Central account email:
 
 Ordinary failures are throttled (one mail per account+IP per 15 minutes). Account lockouts always notify. Set **Central → Settings → Support email** so operators see probes even when the secret SPA path is guessed.
 
-Persisted lockouts live on `central_users` / `users` (`failed_login_attempts`, `locked_until`; `LoginLockoutService`, 5 attempts → 15 minutes). Admins with `users.clear-lockout` can clear them via `POST /api/{central|tenant}/v1/users/{user}/clear-lockout` (Users UI: **Clear login lockout**). Production checklist: [Clear login lockout audit](/developer-guide/clear-login-lockout-audit).
+Persisted lockouts live on `central_users` / `users` (`failed_login_attempts`, `locked_until`; `LoginLockoutService`, 5 attempts → 15 minutes). Admins with `users.clear-lockout` can clear them via `POST /api/{central|tenant}/v1/users/{user}/clear-lockout` (Users UI: **Clear login lockout**). Central operators with `tenants.update` can also clear a workspace owner’s lockout via `POST /api/central/v1/tenants/{tenant}/clear-owner-lockout` (tenant detail **Clear owner lockout**). Production checklist: [Clear login lockout audit](/developer-guide/clear-login-lockout-audit).
 
 ```mermaid
 flowchart LR

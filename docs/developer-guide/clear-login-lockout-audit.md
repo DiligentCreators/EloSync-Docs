@@ -1,23 +1,24 @@
 # Clear login lockout — production readiness audit
 
-**Scope:** Central + Tenant `POST /users/{user}/clear-lockout`, `users.clear-lockout` permission, Users UI, Pest coverage.  
-**Date:** 2026-12-02 (updated after security-review hardening follow-up)  
+**Scope:** Central + Tenant `POST /users/{user}/clear-lockout`, Central `POST /tenants/{tenant}/clear-owner-lockout`, `users.clear-lockout` / `tenants.update`, Users + tenant-detail UI, Pest coverage.  
+**Date:** 2026-12-02 (updated for Central owner unlock)  
 **Verdict:** Production-ready after migrate + permission grant.
 
 ## Summary
 
 | Area | Status |
 |------|--------|
-| AuthZ (policy + permission) | Pass (`users.clear-lockout` in central + tenant permission configs) |
+| AuthZ (policy + permission) | Pass (`users.clear-lockout` in central + tenant permission configs; owner unlock uses `tenants.update`) |
 | Soft-delete / self-clear | Pass (tenant denies self; Central `superadmin` Gate::before can bypass — platform convention) |
 | Owner unlock (tenant) | Pass (allowed by design for recovery; documented) |
+| Owner unlock (Central) | Pass (`clear-owner-lockout` + tenant detail button when `owner.is_login_locked`) |
 | Persisted lockout clear | Pass (`LoginLockoutService::clear`) |
 | HTTP rate-limit companion clear | Pass (clears `auth-login` limiter key by email) |
-| Clear-lockout route throttle | Pass (`throttle:10,1` on Central + Tenant) |
-| Audit trail (Central) | Pass (`central_user_lockout_cleared`) |
+| Clear-lockout route throttle | Pass (`throttle:10,1` on Central + Tenant user clear + Central owner clear) |
+| Audit trail (Central) | Pass (`central_user_lockout_cleared`, `workspace_owner_lockout_cleared`) |
 | Audit trail (Tenant) | Pass (`tenant_user_lockout_cleared`) |
-| API contract / SPA fields | Pass (`is_login_locked`, `locked_until`, `failed_login_attempts`) |
-| Pest | Pass (`ClearLoginLockoutTest` Central + Tenant, including protected-user + cross-tenant isolation) |
+| API contract / SPA fields | Pass (`is_login_locked`, `locked_until`, `failed_login_attempts` on users + tenant `owner`) |
+| Pest | Pass (`ClearLoginLockoutTest` Central + Tenant; `TenantClearOwnerLockoutTest`) |
 | Playwright headed | Covered by `tenant-users.clear-lockout.headed.spec.ts` |
 
 ## Vulnerabilities reviewed
@@ -41,3 +42,4 @@
 2. Run migrations (`2026_12_02_112200_add_users_clear_lockout_permission`).
 3. Confirm roles with suspend/unsuspend received `users.clear-lockout`.
 4. Smoke: lock a test user → Users shows **Locked** → **Clear login lockout** → login succeeds.
+5. Smoke: lock a workspace owner → Central tenant detail shows **Clear owner lockout** → owner can sign in.

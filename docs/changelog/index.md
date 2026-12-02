@@ -1,3 +1,9 @@
+## Central clear workspace owner lockout (2026-12-02)
+
+- **EloSync-Backend:** `POST /api/central/v1/tenants/{tenant}/clear-owner-lockout` (`tenants.update`, throttle 10/min) clears the workspace owner’s login lockout via `LoginLockoutService`. Tenant detail `owner` exposes `is_login_locked` / `locked_until` / `failed_login_attempts`. Platform audit `workspace_owner_lockout_cleared`. Pest: `TenantClearOwnerLockoutTest`.
+- **EloSync-Frontend:** Tenant details shows **Clear owner lockout** when the owner is locked; Overview owner line notes **Locked**.
+- **EloSync-Docs:** Central API / Admin UI / auth / troubleshooting + this changelog.
+
 ## Password uppercase toggle + lockout menu visibility (2026-12-02)
 
 - **EloSync-Backend:** Central setting `password_require_uppercase` (Security group; default on). `PasswordRule` / public bootstrap honor the toggle. Pest: SystemSettings + TenantAuth coverage.
