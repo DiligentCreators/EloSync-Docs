@@ -74,7 +74,7 @@ Tenant routes also run `tenancy` + `tenant.available`. Workspace resolution pref
 
 When a Bearer token is present, that token's workspace wins even if `X-Tenant-Domain` points at another tenant (shared-host SPA + Central impersonation). The SPA also omits `X-Tenant-Domain` whenever a Bearer is attached. A true missing-workspace case with no Bearer still returns **400** with `code: workspace_required`; the SPA treats that as session expiry on authenticated API calls (not `skipAuth`) so idle token-clear races hard-redirect to login instead of toasting.
 
-Tenant and Customer Portal token TTL come from the workspace `session_lifetime_minutes` setting (`1`–`43200`; never-expire `0` is rejected and legacy zeros migrate/clamp to `120`), falling back to Central when unset. Remember-me still extends a positive TTL to at least 30 days.
+Tenant and Customer Portal token TTL come from the workspace `session_lifetime_minutes` setting (`1`–`43200`; never-expire `0` is rejected and legacy zeros migrate/clamp to `120`), falling back to Central when unset. Remember-me still extends a positive TTL to at least 30 days. The SPA idle monitor uses the same minutes value but **clamps** the `setTimeout` delay to the browser 32-bit signed max (~24.8 days / 35791 minutes) so a 30-day setting cannot overflow and log users out immediately after sign-in.
 
 The tenant SPA always stores the bearer token in **`localStorage`** (`dc_saas_token_tenant`) so new browser tabs share the same session. **Keep me signed in for 30 days** only affects the `remember` flag sent at login (server TTL). Central tokens still use `localStorage` when remember-me is checked and `sessionStorage` otherwise. Legacy tenant tokens found only in `sessionStorage` are promoted to `localStorage` on read.
 

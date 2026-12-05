@@ -1,3 +1,8 @@
+## SPA idle timeout overflow (session kick after login) (2026-12-05)
+
+- **EloSync-Frontend:** `sessionIdleTimeoutMs` clamps delays to the browser `setTimeout` 32-bit signed max (~24.8 days). Values like workspace `session_lifetime_minutes = 43200` (30 days) previously overflowed and fired **immediately**, clearing the token and redirecting to `/login?session=expired` with **no 401**. Vitest covers the clamp.
+- **EloSync-Docs:** Auth developer + user guide note the SPA clamp vs server token TTL.
+
 ## Central clear any workspace user lockout (2026-12-02)
 
 - **EloSync-Backend:** `POST /api/central/v1/tenants/{tenant}/clear-user-lockout` (`tenants.update`, body `email`, throttle 10/min) clears lockout for any user in that workspace. Audited as `workspace_user_lockout_cleared`. Pest: `TenantClearUserLockoutTest`.
