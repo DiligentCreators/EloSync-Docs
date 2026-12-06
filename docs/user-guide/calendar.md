@@ -69,6 +69,6 @@ If your workspace admin has `calendar.manage_integrations`, a **Sync** button ap
 **What is not synced:**
 
 - External (pulled) events are view-only in EloSync — edit them in Google/Outlook.
-- Named team calendars still push through each event’s organizer connection (there is no separate shared Google/Outlook calendar resource yet).
+- Named team calendars can have their own Google/Outlook links (secondary provider calendars + watches via `provider_links`) as of calendar **1.10.0**.
 
 If **Connect account** is disabled with a "not configured on this platform" badge, ask your platform operator to configure that provider's OAuth app (see [Calendar deployment](/deployment/calendar)).
