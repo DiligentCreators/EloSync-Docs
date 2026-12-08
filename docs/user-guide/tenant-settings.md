@@ -12,7 +12,8 @@ You need permission to view/update settings (workspace owners have this by defau
 
 **Timezone** under General is the single clock for the whole workspace. When it is set to e.g. `Asia/Karachi`, every date and time in the Tenant Application follows that zone — not the server’s UTC clock and not the browser’s local zone alone:
 
-- Daily Reminder Time (task digest + daily CRM summary emails)
+- Daily Reminder Time (task digest + follow-up digest + daily CRM summary emails)
+- Follow-up reminder lead time (individual due nudges before `due_at`)
 - Contract renewal notice window (in-app alerts for Active contracts nearing end date)
 - Task due dates and lead follow-up due times
 - Meeting and calendar start/end times (and meeting reminders)
@@ -29,7 +30,8 @@ There is no separate attendance or meeting timezone. Change **Timezone** once; a
 | **Company Name** | Used in emails and documents. |
 | **Timezone** | Workspace wall-clock zone for reminders, due dates, meetings, calendar, and attendance. Inherit from Central when not customized. |
 | **Locale / Currency** | Workspace defaults. Inherit from Central when not customized. |
-| **Daily Reminder Time** | Local workspace time (default `09:00`) in **Timezone** — not server UTC — for the daily CRM summary email and the consolidated task due digest. Assignees still get in-app alerts per due/overdue task. |
+| **Daily Reminder Time** | Local workspace time (default `09:00`) in **Timezone** — not server UTC — for the daily CRM summary email, the consolidated task due digest, and the **daily follow-up digest**. Assignees still get in-app alerts per due/overdue task. |
+| **Follow-up reminder lead time** | Minutes before each follow-up’s due time to send the individual due nudge (default **30**; presets **15 / 30 / 60**). In-app always; email only if the matching follow-up due toggle is on. |
 | **Contract renewal notice (days)** | How many days before an **Active** contract’s end date to show an in-app renewal reminder (`contract_renewal_notice_days`, default **30**, range 1–365). Requires the Contracts module. |
 | **Require phone on contract accept** | When on, public contract sign links require a mobile number (`contracts.acceptance_require_phone`, default **off**). Requires Contracts. |
 | **Require signature image on contract accept** | When on, customers must draw or upload a signature image (`contracts.acceptance_require_signature_image`, default **off**). Requires Contracts; enabling requires Storage (Settings switch disabled / API 422 without it). |
@@ -51,7 +53,7 @@ There is no separate attendance or meeting timezone. Change **Timezone** once; a
 | **Task completed / reopened** | A task is completed or reopened |
 | **Mentioned in a task comment** | Someone @mentions you in a task comment |
 | **Follow-up created** | A lead follow-up is created |
-| **Follow-up due / overdue** | A lead follow-up becomes due or overdue |
+| **Follow-up due / daily digest** | Lead follow-up due nudge (before due time) and inclusion in the daily follow-up digest email |
 | **Mentioned in a lead note** | Someone @mentions you in a lead note |
 | **Mentioned in a help desk note** | Someone @mentions you in an internal help desk note |
 | **Mentioned in … note** (per module) | Someone @mentions you in a staff note on that record (company, contact, invoice, quotation, estimate, and other note-capable modules). Each module has its own toggle; defaults are off. |
@@ -64,6 +66,8 @@ Always sent (not toggleable here):
 
 - Daily task due digest and daily CRM summary (at **Daily Reminder Time**)
 - Auth emails (password reset, email verification)
+
+Follow-up digests (at **Daily Reminder Time**) honor the follow-up due email toggles above. In-app digest and individual due nudges still fire when those toggles are off.
 
 ## Team Chat
 

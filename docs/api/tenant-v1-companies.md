@@ -80,7 +80,7 @@ Same shape as [Contacts follow-ups](/api/tenant-v1-contacts#follow-ups-1-7-0), s
 - `PUT /companies/{id}/follow-ups/{followUpId}` — partial update; changing `due_at` reschedules
 - `POST /companies/{id}/follow-ups/{followUpId}/complete` — marks completed
 
-Creating/updating/completing recomputes `companies.next_follow_up_at` (earliest pending `due_at`) and, when Calendar is entitled, upserts/clears a `company` calendar projection. Due/overdue reminders (workspace-local "today") are sent by the daily `crm:send-due-notifications` job to the follow-up's `assigned_to` (falling back to the company's assignee).
+Creating/updating/completing recomputes `companies.next_follow_up_at` (earliest pending `due_at`) and, when Calendar is entitled, upserts/clears a `company` calendar projection. Due reminders: individual nudge once at `due_at − follow_up_reminder_lead_minutes`, plus a daily digest at `task_reminder_time` via `crm:send-due-notifications` (assignee = follow-up `assigned_to`, else company assignee).
 
 ## Import / Export (1.4.0)
 

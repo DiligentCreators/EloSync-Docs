@@ -75,7 +75,7 @@ Open a contact record page and use the **Follow-ups** section:
 
 When **Calendar** is installed, each contact's next pending follow-up is projected onto the assignee's calendar as a 1-hour event (source **Contact**); completing or clearing the last pending follow-up removes that projection automatically.
 
-**Due / overdue reminders:** the assignee (falling back to the contact's assignee) gets an in-app notification when a follow-up's due date arrives or has passed, sent by the same daily `crm:send-due-notifications` job that runs Lead, Task, and Contract reminders — one notification per follow-up per day.
+**Due reminders (hybrid):** `crm:send-due-notifications` sends an **individual** due nudge once when the clock enters the workspace **Follow-up reminder lead time** before `due_at` (default 30 minutes). At **Daily Reminder Time**, assignees also get one **daily follow-up digest** listing today’s and overdue Lead / Contact / Company follow-ups, with a link into EloSync (`/leads?follow_up=today`).
 
 ## Import (1.7.0)
 

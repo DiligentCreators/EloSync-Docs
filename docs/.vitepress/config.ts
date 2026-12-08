@@ -487,6 +487,7 @@ export default withMermaid(defineConfig({
             { text: 'Tabbed Module Record Drawers Readiness (2026-10-12)', link: '/deployment/tabbed-module-record-drawers-production-readiness' },
             { text: 'Multi-bank + Public Share Links Readiness (2026-10-10)', link: '/deployment/billing-share-multi-bank-2026-10-10-production-readiness' },
             { text: 'Configurable Digests Readiness (2026-10-09)', link: '/deployment/configurable-digests-2026-10-09-production-readiness' },
+            { text: 'Follow-up Hybrid Digest Readiness (2026-12-08)', link: '/deployment/follow-up-hybrid-digest-production-readiness' },
             { text: 'Communication Templates 1.1.0 Shared/Private Readiness', link: '/deployment/communication-templates-1-1-0-production-readiness' },
             { text: 'Party Billing Production Readiness', link: '/deployment/party-billing-production-readiness' },
             { text: 'Workspace Record Cohesion Readiness', link: '/deployment/workspace-record-cohesion-production-readiness' },

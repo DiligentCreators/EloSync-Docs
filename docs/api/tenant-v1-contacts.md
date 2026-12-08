@@ -78,7 +78,7 @@ Partial update (`title`, `due_at`, `notes`, `assigned_to`). Changing `due_at` re
 
 Marks the follow-up **completed**, recomputes `next_follow_up_at` from remaining pending follow-ups, and clears the calendar projection when none remain.
 
-Due/overdue reminders (workspace-local "today") are sent by the daily `crm:send-due-notifications` job — one notification per follow-up per day, to the follow-up's `assigned_to` (falling back to the contact's assignee).
+Due reminders: individual nudge once at `due_at − follow_up_reminder_lead_minutes`, plus a daily digest at `task_reminder_time` via `crm:send-due-notifications` (assignee = follow-up `assigned_to`, else contact assignee).
 
 ## Import / Export (1.7.0)
 
