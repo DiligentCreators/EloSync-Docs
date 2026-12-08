@@ -1,3 +1,9 @@
+## Follow-up hybrid reminders + digest (2026-12-08)
+
+- **EloSync-Backend:** Lead / Contact / Company follow-up **due** alerts no longer fire one email per item for the whole day. Individual `*FollowUpDueNotification` nudges fire once when `due_at − follow_up_reminder_lead_minutes` is reached (default **30**, range 5–1440). At **Daily Reminder Time**, each assignee gets one `FollowUpDueDigestNotification` (in-app + optional mail) with today/overdue counts, a short preview, and an EloSync CTA to `/leads?follow_up=today`. Digest mail includes only modules whose `*_follow_up_due` pref is on. Delivery table `follow_up_digest_deliveries`. Vendor mail header links use `FrontendUrl` (not API `app.url`) and stay tight to logo/text. Pest: `FollowUpDueDigestNotificationTest`.
+- **EloSync-Frontend:** Settings → General **Follow-up reminder lead time** (15 / 30 / 60). Leads list hydrates `?follow_up=today|overdue`; dashboard follow-up widgets “View all” pass the same query. Notification registry: `follow_up.due_digest`. Headed e2e: `test:e2e:follow-up-digest:headed`.
+- **EloSync-Docs:** Tenant settings / contacts / companies reminder copy + [production readiness](/deployment/follow-up-hybrid-digest-production-readiness) + this changelog.
+
 ## SPA idle timeout overflow (session kick after login) (2026-12-05)
 
 - **EloSync-Frontend:** `sessionIdleTimeoutMs` clamps delays to the browser `setTimeout` 32-bit signed max (~24.8 days). Values like workspace `session_lifetime_minutes = 43200` (30 days) previously overflowed and fired **immediately**, clearing the token and redirecting to `/login?session=expired` with **no 401**. Vitest covers the clamp.
