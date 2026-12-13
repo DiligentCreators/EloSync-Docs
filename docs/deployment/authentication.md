@@ -78,15 +78,16 @@ Fortify powers TOTP and passkey **Actions** only — Fortify **web routes are di
 |----------|---------|
 | `PASSKEYS_RELYING_PARTY_ID` | WebAuthn relying party ID (production SPA hostname, e.g. `app.example.com`) |
 | `PASSKEYS_ALLOWED_ORIGINS` | Comma-separated allowed SPA origins for WebAuthn ceremonies (include Branded custom domains) |
-| `PASSKEYS_USER_HANDLE_SECRET` | Optional stable secret for WebAuthn user handles (defaults to `APP_KEY`) |
+| `PASSKEYS_USER_HANDLE_SECRET` | Optional. Leave unset to use `APP_KEY`. Only set a dedicated value if you need handles stable across `APP_KEY` rotations; do not invent a new secret after passkeys are already registered unless you understand the trade-off |
 
 Requirements:
 
 - SPA served over **HTTPS** in production (WebAuthn secure context)
 - `FRONTEND_URL` and `APP_URL` must match deployed origins
 - When tenants use Branded custom domains, add each HTTPS SPA origin to `PASSKEYS_ALLOWED_ORIGINS`
+- Shared-host tenant passkey login (`app.example.com/#/login`) does **not** require `X-Tenant-Domain`; the API binds the workspace from the verified passkey user
 
-Production readiness checklist: [User security settings](/deployment/user-security-settings-production-readiness).
+Production readiness checklists: [User security settings](/deployment/user-security-settings-production-readiness) · [Tenant passkey shared-host](/deployment/tenant-passkey-shared-host-production-readiness).
 
 ## Checklist
 
