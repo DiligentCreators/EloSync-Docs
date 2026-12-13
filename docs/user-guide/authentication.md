@@ -59,6 +59,8 @@ Open **Profile** (tenant `/profile` or Central `/{prefix}/profile`) and choose t
 
 On the login page you can **Sign in with passkey** when your browser supports WebAuthn. If two-factor authentication is enabled, password login asks for your authenticator or recovery code after email and password. Passkey sign-in skips the TOTP step when the passkey ceremony succeeds.
 
+After a normal password sign-in (including after the 2FA step), if this device supports passkeys and your account does not have one yet, EloSync starts the platform authenticator prompt once (Face ID, Touch ID, Windows Hello, or similar). Approve it to save a passkey for next time; dismiss it and EloSync will not ask again on that browser until you add a passkey from Profile → Security.
+
 ### Session timeout
 
 If you are idle longer than your workspace **Session timeout** (or the Central default when the workspace has not overridden it), or your access token expires or is revoked, the application signs you out and returns you to `/login` (or `/central/login` for Central). Never-expire sessions are no longer supported — every workspace uses a positive timeout (1–43200 minutes). Very long timeouts (near 30 days) still work for the server token; the browser idle timer is capped around 24.8 days so it cannot misfire right after login.

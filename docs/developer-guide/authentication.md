@@ -140,6 +140,8 @@ Profile **Security** tab (tenant + Central) exposes password change, TOTP two-fa
 
 **Passkeys** — `laravel/passkeys` with polymorphic `passkeyable` on `users` and `central_users`. SPA ceremonies use cache-backed `options_token` (5 minutes). Passkey login issues a normal Sanctum session token and **skips TOTP** when WebAuthn succeeds. Requires HTTPS and `config/passkeys.php` `allowed_origins` aligned with `FRONTEND_URL` / tenant hosts. On the shared-host tenant SPA, `GET/POST /api/tenant/v1/auth/passkeys/login*` work **without** `X-Tenant-Domain`: options are discoverable, and login binds the workspace from the verified passkey user’s `tenant_id` (same idea as email-based password login / 2FA challenge). A conflicting workspace header still fails closed.
 
+**Auto-enroll after password login** — Tenant and Central `LoginResource` expose `user.passkeys_enabled`. The SPA, after a successful password (or password + 2FA) login, calls the existing authenticated register ceremony when WebAuthn is supported and `passkeys_enabled` is false, reusing the password just entered (still required by `POST /me/passkeys`). Dismissal is remembered in `localStorage` per context+user so cancelled prompts do not repeat; failures never block navigation to the dashboard.
+
 **Audit** — `two_factor_enabled`, `two_factor_disabled`, `passkey_registered`, `passkey_deleted`, `session_revoked`, `sessions_revoked_others` via `PlatformAuditService`.
 
 ## Email verification
