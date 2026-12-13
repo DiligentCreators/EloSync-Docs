@@ -43,9 +43,11 @@ Central passkey login was already fine. ENV (`PASSKEYS_RELYING_PARTY_ID`, origin
 | Severity | Finding | Fix |
 |----------|---------|-----|
 | Medium | Suspended workspace returned misleading `workspace_required` | `unavailablePayload()` → 403 + `workspace_unavailable` |
-| Medium | Conflict path / `TenantScope` on passkey owner morph | `Passkey::user()` without `TenantScope` |
+| Medium | Conflict path / `TenantScope` on passkey owner morph | `Passkey::user()` without global scopes |
 | Low | Late `tenancy()->initialize()` skipped runtime settings | `TenantSettingService::applyRuntimeConfig()` |
 | Low | Missing runtime `instanceof User` | Explicit guard before bind |
+
+**Post-deploy 500 (2026-12-13):** `PasskeyVerified` TypeError when `$passkey->user` was null under shared-host login. Fixed with `App\Actions\Auth\VerifyPasskey` (bound over the package action) that resolves the owner with `withoutGlobalScopes()` and fails closed via `InvalidPasskeyException` instead of a 500.
 
 ## Environment (unchanged)
 

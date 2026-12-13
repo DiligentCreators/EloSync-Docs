@@ -1,6 +1,6 @@
 ## Tenant passkey login on shared host (2026-12-13)
 
-- **EloSync-Backend:** Tenant `GET/POST /api/tenant/v1/auth/passkeys/login*` no longer require a workspace header on the shared SPA host. Options are discoverable; login initializes tenancy from the verified passkey user’s `tenant_id` (conflicting `X-Tenant-Domain` still fails closed; unavailable workspaces return `workspace_unavailable`). Pest: `PasskeyLoginTest`.
+- **EloSync-Backend:** Tenant `GET/POST /api/tenant/v1/auth/passkeys/login*` no longer require a workspace header on the shared SPA host. Options are discoverable; login initializes tenancy from the verified passkey user’s `tenant_id` (conflicting `X-Tenant-Domain` still fails closed; unavailable workspaces return `workspace_unavailable`). Pest: `PasskeyLoginTest`. Follow-up: custom `VerifyPasskey` prevents `PasskeyVerified` TypeError when the morph owner was scoped out (`PasskeyOwnerResolutionTest`).
 - **EloSync-Docs:** Auth developer + deployment notes + [production readiness audit](/deployment/tenant-passkey-shared-host-production-readiness).
 
 ## Follow-up hybrid reminders + digest (2026-12-08)
