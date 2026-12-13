@@ -1,3 +1,8 @@
+## Kanban board viewport fill (2026-12-14)
+
+- **EloSync-Frontend:** App shell uses `h-dvh` with `main` as the scrollport so module Kanban boards can flex-fill remaining height instead of a fragile `100dvh − 16rem` guess. Shared `KanbanBoard` / `ModuleListSurface fillHeight` adopted on Tasks, Leads, Opportunities, Projects, Help Desk, and ToDos board views — removes the large empty band under the board.
+- **EloSync-Docs:** This changelog.
+
 ## Auto-enroll passkey after password sign-in (2026-12-13)
 
 - **EloSync-Backend:** Tenant + Central login payloads include `user.passkeys_enabled` so the SPA can decide whether to offer WebAuthn registration after sign-in.
