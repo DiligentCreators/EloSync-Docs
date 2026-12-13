@@ -1,3 +1,8 @@
+## Tenant passkey login on shared host (2026-12-13)
+
+- **EloSync-Backend:** Tenant `GET/POST /api/tenant/v1/auth/passkeys/login*` no longer require a workspace header on the shared SPA host. Options are discoverable; login initializes tenancy from the verified passkey user’s `tenant_id` (conflicting `X-Tenant-Domain` still fails closed; unavailable workspaces return `workspace_unavailable`). Pest: `PasskeyLoginTest`.
+- **EloSync-Docs:** Auth developer + deployment notes + [production readiness audit](/deployment/tenant-passkey-shared-host-production-readiness).
+
 ## Follow-up hybrid reminders + digest (2026-12-08)
 
 - **EloSync-Backend:** Lead / Contact / Company follow-up **due** alerts no longer fire one email per item for the whole day. Individual `*FollowUpDueNotification` nudges fire once when `due_at − follow_up_reminder_lead_minutes` is reached (default **30**, range 5–1440). At **Daily Reminder Time**, each assignee gets one `FollowUpDueDigestNotification` (in-app + optional mail) with today/overdue counts, a short preview, and an EloSync CTA to `/leads?follow_up=today`. Digest mail includes only modules whose `*_follow_up_due` pref is on. Delivery table `follow_up_digest_deliveries`. Vendor mail header links use `FrontendUrl` (not API `app.url`) and stay tight to logo/text. Pest: `FollowUpDueDigestNotificationTest`.
