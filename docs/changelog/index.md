@@ -1,3 +1,9 @@
+## Auto-enroll passkey after password sign-in (2026-12-13)
+
+- **EloSync-Backend:** Tenant + Central login payloads include `user.passkeys_enabled` so the SPA can decide whether to offer WebAuthn registration after sign-in.
+- **EloSync-Frontend:** After password (or password + 2FA) login on a supported browser, if the account has no passkey, start the platform authenticator ceremony once; cancel is remembered per user; login is never blocked.
+- **EloSync-Docs:** User + developer auth notes + this changelog.
+
 ## Tenant passkey login on shared host (2026-12-13)
 
 - **EloSync-Backend:** Tenant `GET/POST /api/tenant/v1/auth/passkeys/login*` no longer require a workspace header on the shared SPA host. Options are discoverable; login initializes tenancy from the verified passkey user’s `tenant_id` (conflicting `X-Tenant-Domain` still fails closed; unavailable workspaces return `workspace_unavailable`). Pest: `PasskeyLoginTest`. Follow-up: custom `VerifyPasskey` prevents `PasskeyVerified` TypeError when the morph owner was scoped out (`PasskeyOwnerResolutionTest`).
