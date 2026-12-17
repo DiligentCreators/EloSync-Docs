@@ -6,7 +6,7 @@ Manage who can access your workspace and what they can do.
 
 Open **Administration → Users**.
 
-When the **Employees** module is installed, creating a user shows **Create employee record** (on by default). That creates a linked Employees directory row for attendance and payroll. For users created before Employees was installed, use the row action **Create employee record** (requires `employees.create`). Suspending a user marks the linked employee inactive (does not terminate them).
+When the **Employees** module is installed, creating a user shows **Create employee record** (on by default). That creates a linked Employees directory row for attendance and payroll. For users created before Employees was installed, use the row action **Create employee record** (requires `employees.create`). Suspend and unsuspend stay in sync with the linked employee: suspend marks the employee **inactive** (does not terminate them); unsuspend marks the employee **active** again so attendance and other active-only flows work. Changing the employee to inactive/terminated (or back to active) updates the login the same way.
 
 | Action | How |
 |--------|-----|

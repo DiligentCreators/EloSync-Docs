@@ -42,7 +42,13 @@ You can also create an employee manually and pick the **Linked user** on the emp
 | Status | Active, Inactive, Terminated |
 | Employment type | Full time, Part time, Contract |
 
-Terminated employees remain in the directory for history; leave, attendance, and payroll continue to reference them by id.
+When an employee is linked to a workspace user, status and login stay aligned:
+
+- **Inactive** or **Terminated** → linked user is suspended (cannot sign in)
+- **Active** → linked user is unsuspended
+- Suspending / unsuspending the user from **Administration → Users** sets the employee to inactive / active the same way
+
+**Terminated** requires a **termination date**. Terminated employees remain in the directory for history; leave, attendance, and payroll continue to reference them by id. Self check-in and similar flows only allow **active** employees.
 
 ## Related modules
 
