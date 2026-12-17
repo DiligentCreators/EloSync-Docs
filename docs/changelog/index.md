@@ -1,3 +1,9 @@
+## Bidirectional user ↔ employee status sync (2026-12-17)
+
+- **EloSync-Backend:** Suspend / unsuspend on a workspace user now keeps the linked employee in sync (`inactive` ↔ suspended login, `active` ↔ unsuspended). Changing an employee to inactive or terminated suspends the linked login (tokens revoked); setting the employee active unsuspends the login. Terminating an employee requires `termination_date`. Owner/self guards still block suspending a protected linked user via the employee form. Pest: `UserEmployeeStatusSyncTest`.
+- **EloSync-Frontend:** Employee form requires a termination date when status is Terminated. Headed Playwright: `employees.user-status-sync.headed.spec.ts`.
+- **EloSync-Docs:** Users / Employees user-guide notes + [production readiness](/deployment/user-employee-status-sync-production-readiness) + this changelog.
+
 ## Kanban board viewport fill (2026-12-14)
 
 - **EloSync-Frontend:** App shell uses `h-dvh` with `main` as the scrollport so module Kanban boards can flex-fill remaining height instead of a fragile `100dvh − 16rem` guess. Shared `KanbanBoard` / `ModuleListSurface fillHeight` adopted on Tasks, Leads, Opportunities, Projects, Help Desk, and ToDos board views — removes the large empty band under the board.
