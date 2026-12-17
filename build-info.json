@@ -1,11 +1,11 @@
 {
-  "commitSha": "72ccc62fd74602297e54affba37e0d24439d049b",
+  "commitSha": "ea4239c1cd0f8aa708bf1054fc888b0965df8e6d",
   "branch": "main",
-  "buildTimestampUtc": "2026-12-13T21:37:45Z",
-  "buildNumber": "374",
-  "githubRunId": "49167097747",
+  "buildTimestampUtc": "2026-12-17T08:53:19Z",
+  "buildNumber": "375",
+  "githubRunId": "50014327638",
   "applicationVersion": "1.1.0",
-  "nodeVersion": "26.13.1",
+  "nodeVersion": "26.15.0",
   "vitepressVersion": "1.6.4",
   "siteUrl": "https://docs.elosync.com"
 }
