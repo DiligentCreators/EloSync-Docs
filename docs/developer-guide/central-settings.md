@@ -24,7 +24,7 @@ $settings->configurePasswordDefaults();
 
 `applyRuntimeConfig()` overlays `app.name`, timezone, locale, session lifetime, Cashier currency, and mail via `EmailManager` (SMTP / Postmark / Mailgun / log / array / sendmail).
 
-`Password::defaults()` and `PasswordRule` both read live settings (min length + special character).
+`Password::defaults()` and `PasswordRule` both read live settings (min length, uppercase letter, special character).
 
 ## Admin API
 

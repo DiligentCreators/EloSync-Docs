@@ -139,6 +139,8 @@ API-created invoices on FBR workspaces **default to the workspace currency** (fo
 
 Invoice list/export include FBR number / submitted status **only** when the module is entitled. Non-FBR export headers stay unchanged.
 
+Users with invoice **create** can use **Import EloSync** on the invoice list. It accepts an FBR-DI *Export for EloSync* sheet. Required columns: **Invoice No**, **Company**, **Invoice Date**, **Due Date**, **Total**. Optional: Company NTN/CNIC, **FBR Invoice Number**, and product lines (**Product Name**, Quantity, Unit Price, Tax Rate, Line Total). One row per line item; the same Invoice No may repeat. Hover the button to see this column list.
+
 ## Send several invoices to FBR at once {#bulk-send-to-fbr}
 
 On **Invoices**, FBR workspaces with the FBR submit permission see checkboxes. Only invoices that are **validated with FBR** and **not yet submitted** can be selected (others show a disabled checkbox with the reason).

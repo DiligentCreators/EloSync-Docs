@@ -1,3 +1,12 @@
+## FBR Import EloSync tooltip (2026-12-19)
+
+- **EloSync-Frontend:** Invoice list **Import EloSync** hover text now lists the real sheet columns: Invoice No, Company, dates, Total, FBR Invoice Number, and product lines.
+- **EloSync-Docs:** FBR Invoicing user guide notes the import columns + this changelog.
+
+## Password uppercase docs leftover (2026-12-19)
+
+- **EloSync-Docs:** Developer guide and tenant settings now mention the Central **uppercase letter** password rule, matching the already-shipped `password_require_uppercase` toggle.
+
 ## Bidirectional user ↔ employee status sync (2026-12-17)
 
 - **EloSync-Backend:** Suspend / unsuspend on a workspace user now keeps the linked employee in sync (`inactive` ↔ suspended login, `active` ↔ unsuspended). Changing an employee to inactive or terminated suspends the linked login (tokens revoked); setting the employee active unsuspends the login. Terminating an employee requires `termination_date`. Owner/self guards still block suspending a protected linked user via the employee form. Pest: `UserEmployeeStatusSyncTest`.
