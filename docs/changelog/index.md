@@ -1,3 +1,35 @@
+## Email header whitespace and local FBR QA login (2026-12-23)
+
+- **EloSync-Backend:** Saving the shared email header or footer rejects whitespace-only HTML. The local FBR QA seed marks the QA owner email verified and inserts catalog units when the local HS/UOM table is empty.
+- **EloSync-Frontend:** Note composers expose the visible Add note label to assistive tech. Playwright accepts Move to Trash on lists that renamed Delete, and closes a late announcement inbox before calendar search.
+- **EloSync-Docs:** Central API notes the whitespace check on email chrome.
+
+## Playwright project split and admin session refresh (2026-12-23)
+
+- **EloSync-Frontend:** Central billing specs stay on the Chromium project. Tenant-only specs no longer run a second time without a workspace session. After the two-factor auth spec revokes other Central tokens, Playwright rewrites the saved admin session.
+- **EloSync-Docs:** [Playwright](/developer-guide/playwright) notes the project split and the local FBR QA tenant seed.
+
+## Playwright Herd Host header on loopback API calls (2026-12-23)
+
+- **EloSync-Frontend:** When `E2E_API_URL` is loopback and `E2E_API_HOST` is set, the Playwright request fixture sends that Host header so Herd receives API calls from Node.
+- **EloSync-Docs:** [Playwright](/developer-guide/playwright) notes the Windows Herd API override.
+
+## Client Outreach clickable merge tags (2026-12-23)
+
+- **EloSync-Frontend:** Campaign compose shows the owner, workspace, and company merge tags as buttons. Clicking a tag inserts it at the cursor in that email body.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach) notes the clickable merge tags.
+
+## Client Outreach shared email header and footer (2026-12-23)
+
+- **EloSync-Backend:** Central operators can store one header HTML and one footer HTML. Outreach mail uses those blocks when the campaign includes them, and system mail, including invoices, uses the same header and footer. Tenant-branded mail keeps the workspace chrome. `GET/PUT /api/central/v1/client-campaigns/email-chrome`. Campaigns store `include_header` and `include_footer` (default on). Saving the HTML requires `system-settings.update`.
+- **EloSync-Frontend:** Client Outreach shows **Header & footer** to the right of **New campaign**. Campaign drafts can tick the default header and footer.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, and upgrade notes.
+
+## Client Outreach branded email (2026-12-23)
+
+- **EloSync-Backend:** Outreach and drip mail now send in a branded template. The Central branding logo is centered in the header, campaign text stays dark in inbox clients, and the footer shows the website, company name, and unsubscribe link. Grey editor color marks are removed from the sent body so Outlook and Gmail do not render the message in grey.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach) notes the branded header, dark body text, and website footer.
+
 ## Central Client Outreach (2026-12-23)
 
 - **EloSync-Backend:** Central-only owner campaigns (`/api/central/v1/client-campaigns`) with audience picker, one-time and drip send, schedule, test mail, follow-up drafts, Postmark/Mailgun/SMTP delivery via Central mail, open/click tracking from existing webhooks, and public unsubscribe at `/outreach/unsubscribe/{token}`. Staff emails are never mailed. Permissions: `client-campaigns.*`. List/read go to roles that can list tenants; create/update/delete/send go to roles that can update tenants. Outreach mail includes a `List-Unsubscribe` header. Scheduler: `client-campaigns:process-due` every five minutes.

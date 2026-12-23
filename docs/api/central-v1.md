@@ -253,13 +253,15 @@ All administration endpoints require Central authentication. Listing/reading use
 
 ### Client outreach
 
-Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
+Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Sent mail uses the shared header and footer HTML, dark body text, and the unsubscribe link. Campaigns can set `include_header` and `include_footer`. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
 
 | Method | Path | Notes |
 |--------|------|-------|
 | GET | `/client-campaigns` | Paginated list. Filters `status`, `type`, `search`. Requires `client-campaigns.list`. |
 | GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`. Requires `client-campaigns.create` or `client-campaigns.update`. |
-| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`. Requires `client-campaigns.create`. |
+| GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, placeholders, and preview. Requires `client-campaigns.list`. |
+| PUT | `/client-campaigns/email-chrome` | Save `header_html` and `footer_html`. Blank or whitespace-only HTML is rejected. Requires `system-settings.update`. |
+| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |
 | GET | `/client-campaigns/{client_campaign}` | Campaign, steps, and stats. Requires `client-campaigns.read`. |
 | PUT | `/client-campaigns/{client_campaign}` | Update a draft. Requires `client-campaigns.update`. |
 | DELETE | `/client-campaigns/{client_campaign}` | Delete a draft. Requires `client-campaigns.delete`. |
