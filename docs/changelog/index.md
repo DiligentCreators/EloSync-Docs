@@ -1,3 +1,27 @@
+## Client Outreach targeting, templates, and email rendering (2026-12-24)
+
+- **EloSync-Backend:** Saving header or footer MJML keeps `{{logo_url}}` and `{{website_url}}`. Compiled designs keep complete Outlook table comments. Footer saves still require `{{unsubscribe_block}}`. Blank builder bodies, including the old placeholder text, are rejected. MJML text without a font size compiles at 13px. Header and footer editor payload includes preview values for the logo and website.
+- **EloSync-Frontend:** The email HTML field shows the compiled body fragment. Mobile preview uses the portrait canvas width. GrapesJS is pinned to 0.22 so CI can install `@grapesjs/react`. A blank builder body cannot be saved. The header canvas shows the current logo while the saved HTML keeps `{{logo_url}}`.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Central API, and upgrade notes.
+
+## Client Outreach drag-and-drop email builder (2026-12-24)
+
+- **EloSync-Backend:** Campaign steps store `body_mjml` and `design_json`. The server compiles MJML, sanitizes HTML, keeps Outlook comments, and no longer forces designed table colors to dark text. Header and footer can be saved from MJML. `POST /client-campaigns/assets` uploads hosted campaign images. HTML limits are raised above 100000. Footer saves must keep `{{unsubscribe_block}}`.
+- **EloSync-Frontend:** Campaign, template, header, and footer editors use a self-hosted GrapesJS MJML builder with desktop/mobile preview, undo/redo, merge tags, and image upload.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, upgrade notes, and Playwright.
+
+## Client Outreach reusable templates (2026-12-24)
+
+- **EloSync-Backend:** Central operators can save, edit, duplicate, and delete outreach templates at `/api/central/v1/client-campaigns/templates`. Categories: announcement, offer, greeting, drip.
+- **EloSync-Frontend:** Client Outreach adds **Templates**. Campaign compose can **Start from template**.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, upgrade notes, and Playwright.
+
+## Client Outreach module and country audience (2026-12-24)
+
+- **EloSync-Backend:** Campaign audience can filter workspace owners by selected modules (`using_any` or `not_using_any`) and by country, including workspaces with no country. Drafts store those filters. `GET /client-campaigns/audience-options` lists published modules for the picker.
+- **EloSync-Frontend:** Client Outreach compose adds Module and Country filters, matching-owner counts, and **Select all matching**.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, upgrade notes, and Playwright.
+
 ## Email header whitespace and local FBR QA login (2026-12-23)
 
 - **EloSync-Backend:** Saving the shared email header or footer rejects whitespace-only HTML. The local FBR QA seed marks the QA owner email verified and inserts catalog units when the local HS/UOM table is empty.

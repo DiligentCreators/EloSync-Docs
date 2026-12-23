@@ -253,15 +253,23 @@ All administration endpoints require Central authentication. Listing/reading use
 
 ### Client outreach
 
-Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Sent mail uses the shared header and footer HTML, dark body text, and the unsubscribe link. Campaigns can set `include_header` and `include_footer`. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
+Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Sent mail uses the shared header and footer, designed table HTML when the builder is used, and the unsubscribe link. Campaigns can set `include_header` and `include_footer`. When a step or template includes `mjml` / `body_mjml`, the server compiles that MJML and stores the sanitized HTML. Browser HTML is not trusted for designed mail. Compiled chrome keeps `{{logo_url}}` and `{{website_url}}`. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
 
 | Method | Path | Notes |
 |--------|------|-------|
 | GET | `/client-campaigns` | Paginated list. Filters `status`, `type`, `search`. Requires `client-campaigns.list`. |
-| GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`. Requires `client-campaigns.create` or `client-campaigns.update`. |
-| GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, placeholders, and preview. Requires `client-campaigns.list`. |
-| PUT | `/client-campaigns/email-chrome` | Save `header_html` and `footer_html`. Blank or whitespace-only HTML is rejected. Requires `system-settings.update`. |
-| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |
+| GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`, `module_slugs[]`, `module_match` (`using_any`/`not_using_any`), `countries[]`, `include_empty_country`. Requires `client-campaigns.create` or `client-campaigns.update`. |
+| GET | `/client-campaigns/audience-options` | Published modules and tenant country codes for the audience picker. Requires `client-campaigns.create` or `client-campaigns.update`. |
+| GET | `/client-campaigns/templates` | Paginated reusable templates. Filters `search`, `category`. Requires `client-campaigns.list`. |
+| POST | `/client-campaigns/templates` | Create a template. Body: `name`, `category` (`announcement`/`offer`/`greeting`/`drip`), `subject`, `body_html`, optional `mjml` and `design_json`. Requires `client-campaigns.create`. |
+| POST | `/client-campaigns/assets` | Upload a campaign image (`file`, JPG/PNG/WEBP/GIF, max 2 MB). Returns a hosted `url`. Requires `client-campaigns.create` or `client-campaigns.update`. Throttled 20/min. |
+| GET | `/client-campaigns/templates/{uuid}` | Template detail. Requires `client-campaigns.read`. |
+| PUT | `/client-campaigns/templates/{uuid}` | Update a template. Requires `client-campaigns.update`. |
+| DELETE | `/client-campaigns/templates/{uuid}` | Delete a template. Requires `client-campaigns.delete`. |
+| POST | `/client-campaigns/templates/{uuid}/duplicate` | Copy a template. Requires `client-campaigns.create`. |
+| GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, MJML, design JSON, placeholders, preview values, and preview. Requires `client-campaigns.list`. |
+| PUT | `/client-campaigns/email-chrome` | Save `header_html` and `footer_html`, optional `header_mjml`, `footer_mjml`, and design JSON. Blank HTML is rejected. Footer must keep `{{unsubscribe_block}}`. Requires `system-settings.update`. |
+| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]` (`subject`, `body_html`, optional `body_mjml` and `design_json`), optional `tenant_ids`, `audience_statuses`, `audience_module_slugs`, `audience_module_match`, `audience_countries`, `audience_include_empty_country`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |
 | GET | `/client-campaigns/{client_campaign}` | Campaign, steps, and stats. Requires `client-campaigns.read`. |
 | PUT | `/client-campaigns/{client_campaign}` | Update a draft. Requires `client-campaigns.update`. |
 | DELETE | `/client-campaigns/{client_campaign}` | Delete a draft. Requires `client-campaigns.delete`. |

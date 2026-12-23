@@ -965,11 +965,11 @@ See [Assets production](/deployment/assets).
 Ship Backend migrate before the SPA. Do **not** run `db:seed`. Permissions are additive for Central roles that already have `tenants.list`.
 
 ```bash
-php artisan migrate --force   # client_campaigns tables, include_header/include_footer, tenant outreach unsubscribe columns, client-campaigns.* permissions
+php artisan migrate --force   # client_campaigns tables, include_header/include_footer, audience module/country filters, client_campaign_templates, client_campaign_steps body_mjml/design_json, tenant outreach unsubscribe columns, client-campaigns.* permissions
 php artisan queue:restart
 ```
 
-Keep the scheduler running so `client-campaigns:process-due` can start scheduled campaigns and due drip steps every five minutes. Enable Central mail webhook events for delivered, opened, and clicked if you want those stats.
+Keep the scheduler running so `client-campaigns:process-due` can start scheduled campaigns and due drip steps every five minutes. Enable Central mail webhook events for delivered, opened, and clicked if you want those stats. After deploy, open **Header & footer** and save once if you want the shared chrome recompiled from MJML. The save keeps `{{logo_url}}`, `{{website_url}}`, and `{{unsubscribe_block}}`.
 
 ## Related
 
