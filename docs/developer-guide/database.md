@@ -622,6 +622,7 @@ Central-only. Campaigns email workspace owners; they are not a tenant module.
 | Table | Notes |
 |-------|-------|
 | `client_campaigns` | `uuid`, `name`, `type` (`broadcast`/`drip`), `status`, audience JSON (`audience_statuses`, `audience_tenant_ids`, `audience_module_slugs`, `audience_module_match`, `audience_countries`, `audience_include_empty_country`), `include_header`, `include_footer`, optional follow-up parent, schedule/start/complete timestamps, soft deletes |
+| `client_campaign_templates` | Reusable subject/body for outreach. `category` is `announcement`, `offer`, `greeting`, or `drip`. Optional `design_json` and `mjml` for the visual builder |
 | `client_campaign_steps` | Ordered subject/body; `delay_days` after the previous drip email |
 | `client_campaign_recipients` | Snapshot of selected tenant + owner email at send time |
 | `client_campaign_deliveries` | Per-step send with `message_id`, status, opens, clicks, and email log link |

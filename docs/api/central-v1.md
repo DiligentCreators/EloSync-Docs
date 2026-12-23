@@ -260,6 +260,12 @@ Central-only owner campaigns. Audience and mail go to the workspace owner email,
 | GET | `/client-campaigns` | Paginated list. Filters `status`, `type`, `search`. Requires `client-campaigns.list`. |
 | GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`, `module_slugs[]`, `module_match` (`using_any`/`not_using_any`), `countries[]`, `include_empty_country`. Requires `client-campaigns.create` or `client-campaigns.update`. |
 | GET | `/client-campaigns/audience-options` | Published modules and tenant country codes for the audience picker. Requires `client-campaigns.create` or `client-campaigns.update`. |
+| GET | `/client-campaigns/templates` | Paginated reusable templates. Filters `search`, `category`. Requires `client-campaigns.list`. |
+| POST | `/client-campaigns/templates` | Create a template. Body: `name`, `category` (`announcement`/`offer`/`greeting`/`drip`), `subject`, `body_html`. Requires `client-campaigns.create`. |
+| GET | `/client-campaigns/templates/{uuid}` | Template detail. Requires `client-campaigns.read`. |
+| PUT | `/client-campaigns/templates/{uuid}` | Update a template. Requires `client-campaigns.update`. |
+| DELETE | `/client-campaigns/templates/{uuid}` | Delete a template. Requires `client-campaigns.delete`. |
+| POST | `/client-campaigns/templates/{uuid}/duplicate` | Copy a template. Requires `client-campaigns.create`. |
 | GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, placeholders, and preview. Requires `client-campaigns.list`. |
 | PUT | `/client-campaigns/email-chrome` | Save `header_html` and `footer_html`. Blank or whitespace-only HTML is rejected. Requires `system-settings.update`. |
 | POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`, `audience_module_slugs`, `audience_module_match`, `audience_countries`, `audience_include_empty_country`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |

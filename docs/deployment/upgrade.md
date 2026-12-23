@@ -965,7 +965,7 @@ See [Assets production](/deployment/assets).
 Ship Backend migrate before the SPA. Do **not** run `db:seed`. Permissions are additive for Central roles that already have `tenants.list`.
 
 ```bash
-php artisan migrate --force   # client_campaigns tables, include_header/include_footer, audience module/country filters, tenant outreach unsubscribe columns, client-campaigns.* permissions
+php artisan migrate --force   # client_campaigns tables, include_header/include_footer, audience module/country filters, client_campaign_templates, tenant outreach unsubscribe columns, client-campaigns.* permissions
 php artisan queue:restart
 ```
 
