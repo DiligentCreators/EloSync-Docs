@@ -18,6 +18,7 @@ Guides for workspace operators and Central admins using EloSync day to day.
 | [Tenant Application](./tenant-application) | Navigation and dashboard overview |
 | [Authentication](./authentication) | Register, login, forgot/reset password |
 | [Admin UI](./admin-ui) | Central admin console screen map |
+| [Client Outreach](./client-outreach) | Email workspace owners from Central |
 | [Shared Layout](./shared-layout) | Shared AppLayout shell guides |
 
 ## Access & settings

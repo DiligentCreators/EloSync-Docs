@@ -9,7 +9,7 @@ The left sidebar is grouped by category. Expand a section (for example **Platfor
 | Group | Screens | Route (default prefix) |
 |-------|---------|------------------------|
 | Overview | Dashboard | `/central/dashboard` |
-| Platform | Tenants, Users, Roles | `/central/tenants`, `/central/users`, `/central/roles` |
+| Platform | Tenants, Users, Roles, Feedback, Beta Applications, Client Outreach | `/central/tenants`, `/central/users`, `/central/roles`, `/central/feedback`, `/central/beta-applications`, `/central/client-campaigns` |
 | Catalog | Marketplace, Modules | `/central/marketplace`, `/central/modules` |
 | Billing | Dashboard, Invoices, Payments, Transactions, Refunds, Payment Methods, Payment Gateways, Coupons, Taxes, Billing Logs | `/central/billing`, `/central/billing/*` |
 | Settings | Settings, Profile (name/email/password + optional photo) | `/central/settings`, `/central/profile` |
@@ -47,6 +47,10 @@ Not in the sidebar (reached via in-page links): `/central/tenants/:id`, `/centra
 | Billing dashboard | `/payment-gateways`, `/invoices`, `/payments` |
 | Payment Gateways | `/payment-gateways`, enable/disable/default/config/mode/test-connection/logs; **Product Mapping** for Stripe (`price_…`), Creem (`prod_…`), and Kelviq (plan identifier) |
 | Invoices / Payments (global) | `/invoices`, `/payments` |
+
+## Client Outreach
+
+Open **Platform → Client Outreach** to email workspace owners from Central. Compose a one-time or drip campaign, select active, suspended, or cancelled workspaces, and send through the existing Central mail provider. Staff emails are never included. Tracking, follow-ups, and unsubscribe behavior are documented in [Client Outreach](/user-guide/client-outreach).
 
 ## Beta Applications
 

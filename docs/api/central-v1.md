@@ -251,6 +251,26 @@ All administration endpoints require Central authentication. Listing/reading use
 | PATCH | `/beta-applications/{beta_application}` | Update `status` and internal `notes`. |
 | POST | `/beta-applications/{beta_application}/invite` | Accepts the application (unless already activated — then 422), rotates the hashed token and expiry, queues the encrypted invite email, and returns the application plus one-time plaintext `invite_url`. |
 
+### Client outreach
+
+Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
+
+| Method | Path | Notes |
+|--------|------|-------|
+| GET | `/client-campaigns` | Paginated list. Filters `status`, `type`, `search`. Requires `client-campaigns.list`. |
+| GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`. Requires `client-campaigns.create` or `client-campaigns.update`. |
+| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`. Requires `client-campaigns.create`. |
+| GET | `/client-campaigns/{client_campaign}` | Campaign, steps, and stats. Requires `client-campaigns.read`. |
+| PUT | `/client-campaigns/{client_campaign}` | Update a draft. Requires `client-campaigns.update`. |
+| DELETE | `/client-campaigns/{client_campaign}` | Delete a draft. Requires `client-campaigns.delete`. |
+| POST | `/client-campaigns/{client_campaign}/send` | Send now or schedule with `scheduled_at`. Requires `client-campaigns.send`. |
+| POST | `/client-campaigns/{client_campaign}/pause` | Pause an active drip. Requires `client-campaigns.send`. |
+| POST | `/client-campaigns/{client_campaign}/resume` | Resume a paused drip. Requires `client-campaigns.send`. |
+| POST | `/client-campaigns/{client_campaign}/cancel` | Cancel a scheduled or in-flight campaign. Requires `client-campaigns.send`. |
+| POST | `/client-campaigns/{client_campaign}/follow-up` | Create a follow-up draft. `filter`: `all`, `not_opened`, `opened`, `clicked`, `failed`. Requires `client-campaigns.create`. |
+| POST | `/client-campaigns/{client_campaign}/test` | `{ "email": "…" }` test send. Requires `client-campaigns.send`. |
+| GET | `/client-campaigns/{client_campaign}/recipients` | Recipient delivery, open, and click rows. Requires `client-campaigns.read`. |
+
 ## Dashboard payload
 
 `GET /dashboard` returns workspace stats, module subscription status counts, revenue (MRR from billable active subscriptions), growth series, recent tenants, recent module subscriptions, recent activities.
@@ -278,6 +298,7 @@ Seeded by `Database\Seeders\Central\PermissionsSeeder`, guard `central-api`.
 | `impersonation` | `start`, `end`, `list` |
 | `system-settings` | `list`, `update` |
 | `beta-applications` | `list`, `read`, `update` |
+| `client-campaigns` | `list`, `read`, `create`, `update`, `delete`, `send`. Upgrade grants list/read to roles with `tenants.list`, and create/update/delete/send to roles with `tenants.update`. |
 | `feedback` | `list`, `read`, `update`, `comment`, `stats` |
 
 ## Removed

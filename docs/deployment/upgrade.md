@@ -960,6 +960,17 @@ php artisan migrate --force   # assets / asset_notes / asset_activities + catalo
 
 See [Assets production](/deployment/assets).
 
+## Central Client Outreach
+
+Ship Backend migrate before the SPA. Do **not** run `db:seed`. Permissions are additive for Central roles that already have `tenants.list`.
+
+```bash
+php artisan migrate --force   # client_campaigns tables, tenant outreach unsubscribe columns, client-campaigns.* permissions
+php artisan queue:restart
+```
+
+Keep the scheduler running so `client-campaigns:process-due` can start scheduled campaigns and due drip steps every five minutes. Enable Central mail webhook events for delivered, opened, and clicked if you want those stats.
+
 ## Related
 
 - [Release Process](/deployment/release-process)
