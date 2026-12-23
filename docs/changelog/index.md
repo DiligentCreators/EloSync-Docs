@@ -1,7 +1,7 @@
 ## Client Outreach targeting, templates, and email rendering (2026-12-24)
 
-- **EloSync-Backend:** Saving header or footer MJML keeps `{{logo_url}}` and `{{website_url}}`. Compiled designs keep complete Outlook table comments. Footer saves still require `{{unsubscribe_block}}`.
-- **EloSync-Frontend:** The email HTML field shows the compiled body fragment. Mobile preview uses the portrait canvas width.
+- **EloSync-Backend:** Saving header or footer MJML keeps `{{logo_url}}` and `{{website_url}}`. Compiled designs keep complete Outlook table comments. Footer saves still require `{{unsubscribe_block}}`. Blank builder bodies, including the old placeholder text, are rejected. MJML text without a font size compiles at 13px. Header and footer editor payload includes preview values for the logo and website.
+- **EloSync-Frontend:** The email HTML field shows the compiled body fragment. Mobile preview uses the portrait canvas width. GrapesJS is pinned to 0.22 so CI can install `@grapesjs/react`. A blank builder body cannot be saved. The header canvas shows the current logo while the saved HTML keeps `{{logo_url}}`.
 - **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Central API, and upgrade notes.
 
 ## Client Outreach drag-and-drop email builder (2026-12-24)

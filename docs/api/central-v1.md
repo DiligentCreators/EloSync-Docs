@@ -267,7 +267,7 @@ Central-only owner campaigns. Audience and mail go to the workspace owner email,
 | PUT | `/client-campaigns/templates/{uuid}` | Update a template. Requires `client-campaigns.update`. |
 | DELETE | `/client-campaigns/templates/{uuid}` | Delete a template. Requires `client-campaigns.delete`. |
 | POST | `/client-campaigns/templates/{uuid}/duplicate` | Copy a template. Requires `client-campaigns.create`. |
-| GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, MJML, design JSON, placeholders, and preview. Requires `client-campaigns.list`. |
+| GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, MJML, design JSON, placeholders, preview values, and preview. Requires `client-campaigns.list`. |
 | PUT | `/client-campaigns/email-chrome` | Save `header_html` and `footer_html`, optional `header_mjml`, `footer_mjml`, and design JSON. Blank HTML is rejected. Footer must keep `{{unsubscribe_block}}`. Requires `system-settings.update`. |
 | POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]` (`subject`, `body_html`, optional `body_mjml` and `design_json`), optional `tenant_ids`, `audience_statuses`, `audience_module_slugs`, `audience_module_match`, `audience_countries`, `audience_include_empty_country`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |
 | GET | `/client-campaigns/{client_campaign}` | Campaign, steps, and stats. Requires `client-campaigns.read`. |
