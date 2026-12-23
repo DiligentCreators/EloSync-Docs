@@ -8,6 +8,15 @@ Mail uses the Central mail provider already configured under **Settings → Mail
 
 The audience picker lists workspaces that are **active**, **suspended**, or **cancelled**. You choose the statuses, search, and manually select owners.
 
+You can also filter by module and country:
+
+- Select one or more modules, then choose **Using any of the selected modules** or **Not using any of the selected modules**.
+- **Using any** includes a workspace when at least one selected module is on an active or trial entitlement that has not ended.
+- **Not using any** includes a workspace that has none of the selected modules entitled.
+- Select one or more countries, and optionally include workspaces with no country set.
+
+The picker shows how many owners match the current filters. **Select all matching** selects every selectable owner in that filtered list.
+
 - Only the workspace owner (`superadmin`) email is used.
 - Workspaces with no owner email cannot be selected.
 - Owners who unsubscribed from product updates cannot be selected.
@@ -23,7 +32,7 @@ Placeholders in the header and footer HTML: `{{logo_url}}`, `{{brand_name}}`, `{
 3. Choose **One-time campaign** or **Drip sequence**.
 4. Write the subject and body. Click a merge tag above the body to insert it at the cursor: `{{owner_name}}`, `{{owner_email}}`, `{{workspace_name}}`, `{{company_name}}`, `{{workspace_slug}}`.
 5. Tick **Include default header** and **Include default footer** when this campaign should use the shared template.
-6. Filter workspace status and select the owners to include.
+6. Filter workspace status, modules, and country, then select the owners to include.
 7. **Save draft**, then on the campaign page **Send test**, **Schedule**, or **Send now**.
 
 A drip sequence needs at least two emails. Each later email waits the configured number of days after the previous send. You can pause, resume, or cancel an active drip.

@@ -258,10 +258,11 @@ Central-only owner campaigns. Audience and mail go to the workspace owner email,
 | Method | Path | Notes |
 |--------|------|-------|
 | GET | `/client-campaigns` | Paginated list. Filters `status`, `type`, `search`. Requires `client-campaigns.list`. |
-| GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`. Requires `client-campaigns.create` or `client-campaigns.update`. |
+| GET | `/client-campaigns/audience` | Owner picker rows. Query `status[]`, `search`, `module_slugs[]`, `module_match` (`using_any`/`not_using_any`), `countries[]`, `include_empty_country`. Requires `client-campaigns.create` or `client-campaigns.update`. |
+| GET | `/client-campaigns/audience-options` | Published modules and tenant country codes for the audience picker. Requires `client-campaigns.create` or `client-campaigns.update`. |
 | GET | `/client-campaigns/email-chrome` | Shared header and footer HTML, placeholders, and preview. Requires `client-campaigns.list`. |
 | PUT | `/client-campaigns/email-chrome` | Save `header_html` and `footer_html`. Blank or whitespace-only HTML is rejected. Requires `system-settings.update`. |
-| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |
+| POST | `/client-campaigns` | Create a draft. Body: `name`, `type` (`broadcast`/`drip`), `steps[]`, optional `tenant_ids`, `audience_statuses`, `audience_module_slugs`, `audience_module_match`, `audience_countries`, `audience_include_empty_country`, `include_header`, `include_footer`. Requires `client-campaigns.create`. |
 | GET | `/client-campaigns/{client_campaign}` | Campaign, steps, and stats. Requires `client-campaigns.read`. |
 | PUT | `/client-campaigns/{client_campaign}` | Update a draft. Requires `client-campaigns.update`. |
 | DELETE | `/client-campaigns/{client_campaign}` | Delete a draft. Requires `client-campaigns.delete`. |

@@ -50,7 +50,7 @@ Not in the sidebar (reached via in-page links): `/central/tenants/:id`, `/centra
 
 ## Client Outreach
 
-Open **Platform → Client Outreach** to email workspace owners from Central. **Header & footer** sits to the right of **New campaign** and stores the HTML used by outreach mail and system mail, including invoices. Compose a one-time or drip campaign, tick whether that campaign includes the default header and footer, select active, suspended, or cancelled workspaces, and send through the existing Central mail provider. Staff emails are never included. Tracking, follow-ups, and unsubscribe behavior are documented in [Client Outreach](/user-guide/client-outreach).
+Open **Platform → Client Outreach** to email workspace owners from Central. **Header & footer** sits to the right of **New campaign** and stores the HTML used by outreach mail and system mail, including invoices. Compose a one-time or drip campaign, tick whether that campaign includes the default header and footer, filter workspaces by status, module, and country, and send through the existing Central mail provider. Staff emails are never included. Tracking, follow-ups, and unsubscribe behavior are documented in [Client Outreach](/user-guide/client-outreach).
 
 ## Beta Applications
 

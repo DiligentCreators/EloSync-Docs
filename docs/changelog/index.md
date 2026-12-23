@@ -1,3 +1,9 @@
+## Client Outreach module and country audience (2026-12-24)
+
+- **EloSync-Backend:** Campaign audience can filter workspace owners by selected modules (`using_any` or `not_using_any`) and by country, including workspaces with no country. Drafts store those filters. `GET /client-campaigns/audience-options` lists published modules for the picker.
+- **EloSync-Frontend:** Client Outreach compose adds Module and Country filters, matching-owner counts, and **Select all matching**.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, upgrade notes, and Playwright.
+
 ## Email header whitespace and local FBR QA login (2026-12-23)
 
 - **EloSync-Backend:** Saving the shared email header or footer rejects whitespace-only HTML. The local FBR QA seed marks the QA owner email verified and inserts catalog units when the local HS/UOM table is empty.
