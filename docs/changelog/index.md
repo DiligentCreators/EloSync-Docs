@@ -1,3 +1,9 @@
+## Client Outreach drag-and-drop email builder (2026-12-24)
+
+- **EloSync-Backend:** Campaign steps store `body_mjml` and `design_json`. The server compiles MJML, sanitizes HTML, keeps Outlook comments, and no longer forces designed table colors to dark text. Header and footer can be saved from MJML. `POST /client-campaigns/assets` uploads hosted campaign images. HTML limits are raised above 100000. Footer saves must keep `{{unsubscribe_block}}`.
+- **EloSync-Frontend:** Campaign, template, header, and footer editors use a self-hosted GrapesJS MJML builder with desktop/mobile preview, undo/redo, merge tags, and image upload.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, upgrade notes, and Playwright.
+
 ## Client Outreach reusable templates (2026-12-24)
 
 - **EloSync-Backend:** Central operators can save, edit, duplicate, and delete outreach templates at `/api/central/v1/client-campaigns/templates`. Categories: announcement, offer, greeting, drip.
