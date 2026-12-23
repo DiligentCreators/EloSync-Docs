@@ -30,7 +30,7 @@ Does **not** cover Stripe Checkout or future ERP modules beyond what is listed b
 | Settings | `e2e/tests/settings/` | `npm run test:e2e:settings` — Central identity/flags + tenant branding/mail (`npm run test:e2e:tenant-settings`); Developers full workflow (`npm run test:e2e:developers`); Storage usage (`npm run test:e2e:storage`) |
 | Form validation audit | `e2e/tests/validation/` | `npm run test:e2e:validation` / `test:e2e:validation:headed` — empty-submit create forms after `local:entitle-demo-modules --all` |
 | Beta Applications (Founding Beta invite) | `e2e/tests/beta-applications/` | `npm run test:e2e:beta-applications` — one Central admin session: settings validation, registration-closed CTA, Accept & send invite, invite register validation + activation, expired resend |
-| Client Outreach | `e2e/tests/client-campaigns/` | `npm run test:e2e:client-campaigns` — create a draft campaign, assert validation, then delete the draft without sending owner mail |
+| Client Outreach | `e2e/tests/client-campaigns/` | `npm run test:e2e:client-campaigns` — open Header & footer, insert a merge tag into the body, create a draft campaign, assert validation, then delete the draft without sending owner mail |
 | Leads | `e2e/tests/leads/` | `npm run test:e2e:leads` (import specs need `herd php artisan queue:work --queue=imports,default` from EloSync-Backend) |
 | Tasks | `e2e/tests/tasks/` | `npm run test:e2e:tasks` |
 | Projects | `e2e/tests/projects/` | `npm run test:e2e:projects` / `test:e2e:projects:headed` |
@@ -57,7 +57,7 @@ Does **not** cover Stripe Checkout or future ERP modules beyond what is listed b
 | Smoke | `e2e/tests/smoke/` | `npm run test:e2e:smoke` |
 | Regression | `e2e/tests/regression/` | `npm run test:e2e:regression` |
 
-Setup project (`auth.setup.ts`) authenticates once for chromium suites. Auth and **tenant** projects use empty storage and do not depend on setup.
+Setup project (`auth.setup.ts`) authenticates once for chromium suites. Auth and **tenant** projects use empty storage and do not depend on setup. Central billing and payment-gateway specs run in `chromium`. Tenant module specs run in `tenant`. After the two-factor auth spec, Playwright rewrites the saved admin session because that flow revokes other Central tokens. Switch-account coverage needs `php artisan local:seed-fbr-qa-tenants`.
 
 ## QA status (Central stabilization)
 
@@ -91,5 +91,9 @@ npm run test:e2e:report
 ```
 
 **Windows / port 5173:** Prefer `E2E_BASE_URL=http://127.0.0.1:5173` (not `localhost`). On Windows, `localhost` often resolves to `::1` first, so Playwright can hit another app’s Vite on `[::1]:5173` while EloSync is bound to `127.0.0.1:5173`. `playwright.config.ts` rewrites `localhost` → `127.0.0.1` for the base URL. Start EloSync with `npm run dev -- --port 5173 --host 127.0.0.1` (or set `E2E_SKIP_WEBSERVER=1` when the SPA is already up).
+
+**Windows / Herd API:** When Node cannot resolve `.test` DNS, set `E2E_API_URL=http://127.0.0.1` and `E2E_API_HOST=elosync-backend.test`. The Playwright request fixture sends that Host header so API calls reach the Herd site.
+
+**Local FBR QA login:** Switch-account specs sign in as `owner@fbr-demo.local`. Run `php artisan local:seed-fbr-qa-tenants` so that owner email is verified. The seed inserts local HS/UOM rows when the catalog is empty.
 
 See the Frontend guide for environment variables, CI usage, debugging, and extension patterns.

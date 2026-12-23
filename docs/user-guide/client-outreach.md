@@ -12,16 +12,19 @@ The audience picker lists workspaces that are **active**, **suspended**, or **ca
 - Workspaces with no owner email cannot be selected.
 - Owners who unsubscribed from product updates cannot be selected.
 
-Each message includes an unsubscribe link and a `List-Unsubscribe` header. Unsubscribing stops outreach and check-in mail. Account, billing, and security mail still send.
+Each message uses the shared email header and footer. Open **Header & footer** on Client Outreach, to the right of **New campaign**, and update that HTML once. The same header and footer are used on outreach mail and on system mail, including invoices. A campaign can include or omit the default header and the default footer. Outreach mail still shows the unsubscribe link when the footer is omitted. Body text is sent in a dark readable color so inbox clients such as Outlook and Gmail do not show the campaign copy in grey. Each message also includes a `List-Unsubscribe` header. Unsubscribing stops outreach and check-in mail. Account, billing, and security mail still send.
+
+Placeholders in the header and footer HTML: `{{logo_url}}`, `{{brand_name}}`, `{{company_name}}`, `{{website_url}}`, `{{website_label}}`, and `{{unsubscribe_block}}`. Saving the header and footer needs `system-settings.update`.
 
 ## Create and send
 
-1. Open **Platform → Client Outreach** and choose **New campaign**.
-2. Enter a campaign name.
+1. Open **Platform → Client Outreach**. Use **Header & footer** when you want to change the shared email HTML.
+2. Choose **New campaign** and enter a campaign name.
 3. Choose **One-time campaign** or **Drip sequence**.
-4. Write the subject and body. Merge tags: `{{owner_name}}`, `{{owner_email}}`, `{{workspace_name}}`, `{{company_name}}`, `{{workspace_slug}}`.
-5. Filter workspace status and select the owners to include.
-6. **Save draft**, then on the campaign page **Send test**, **Schedule**, or **Send now**.
+4. Write the subject and body. Click a merge tag above the body to insert it at the cursor: `{{owner_name}}`, `{{owner_email}}`, `{{workspace_name}}`, `{{company_name}}`, `{{workspace_slug}}`.
+5. Tick **Include default header** and **Include default footer** when this campaign should use the shared template.
+6. Filter workspace status and select the owners to include.
+7. **Save draft**, then on the campaign page **Send test**, **Schedule**, or **Send now**.
 
 A drip sequence needs at least two emails. Each later email waits the configured number of days after the previous send. You can pause, resume, or cancel an active drip.
 
