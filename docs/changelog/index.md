@@ -1,3 +1,9 @@
+## Client Outreach targeting, templates, and email rendering (2026-12-24)
+
+- **EloSync-Backend:** Saving header or footer MJML keeps `{{logo_url}}` and `{{website_url}}`. Compiled designs keep complete Outlook table comments. Footer saves still require `{{unsubscribe_block}}`.
+- **EloSync-Frontend:** The email HTML field shows the compiled body fragment. Mobile preview uses the portrait canvas width.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Central API, and upgrade notes.
+
 ## Client Outreach drag-and-drop email builder (2026-12-24)
 
 - **EloSync-Backend:** Campaign steps store `body_mjml` and `design_json`. The server compiles MJML, sanitizes HTML, keeps Outlook comments, and no longer forces designed table colors to dark text. Header and footer can be saved from MJML. `POST /client-campaigns/assets` uploads hosted campaign images. HTML limits are raised above 100000. Footer saves must keep `{{unsubscribe_block}}`.

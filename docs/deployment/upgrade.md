@@ -969,7 +969,7 @@ php artisan migrate --force   # client_campaigns tables, include_header/include_
 php artisan queue:restart
 ```
 
-Keep the scheduler running so `client-campaigns:process-due` can start scheduled campaigns and due drip steps every five minutes. Enable Central mail webhook events for delivered, opened, and clicked if you want those stats.
+Keep the scheduler running so `client-campaigns:process-due` can start scheduled campaigns and due drip steps every five minutes. Enable Central mail webhook events for delivered, opened, and clicked if you want those stats. After deploy, open **Header & footer** and save once if you want the shared chrome recompiled from MJML. The save keeps `{{logo_url}}`, `{{website_url}}`, and `{{unsubscribe_block}}`.
 
 ## Related
 

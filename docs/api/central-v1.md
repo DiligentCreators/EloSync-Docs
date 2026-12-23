@@ -253,7 +253,7 @@ All administration endpoints require Central authentication. Listing/reading use
 
 ### Client outreach
 
-Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Sent mail uses the shared header and footer, designed table HTML when the builder is used, and the unsubscribe link. Campaigns can set `include_header` and `include_footer`. When a step or template includes `mjml` / `body_mjml`, the server compiles that MJML and stores the sanitized HTML. Browser HTML is not trusted for designed mail. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
+Central-only owner campaigns. Audience and mail go to the workspace owner email, never staff. Sent mail uses the shared header and footer, designed table HTML when the builder is used, and the unsubscribe link. Campaigns can set `include_header` and `include_footer`. When a step or template includes `mjml` / `body_mjml`, the server compiles that MJML and stores the sanitized HTML. Browser HTML is not trusted for designed mail. Compiled chrome keeps `{{logo_url}}` and `{{website_url}}`. Send is throttled 10/min; test send is throttled 6/min. Public unsubscribe pages live at `/outreach/unsubscribe/{token}` (not under this API prefix).
 
 | Method | Path | Notes |
 |--------|------|-------|
