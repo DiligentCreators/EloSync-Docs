@@ -613,6 +613,19 @@ Append-only events: `module_installed`, `module_purchase_pending`, `module_activ
 
 Workspace profile columns include `company_name`, `workspace_name`, `slug`, `email`, `phone`, `logo_path`, `notes`, `timezone`, `currency`, `country`, `locale`. There is **no** `owner_id` or `address` column.
 
+Outreach opt-out columns: `outreach_unsubscribed_at`, `outreach_unsubscribe_token` (hidden from serialization).
+
+### Client outreach tables
+
+Central-only. Campaigns email workspace owners; they are not a tenant module.
+
+| Table | Notes |
+|-------|-------|
+| `client_campaigns` | `uuid`, `name`, `type` (`broadcast`/`drip`), `status`, audience JSON, optional follow-up parent, schedule/start/complete timestamps, soft deletes |
+| `client_campaign_steps` | Ordered subject/body; `delay_days` after the previous drip email |
+| `client_campaign_recipients` | Snapshot of selected tenant + owner email at send time |
+| `client_campaign_deliveries` | Per-step send with `message_id`, status, opens, clicks, and email log link |
+
 ## Table dictionary (financial ledger)
 
 ### `payment_gateways`

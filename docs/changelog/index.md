@@ -1,3 +1,9 @@
+## Central Client Outreach (2026-12-23)
+
+- **EloSync-Backend:** Central-only owner campaigns (`/api/central/v1/client-campaigns`) with audience picker, one-time and drip send, schedule, test mail, follow-up drafts, Postmark/Mailgun/SMTP delivery via Central mail, open/click tracking from existing webhooks, and public unsubscribe at `/outreach/unsubscribe/{token}`. Staff emails are never mailed. Permissions: `client-campaigns.*`. List/read go to roles that can list tenants; create/update/delete/send go to roles that can update tenants. Outreach mail includes a `List-Unsubscribe` header. Scheduler: `client-campaigns:process-due` every five minutes.
+- **EloSync-Frontend:** **Platform → Client Outreach** list, compose, recipient tracking, schedule/test/send, drip pause/resume, and follow-up. Scheduled and cancelled campaigns keep the selected owner count, and the campaign page refreshes while a send is still in progress.
+- **EloSync-Docs:** [Client Outreach](/user-guide/client-outreach), Admin UI, Central API, database, upgrade notes, and Playwright `npm run test:e2e:client-campaigns`.
+
 ## FBR Import EloSync tooltip (2026-12-19)
 
 - **EloSync-Frontend:** Invoice list **Import EloSync** hover text now lists the real sheet columns: Invoice No, Company, dates, Total, FBR Invoice Number, and product lines.

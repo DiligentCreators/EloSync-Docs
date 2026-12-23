@@ -166,6 +166,7 @@ export default withMermaid(defineConfig({
             { text: 'Tenant Application', link: '/user-guide/tenant-application' },
             { text: 'Authentication', link: '/user-guide/authentication' },
             { text: 'Admin UI', link: '/user-guide/admin-ui' },
+            { text: 'Client Outreach', link: '/user-guide/client-outreach' },
             { text: 'Shared Layout', link: '/user-guide/shared-layout' },
           ],
         },
