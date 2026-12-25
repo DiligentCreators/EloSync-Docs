@@ -44,8 +44,8 @@ Do **not** mix test keys with live mode (or the reverse). After switching mode, 
 
 ## When Stripe is used
 
-- Default gateway = `stripe`: billable module installs return a Checkout redirect; webhook activates pending subscriptions and settles payments
-- Stripe supports recurring (`subscriptions` capability): provider renewals update the ledger via webhooks; those subscriptions are excluded from platform `billing:run-consolidated` charge lines
+- Default gateway = `stripe`: recurring modules activate immediately; Stripe collects the EloSync invoice total in Checkout `payment` mode, or charges a saved payment method. One-time packs still use hosted checkout and activate after the webhook.
+- New recurring purchases are billed on the workspace consolidated invoice. Legacy rows that still have a `provider_subscription_id` stay on provider renewals until they are migrated.
 - Default gateway = `manual`: purchases and consolidated runs mark payments succeeded immediately
 
 Cashier subscription rows stay in sync for Stripe-backed workspaces but do not drive entitlements.

@@ -598,6 +598,10 @@ Per-gateway catalog mapping (provider-agnostic price references):
 | `payment_gateway_id` | FK to `payment_gateways` (nullable) — which driver owns renewals |
 | soft deletes | |
 
+### `billing_pending_charges`
+
+Queued mid-cycle pro-rata lines under the $1.37 threshold. Columns: `tenant_id`, `workspace_module_subscription_id`, `module_id`, `invoice_id`, `amount`, `currency` (USD), `description`, `period_start`, `period_end`, `status` (`queued` \| `invoiced` \| `void`).
+
 ### `workspace_module_subscription_history`
 
 Append-only events: `module_installed`, `module_purchase_pending`, `module_activated`, `module_cancelled`, `module_suspended`, etc.
@@ -610,6 +614,7 @@ Append-only events: `module_installed`, `module_purchase_pending`, `module_activ
 | `billing_cycle` | Workspace default (`monthly` / `yearly`) |
 | `proration_mode` | `prorated` \| `free_until_next` \| `none` |
 | `next_billing_at` | Next consolidated invoice run |
+| `billing_status` | `active` \| `past_due` |
 
 Workspace profile columns include `company_name`, `workspace_name`, `slug`, `email`, `phone`, `logo_path`, `notes`, `timezone`, `currency`, `country`, `locale`. There is **no** `owner_id` or `address` column.
 

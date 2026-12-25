@@ -149,7 +149,7 @@ With the **Branded** marketplace module, logo and application name are also used
 
 ## Marketplace
 
-When Marketplace is enabled for the platform, **Settings → Marketplace** links to the catalog. From there you can **Install** free modules, **Subscribe** to paid ones, and **Remove** / **Cancel subscription** for opt-in modules you no longer need. Core modules (Leads, Tasks) cannot be removed. See [Tenant Application](/user-guide/tenant-application#marketplace-add--remove-modules).
+When Marketplace is enabled for the platform, **Settings → Marketplace** links to the catalog. From there you can **Install** free modules, **Subscribe** to paid ones, and **Remove** / **Cancel subscription** for opt-in modules you no longer need. A paid cancel keeps the module until the paid period ends. Core modules (Leads, Tasks) cannot be removed. See [Tenant Application](/user-guide/tenant-application#marketplace-add--remove-modules).
 
 ## Leads
 

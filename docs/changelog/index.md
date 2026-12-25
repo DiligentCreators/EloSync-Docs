@@ -1,3 +1,8 @@
+## Consolidated workspace billing and mid-cycle pro-rata (2026-12-25)
+
+- **EloSync-Backend:** Recurring marketplace modules activate immediately. Mid-cycle pro-rata under $1.37 is queued and added to the next monthly workspace invoice. `billing:run-consolidated` invoices every billable recurring item, queued line, and due yearly renewal. Stripe collects the invoice total; Kelviq leaves the invoice open because checkout cannot charge a variable amount. Paid cancels keep the module until the paid period ends. Workspace billing summary, invoice list, and pay endpoints are tenant-scoped. Failed collection marks `past_due` without disabling free core modules. Invoices stay USD.
+- **EloSync-Docs:** Billing Engine, Marketplace API, entitlements, Stripe Cashier, and database notes.
+
 ## Client Outreach targeting, templates, and email rendering (2026-12-24)
 
 - **EloSync-Backend:** Saving header or footer MJML keeps `{{logo_url}}` and `{{website_url}}`. Compiled designs keep complete Outlook table comments. Footer saves still require `{{unsubscribe_block}}`. Blank builder bodies, including the old placeholder text, are rejected. MJML text without a font size compiles at 13px. Header and footer editor payload includes preview values for the logo and website.
