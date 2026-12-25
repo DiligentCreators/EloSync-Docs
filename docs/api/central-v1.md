@@ -323,7 +323,7 @@ Seeded by `Database\Seeders\Central\PermissionsSeeder`, guard `central-api`.
 
 | Command | Notes |
 |---------|-------|
-| `billing:run-consolidated` | Daily scheduled; invoices all due workspaces |
+| `billing:run-consolidated` | Daily scheduled; retries past-due invoices and creates one workspace invoice for every due billable line |
 
 Postman: `EloSync-Backend/.docs/postman/Central.postman_collection.json` (refresh after API changes).
 
