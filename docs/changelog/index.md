@@ -1,3 +1,9 @@
+## USD à-la-carte backfill and grandfathering (2026-12-26)
+
+- **EloSync-Backend:** `pricing:backfill-alacarte` installs missing free Storage, marks already-free active installs as grandfathered, keeps a 1 GB storage base on existing workspaces, converts leftover included AI credits to prepaid, sets monthly included AI credits to 0, and normalizes EloSync subscription and invoice currency to USD. The first successful run records the storage-base cutover so a later re-run does not give 1 GB to newer workspaces. `--dry-run` writes nothing. Catalog list prices are not rewritten. `pricing:migrate-provider-subscriptions` is scheduled daily: it cancels legacy provider subscriptions at period end, then clears the provider id while keeping the module active. A gateway cancel webhook for a scheduled migration also keeps the module active.
+- **EloSync-Frontend:** Settings → Storage shows the workspace free base from the usage API, so grandfathered workspaces display 1 GB instead of a hardcoded 100 MB label.
+- **EloSync-Docs:** Upgrade, storage, billing engine, entitlements, and database notes for the backfill commands and grandfather flag.
+
 ## Marketing website USD à-la-carte pricing (2026-12-25)
 
 - **EloSync-Website:** `/pricing` lists the locked USD catalog: included Leads, Tasks, ToDos, and 100 MB Storage; Ask EloSync at $0; Standard $2, Mid $3, Heavy $4; storage packs with the 3-month minimum; one-time credit packs and the $10 BYOK unlock. Marketplace cards overlay those locked prices so an unsynced live catalog cannot show the old $29 rates.

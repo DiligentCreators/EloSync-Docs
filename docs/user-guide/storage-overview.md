@@ -1,6 +1,6 @@
 # Storage Module
 
-Free Marketplace module that unlocks **100 MB** of workspace content storage, with optional billable capacity packs.
+Free Marketplace module that unlocks workspace content storage, with optional billable capacity packs. New workspaces start at **100 MB**. Workspaces that already existed at the USD à-la-carte backfill keep **1 GB** until the paid-launch cutover.
 
 ## Guides
 
@@ -14,8 +14,8 @@ Free Marketplace module that unlocks **100 MB** of workspace content storage, wi
 
 ## Capabilities
 
-- Install free **Storage** from Marketplace → **100 MB** total allowance
-- Upgrade with mutually exclusive packs: **10 / 50 / 100 / 500 / 1000 GB** (pack size replaces the free 100 MB)
+- Install free **Storage** from Marketplace → **100 MB** for new workspaces (grandfathered workspaces keep **1 GB** until cutover)
+- Upgrade with mutually exclusive packs: **10 / 50 / 100 / 500 / 1000 GB** (pack size replaces the free base)
 - Storage 500 GB and 1 TB have a 3-month minimum term
 - Soft-block uploads when quota is exceeded (`STORAGE_QUOTA_EXCEEDED`)
 - Settings → **Storage** usage panel + **Upload limits** (types + image/video/file max sizes; `storage.manage`)

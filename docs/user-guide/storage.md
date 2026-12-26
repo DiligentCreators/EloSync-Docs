@@ -23,7 +23,7 @@ Permission **View storage** (`storage.view`) opens Settings → Storage. Workspa
 | Storage 500 GB | `storage-500` | $75 | $750 | 500 GB |
 | Storage 1000 GB | `storage-1000` | $120 | $1200 | 1000 GB |
 
-Pack size is the **total** workspace allowance and replaces the free 100 MB base. Only **one** capacity pack can be active at a time — cancel the current pack before purchasing another. Storage 500 GB and 1 TB have a 3-month minimum term.
+Pack size is the **total** workspace allowance and replaces the free base. New workspaces start at 100 MB. Workspaces that already existed at the USD à-la-carte backfill keep a 1 GB base until the paid-launch cutover. Only **one** capacity pack can be active at a time — cancel the current pack before purchasing another. Storage 500 GB and 1 TB have a 3-month minimum term.
 
 ## Upgrade / change pack
 
@@ -31,7 +31,7 @@ Pack size is the **total** workspace allowance and replaces the free 100 MB base
 2. Purchase the new pack size (requires free Storage installed)
 3. Gateway product mapping must exist for billable packs (Stripe / Creem) before checkout succeeds
 
-Cancelling a pack returns the workspace to the free 100 MB (while `storage` remains installed). Paid packs stay active until the paid period ends. Cancelling free Storage while a pack is still active is blocked by the pack’s required dependency.
+Cancelling a pack returns the workspace to its free base (100 MB for new workspaces, 1 GB for grandfathered workspaces while that flag is set). Paid packs stay active until the paid period ends. Cancelling free Storage while a pack is still active is blocked by the pack’s required dependency.
 
 ## What counts
 
@@ -52,7 +52,7 @@ Cancelling a pack returns the workspace to the free 100 MB (while `storage` rema
 
 ## Settings
 
-**Settings → Storage** shows used bytes, allowance, percent used, a usage breakdown, and the current pack (or Free 100 MB). Use **Upgrade storage** to open Marketplace.
+**Settings → Storage** shows used bytes, allowance, percent used, a usage breakdown, and the current pack (or the free base for that workspace). Use **Upgrade storage** to open Marketplace.
 
 With **`storage.manage`**, the same tab includes **Upload limits**:
 

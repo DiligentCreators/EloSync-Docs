@@ -170,7 +170,7 @@ See [Leads](/user-guide/leads#convert).
 
 ## Storage
 
-When **Storage** is installed, **Settings → Storage** shows used / allowance bytes, the usage breakdown, the current pack (or Free 100 MB), and a link to upgrade in Marketplace. A paid pack replaces the free 100 MB base. Workspace admins with **`storage.manage`** can also set **Upload limits** (allowed file types and separate max sizes for images, videos, and other files). See [Storage](/user-guide/storage).
+When **Storage** is installed, **Settings → Storage** shows used / allowance bytes, the usage breakdown, the current pack (or the free base for that workspace), and a link to upgrade in Marketplace. A paid pack replaces the free base. New workspaces start at 100 MB; grandfathered workspaces keep 1 GB until cutover. Workspace admins with **`storage.manage`** can also set **Upload limits** (allowed file types and separate max sizes for images, videos, and other files). See [Storage](/user-guide/storage).
 
 ## Domain (Branded module)
 

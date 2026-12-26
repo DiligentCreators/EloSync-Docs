@@ -615,6 +615,7 @@ Append-only events: `module_installed`, `module_purchase_pending`, `module_activ
 | `proration_mode` | `prorated` \| `free_until_next` \| `none` |
 | `next_billing_at` | Next consolidated invoice run |
 | `billing_status` | `active` \| `past_due` |
+| `storage_base_grandfathered` | Existing workspaces keep the 1 GB storage base until paid-launch cutover. New workspaces stay `false` and use 100 MB |
 
 Workspace profile columns include `company_name`, `workspace_name`, `slug`, `email`, `phone`, `logo_path`, `notes`, `timezone`, `currency`, `country`, `locale`. There is **no** `owner_id` or `address` column.
 

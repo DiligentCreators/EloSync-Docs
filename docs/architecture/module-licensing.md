@@ -33,7 +33,7 @@ These postures can change over product releases without redesigning the module�
 | Operations | Customer Portal | Standard Marketplace (`$2` / `$20`; invite-only Contact hub; **hard dep** Contacts) |
 | Billing | Payment Gateways | Standard Marketplace (`payment-gateways` **1.0.0**; workspace Stripe/Creem/Kelviq; **hard dep** Payments; optional Customer Portal) |
 | Operations | Knowledge Base, Assets | Standard Marketplace; Projects and Documents are Mid |
-| Storage | Storage (+ packs) | Included `storage` unlocks 100 MB; billable packs `storage-10` … `storage-1000` set total allowance (mutually exclusive). 500 GB and 1 TB have a 3-month minimum term |
+| Storage | Storage (+ packs) | Included `storage` unlocks 100 MB for new workspaces (existing workspaces keep 1 GB until cutover); billable packs `storage-10` … `storage-1000` set total allowance (mutually exclusive). 500 GB and 1 TB have a 3-month minimum term |
 
 Default-included today: **Leads**, **Tasks**, **ToDos**, and **Storage**. Ask EloSync is `$0`. See [Entitlements](/developer-guide/entitlements).
 
