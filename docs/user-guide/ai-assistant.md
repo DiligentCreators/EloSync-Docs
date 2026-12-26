@@ -44,16 +44,16 @@ From a lead record, use Copilot actions:
 
 ### Credits (Platform mode)
 
-When your workspace uses **Platform AI** (default), each turn consumes credits from:
+Ask EloSync access is included at **$0**. Platform usage still meters prepaid credits:
 
-1. **Included monthly allowance** (from your AI subscription, prorated when you join mid-month)
-2. **Prepaid packs** (optional Marketplace add-ons — they roll over)
+1. **Prepaid packs** — one-time Marketplace purchases (`ai-credits-500`, `ai-credits-1k`, `ai-credits-5k`, `ai-credits-20k`). They roll over and do not expire on the monthly cycle.
+2. There is no monthly included credit grant by default.
 
-Check **Settings → AI** or the credits panel for remaining balance. When credits run out, new messages return a payment-required notice until you add a pack or wait for the monthly refresh.
+Check **Settings → AI** or the credits panel for remaining balance. When credits run out, new messages return a payment-required notice until you add a pack.
 
 ### Bring your own key (BYOK)
 
-If your operator allows it, workspace admins can switch to **BYOK** mode and supply your own provider API key (and optional base URL for Ollama or OpenAI-compatible gateways). Choose from the same provider catalog as Central — OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, OpenAI-compatible, and Ollama. OpenRouter and self-hosted providers accept custom model IDs (for example `meta-llama/llama-3.3-70b-instruct`). Usage is billed by your provider directly; EloSync does not burn platform credits in BYOK mode.
+BYOK stays locked until the workspace buys the **$10 one-time BYOK unlock**. After that, workspace admins can switch to **BYOK** mode and supply your own provider API key (and optional base URL for Ollama or OpenAI-compatible gateways). Choose from the same provider catalog as Central — OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, OpenAI-compatible, and Ollama. OpenRouter and self-hosted providers accept custom model IDs (for example `meta-llama/llama-3.3-70b-instruct`). Usage is billed by your provider directly; EloSync does not burn platform credits in BYOK mode.
 
 ## Tips
 

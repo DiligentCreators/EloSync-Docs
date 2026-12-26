@@ -16,14 +16,14 @@ Permission **View storage** (`storage.view`) opens Settings → Storage. Workspa
 
 | SKU | Slug | Monthly (USD) | Yearly (USD) | Total allowance |
 |-----|------|---------------|--------------|-----------------|
-| Storage (free) | `storage` | $0 | $0 | **1 GB** |
+| Storage (free) | `storage` | $0 | $0 | **100 MB** |
 | Storage 10 GB | `storage-10` | $4 | $40 | 10 GB |
 | Storage 50 GB | `storage-50` | $12 | $120 | 50 GB |
 | Storage 100 GB | `storage-100` | $20 | $200 | 100 GB |
 | Storage 500 GB | `storage-500` | $75 | $750 | 500 GB |
 | Storage 1000 GB | `storage-1000` | $120 | $1200 | 1000 GB |
 
-Pack size is the **total** workspace allowance (not added on top of the free 1 GB). Only **one** capacity pack can be active at a time — cancel the current pack before purchasing another.
+Pack size is the **total** workspace allowance and replaces the free 100 MB base. Only **one** capacity pack can be active at a time — cancel the current pack before purchasing another. Storage 500 GB and 1 TB have a 3-month minimum term.
 
 ## Upgrade / change pack
 
@@ -31,7 +31,7 @@ Pack size is the **total** workspace allowance (not added on top of the free 1 G
 2. Purchase the new pack size (requires free Storage installed)
 3. Gateway product mapping must exist for billable packs (Stripe / Creem) before checkout succeeds
 
-Cancelling a pack returns the workspace to the free 1 GB (while `storage` remains installed). Cancelling free Storage while a pack is still active is blocked by the pack’s required dependency.
+Cancelling a pack returns the workspace to the free 100 MB (while `storage` remains installed). Paid packs stay active until the paid period ends. Cancelling free Storage while a pack is still active is blocked by the pack’s required dependency.
 
 ## What counts
 
@@ -52,7 +52,7 @@ Cancelling a pack returns the workspace to the free 1 GB (while `storage` remain
 
 ## Settings
 
-**Settings → Storage** shows used bytes, allowance, percent used, and the current pack (or Free 1 GB). Use **Upgrade storage** to open Marketplace.
+**Settings → Storage** shows used bytes, allowance, percent used, a usage breakdown, and the current pack (or Free 100 MB). Use **Upgrade storage** to open Marketplace.
 
 With **`storage.manage`**, the same tab includes **Upload limits**:
 

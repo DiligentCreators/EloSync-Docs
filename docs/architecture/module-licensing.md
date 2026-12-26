@@ -35,7 +35,7 @@ These postures can change over product releases without redesigning the module�
 | Operations | Knowledge Base, Projects | Free Marketplace opt-in under category `operations` (`knowledge-base`, `projects`; catalog **1.0.0**; KB internal-only; not billable) |
 | Operations | Assets | Free Marketplace opt-in under category `operations` (`assets`, catalog **1.0.0**; equipment/fixed-asset register; not billable; no hard deps) |
 | Operations | Documents | Free Marketplace opt-in under category `operations` (`documents`, catalog **1.0.0**; flat file library; not billable; **hard dep** on Storage) |
-| Storage | Storage (+ packs) | Free `storage` unlocks 1 GB; billable packs `storage-10` … `storage-1000` set total allowance (mutually exclusive) |
+| Storage | Storage (+ packs) | Free `storage` unlocks 100 MB; billable packs `storage-10` … `storage-1000` set total allowance (mutually exclusive). 500 GB and 1 TB have a 3-month minimum term |
 
 Default-included today: **Leads**, **Tasks**, **ToDos** only. Paid examples: **Branded**, **Automation**, **Storage packs**. See [Entitlements](/developer-guide/entitlements).
 

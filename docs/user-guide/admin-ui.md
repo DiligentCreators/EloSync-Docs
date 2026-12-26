@@ -100,7 +100,7 @@ List (`/modules`): name, slug, status, default-included / billable flags, pricin
 
 ### Module form
 
-Fields: name, slug, description, icon, category, monthly/yearly price, status, `is_default_included`, `is_billable`, sort order, active.
+Fields: name, slug, description, icon, category, billing type (`free`, `recurring`, `one_time`), monthly/yearly/one-time price in USD, status, `is_default_included`, `is_billable`, sort order, active. Recurring yearly price must equal 10 × monthly.
 
 Only Leads and Tasks exist in the seeded catalog. Modules are licensing products only — user access is managed via Spatie Roles & Permissions.
 

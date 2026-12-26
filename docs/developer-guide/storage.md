@@ -17,7 +17,7 @@ Capacity is **module-entitlement metadata**, not a Plans/Features/limits subsyst
 
 | Slug | Billable | Role |
 |------|----------|------|
-| `storage` | No | Free base — 1 GiB |
+| `storage` | No | Free base — 100 MiB |
 | `storage-10` … `storage-1000` | Yes | Mutually exclusive capacity packs (total allowance) |
 
 Hard dependency: every pack → `storage` (`module_dependencies`). Permissions: `storage.view`, `storage.manage` (upload policy edits). Catalog version **1.1.0** adds upload policy settings.
@@ -25,7 +25,7 @@ Hard dependency: every pack → `storage` (`module_dependencies`). Permissions: 
 ## Allowance resolution
 
 1. If any active `storage-*` pack is entitled → that pack’s bytes
-2. Else if `storage` entitled → `free_bytes` (1 GiB)
+2. Else if `storage` entitled → `free_bytes` (100 MiB)
 3. Else → `0` → `STORAGE_REQUIRED`
 
 ## Enforcement points

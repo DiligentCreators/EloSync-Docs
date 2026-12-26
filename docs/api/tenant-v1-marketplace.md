@@ -45,6 +45,8 @@ Catalog prices are stored in `modules.currency` (typically **USD**). Tenant list
 
 If the FX provider is unavailable, amounts stay in the catalog currency (`price_converted: false`). **Checkout still charges the mapped Stripe (or gateway) Price in `billed_currency`** — conversion is display-only.
 
+The workspace Marketplace and billing screens display catalog amounts in **USD** (`base_*` prices, one-time price, and invoice totals). They do not show the workspace-currency conversion.
+
 Rates: `CurrencyConversionService` → `open.er-api.com` (configurable via `CURRENCY_FX_*` env), cached (~12h).
 
 ### Detail payload extras

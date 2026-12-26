@@ -35,7 +35,7 @@ Returns:
 
 `upload_policy` is the SPA-safe client hint derived from tenant setting `storage.upload_policy` (defaults when unset; `accept` lists every enabled extension). Saving the policy requires `settings.update` + `storage.manage` via `PUT /settings`.
 
-`pack_slug` is set when a billable pack (`storage-10` … `storage-1000`) is entitled; otherwise `null` with free 1 GiB when `base_entitled` is true.
+`pack_slug` is set when a billable pack (`storage-10` … `storage-1000`) is entitled; otherwise `null` with free 100 MiB when `base_entitled` is true.
 
 ## Upload error codes
 
