@@ -1,10 +1,10 @@
 # Troubleshooting
 
-**My invite link expired or never arrived.**
-On [elosync.com/beta](https://elosync.com/beta/), open **Already accepted?**, enter the email you applied with, and choose **Resend invite**. The new link replaces the old one. Invite links expire after 14 days by default.
+**I cannot create a workspace.**
+Open [Start free](https://app.elosync.com/#/register). If the page says registration is closed, an operator has turned public sign-up off.
 
-**Registration says "We are not currently accepting new registrations."**
-EloSync is invite-only. Use your invite link, or apply at [elosync.com/beta](https://elosync.com/beta/).
+**My old Founding Beta invite link expired or never arrived.**
+On [elosync.com/beta](https://elosync.com/beta/), use **Already accepted?**, enter the email you applied with, and choose **Resend invite**. The new link replaces the old one. Invite links expire after 14 days by default.
 
 **Registration fails with my invite.**
 Register with the same email address you applied with.

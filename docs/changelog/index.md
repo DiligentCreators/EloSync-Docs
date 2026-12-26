@@ -1,3 +1,10 @@
+## Public launch and open registration (2026-12-26)
+
+- **EloSync-Website:** Founding Beta CTAs are removed. **Start free** opens `https://app.elosync.com/#/register`. `/pricing` and module pages describe public registration and the USD à-la-carte catalog. `/beta/` stays reachable for old links, explains that applications are closed, and still offers invite resend for already-accepted applicants.
+- **EloSync-Backend:** Migrate sets `registration_enabled` on and `founding_beta_enabled` off, then clears the settings cache. Fresh installs seed the same launch defaults. Missing-setting defaults match public launch. Public `POST /beta-applications` returns **403** while Founding Beta is off. Short-link branded 404 uses a **Start free** CTA. Confirm Central → Settings → General after deploy (**do not** `db:seed`).
+- **EloSync-Frontend:** Public settings fallback treats Founding Beta as off unless Central enables it.
+- **EloSync-Docs:** Getting started, authentication, troubleshooting, short links, Central settings, and Founding Beta product notes now describe open registration.
+
 ## USD à-la-carte backfill and grandfathering (2026-12-26)
 
 - **EloSync-Backend:** `pricing:backfill-alacarte` installs missing free Storage, marks already-free active installs as grandfathered, keeps a 1 GB storage base on existing workspaces, converts leftover included AI credits to prepaid, sets monthly included AI credits to 0, and normalizes EloSync subscription and invoice currency to USD. The first successful run records the storage-base cutover so a later re-run does not give 1 GB to newer workspaces. `--dry-run` writes nothing. Catalog list prices are not rewritten. `pricing:migrate-provider-subscriptions` is scheduled daily: it cancels legacy provider subscriptions at period end, then clears the provider id while keeping the module active. A gateway cancel webhook for a scheduled migration also keeps the module active.

@@ -50,7 +50,7 @@ Central users work every workspace from one inbox at **Platform → Feedback**.
 
 Status changes and public responses email the reporter automatically. Internal notes do not.
 
-**Platform → Beta Applications** lists Founding Beta signups from the marketing site, where operators record a status (New, Reviewed, Accepted, Rejected, Waitlisted) and private notes. See [Founding Beta](/product/founding-beta).
+**Platform → Beta Applications** lists historical Founding Beta signups, where operators record a status (New, Reviewed, Accepted, Rejected, Waitlisted) and private notes. New public applications stay closed after launch. See [Founding Beta](/product/founding-beta).
 
 ## Permissions
 

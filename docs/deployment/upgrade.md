@@ -17,6 +17,14 @@ php artisan up
 
 That is the complete path for catalog modules and tenant permission vocabulary changes that follow the platform pattern.
 
+## Public launch — open registration
+
+1. Deploy Backend, Frontend, Website, and Docs. Run `php artisan migrate --force` (**do not** `db:seed`). The launch migration sets **Registration enabled** on and **Founding Beta enabled** off, and clears the settings cache.
+2. In Central → Settings → General, confirm **Registration enabled** is on and **Founding Beta enabled** is off.
+3. If production `.env` still sets `SHORT_LINK_BETA_URL=https://elosync.com/beta`, either leave it (that page now sends people to register) or set `SHORT_LINK_BETA_URL=https://app.elosync.com/#/register`.
+4. Deploy the marketing site and confirm header/footer **Start free** opens workspace registration.
+5. Keep Central → Beta Applications for historical review and outstanding invite resends. New public applications stay closed while Founding Beta is off.
+
 ## USD à-la-carte pricing backfill
 
 1. Deploy Backend and run `php artisan migrate --force` (adds `tenants.storage_base_grandfathered` — **do not** `db:seed`)

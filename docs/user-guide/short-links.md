@@ -68,4 +68,4 @@ Expired links (past **Expires at**) and deleted links also stop redirecting.
 
 Visitors open the short URL without signing in. Clicks are recorded asynchronously (bots are redirected but not counted). UTM parameters configured on the link are appended to the destination URL on redirect.
 
-When a link is missing, paused, expired, or deleted, visitors see an **EloSync-branded page** with links to learn about EloSync and join the Founding Beta — not a plain browser error page.
+When a link is missing, paused, expired, or deleted, visitors see an **EloSync-branded page** with links to learn about EloSync and start free — not a plain browser error page.

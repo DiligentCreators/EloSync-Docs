@@ -15,7 +15,7 @@ Full go-live audit / checklist: [Short Links production readiness](./short-links
 |----------|---------|
 | `SHORT_LINK_BASE_URL` | Public short domain served by this Laravel app (e.g. `https://go.elosync.com`). Defaults to `APP_URL`. |
 | `SHORT_LINK_MARKETING_URL` | “Learn about EloSync” CTA on branded 404 (default `https://elosync.com`) |
-| `SHORT_LINK_BETA_URL` | “Join the Founding Beta” CTA on branded 404 (default `https://elosync.com/beta`) |
+| `SHORT_LINK_BETA_URL` | “Start free” CTA on branded 404 (default `https://app.elosync.com/#/register`) |
 
 Point the short domain DNS at the **same** Laravel deployment as the API (`routes/web.php` → `GET /r/{identifier}`).
 

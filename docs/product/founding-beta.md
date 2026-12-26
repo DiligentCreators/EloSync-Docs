@@ -1,6 +1,8 @@
 # Founding Beta
 
-EloSync is in **Founding Beta** — a pre-launch phase focused on recruiting real businesses to run real workflows, report product problems, and shape the roadmap.
+Founding Beta is **closed**. EloSync is publicly available: anyone can create a workspace from [Start free](https://app.elosync.com/#/register). This page remains the historical record of the invite-only cohort, intake, and invite rules.
+
+The original Founding Beta was a pre-launch phase focused on recruiting real businesses to run real workflows, report product problems, and shape the roadmap.
 
 > **Product principle**
 >
@@ -37,9 +39,17 @@ Not a priority for founding beta:
 
 ---
 
-## 3. Beta access model
+## 3. Access model
 
-| Topic | Policy |
+Public launch keeps **Registration enabled** on and **Founding Beta enabled** off. New workspaces register at [Start free](https://app.elosync.com/#/register). Included modules and USD à-la-carte prices are on [Pricing](https://elosync.com/pricing/).
+
+Outstanding accepted invites can still register with a valid `invite_token`. The token must belong to an accepted, unactivated application that already received an invite, must not be expired, and registration must use the application's email address. Applicants can resend an already-issued invite from `/beta/`. Resending does not reveal whether an eligible application exists.
+
+`POST /public/beta-applications` returns **403** while Founding Beta is off. Central → Beta Applications remains available for historical review and outstanding invite resends.
+
+The historical Founding Beta access model (invite-only intake, registration closed) is retained below for operators who still manage leftover invites.
+
+| Topic | Historical Founding Beta policy |
 |-------|--------|
 | Cost | **Free during Founding Beta** — no credit card required |
 | Capacity | Limited cohort (quality of feedback over volume) |
@@ -49,7 +59,7 @@ Not a priority for founding beta:
 | Activation | Central reviews the application, chooses **Accept & send invite**, and the applicant registers with the tokenized link |
 | Expired links | An accepted applicant can request a replacement invite from the marketing beta page; the response does not reveal whether an eligible application exists |
 
-### Invite-led access flow
+### Historical invite-led access flow
 
 ```text
 Apply on /beta/
@@ -59,15 +69,15 @@ Apply on /beta/
 → Workspace registration consumes the invite
 ```
 
-Public self-service registration stays off during Founding Beta (`registration_enabled = false`). A valid `invite_token` is the only bypass: it must belong to an accepted, unactivated application that already received an invite, must not be expired, and registration must use the application's email address.
+Public self-service registration stayed off during Founding Beta (`registration_enabled = false`). A valid `invite_token` was the only bypass.
 
-If the link expires, the applicant uses **Resend your workspace invite** on `/beta/`. Resending only works after Central has already issued an invite (status **Accepted** alone is not enough). It rotates the token and expiry, invalidating the previous link.
+If the link expires, the applicant uses **Already accepted?** on `/beta/`. Resending only works after Central has already issued an invite (status **Accepted** alone is not enough). It rotates the token and expiry, invalidating the previous link.
 
-When public registration is later enabled, an invalid/expired/activated `invite_token` falls back to normal workspace registration; an email mismatch on a still-valid invite still fails validation.
+When public registration is enabled, an invalid/expired/activated `invite_token` falls back to normal workspace registration; an email mismatch on a still-valid invite still fails validation.
 
-`founding_beta_enabled` and `founding_beta_apply_url` (absolute URL) control the registration-closed call to action. Invite lifetime is **1–90 days** (`founding_beta_invite_ttl_days`). Keep the beta flag on and point the URL to the public application page during the cohort. Later, operators can turn the beta CTA off or change its destination without enabling open registration.
+`founding_beta_enabled` and `founding_beta_apply_url` (absolute URL) still control the registration-closed call to action if an operator turns public registration off. Invite lifetime is **1–90 days** (`founding_beta_invite_ttl_days`).
 
-Go-live: [Founding Beta invite production readiness](/deployment/founding-beta-invite-production-readiness).
+Invite machinery: [Founding Beta invite production readiness](/deployment/founding-beta-invite-production-readiness).
 
 ---
 
@@ -176,8 +186,8 @@ When launch begins:
 
 | Surface | Status |
 |---------|--------|
-| Marketing Founding Beta pages | Shipped (`/`, `/beta/`, `/pricing/`, module pages) |
-| Public beta application + invite APIs | Shipped (apply, invite preview, self-resend, token registration) |
+| Marketing Founding Beta pages | Closed. `/beta/` now points visitors to public registration; invite resend remains for already-accepted applicants |
+| Public beta application + invite APIs | New intake returns 403 while Founding Beta is off. Invite preview, resend, and token registration stay available for outstanding invites |
 | Tenant in-app feedback submission | Shipped (user menu + command palette → Give Feedback) |
 | Central feedback + beta applications UI | Shipped (**Platform → Feedback**, **Platform → Beta Applications**) |
 | This product page | Living — update when access model or expectations change |

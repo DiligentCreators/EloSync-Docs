@@ -82,7 +82,7 @@ Spatie roles/permissions are isolated by `guard_name` (`central-api` vs `tenant-
 
 ## Registration
 
-`POST /api/central/v1/public/register-workspace` honours `registration_enabled` for ordinary self-service registration. It also accepts an optional `invite_token`; a valid accepted, unexpired, unactivated Founding Beta invite bypasses disabled open registration:
+`POST /api/central/v1/public/register-workspace` honours `registration_enabled` for ordinary self-service registration. Public launch keeps registration on. It also accepts an optional `invite_token`; a valid accepted, unexpired, unactivated Founding Beta invite bypasses disabled open registration:
 
 1. Creates workspace + domain
 2. `TenantProvisioningService` — billing profile, default-included modules (Leads, Tasks, ToDos), authorization defaults, module seed data
