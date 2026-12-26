@@ -1,3 +1,8 @@
+## Marketing website USD à-la-carte pricing (2026-12-25)
+
+- **EloSync-Website:** `/pricing` lists the locked USD catalog: included Leads, Tasks, ToDos, and 100 MB Storage; Ask EloSync at $0; Standard $2, Mid $3, Heavy $4; storage packs with the 3-month minimum; one-time credit packs and the $10 BYOK unlock. Marketplace cards overlay those locked prices so an unsynced live catalog cannot show the old $29 rates.
+- **EloSync-Docs:** Getting started, entitlements, marketplace catalog tiers, Calendar, Meetings, and Branded prices.
+
 ## Workspace marketplace and billing UI (2026-12-25)
 
 - **EloSync-Frontend:** Marketplace prices display in USD, including one-time credit packs and BYOK. Paid modules show a mid-cycle pro-rata note. Workspace billing page lists the next invoice, queued charges, and invoice history. Ask EloSync is labeled free. Storage settings show the 100 MB base, pack replacement, 3-month minimum, and usage breakdown. Central module form edits billing type and one-time USD price. Settings → AI lists the catalog pack slugs.

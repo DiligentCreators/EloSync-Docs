@@ -4,7 +4,7 @@ Use Calendar to manage **your** personal events. Default view is **Week** (Googl
 
 ## Access
 
-- Your workspace must have the **Calendar** module installed. It's free to install from the Marketplace.
+- Your workspace must have the **Calendar** module installed. It is a Standard Marketplace module at **$2/mo** (**$20/yr**).
 - Your role needs `calendar.view` (and `create` / `update` / `delete` for edits).
 
 ## Visibility
