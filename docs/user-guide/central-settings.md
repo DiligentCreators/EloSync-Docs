@@ -26,11 +26,11 @@ General settings control its call to action:
 
 | Setting | Effect |
 |---------|--------|
-| **Founding Beta enabled** (`founding_beta_enabled`) | Shows the beta application CTA while registration is closed. |
+| **Founding Beta enabled** (`founding_beta_enabled`) | Shows the beta application CTA while registration is closed, and allows public `POST /beta-applications`. Keep off after public launch. |
 | **Founding Beta apply URL** (`founding_beta_apply_url`) | Sets the CTA destination, normally `https://elosync.com/beta/`. |
 | **Founding Beta invite lifetime** (`founding_beta_invite_ttl_days`) | Sets how many days each new or resent workspace invite remains valid (**1–90**). |
 
-Turn off **Founding Beta enabled** to hide the CTA without opening public registration. Enabling ordinary registration is a separate launch decision.
+Public launch keeps **Registration enabled** on and **Founding Beta enabled** off. Turn off **Founding Beta enabled** to hide the CTA and close new public applications.
 
 ## Tenant maintenance
 

@@ -111,7 +111,7 @@ export default withMermaid(defineConfig({
 
     nav: [
       { text: 'Getting Started', link: '/getting-started/' },
-      { text: 'Product', link: '/product/founding-beta' },
+      { text: 'Product', link: '/getting-started/product-roadmap' },
       { text: 'Architecture', link: '/architecture/' },
       { text: 'User Guide', link: '/user-guide/' },
       { text: 'Developer Guide', link: '/developer-guide/' },
@@ -129,7 +129,7 @@ export default withMermaid(defineConfig({
             { text: 'Installation', link: '/getting-started/installation' },
             { text: 'Platform Freeze', link: '/getting-started/platform-freeze' },
             { text: 'Product Roadmap', link: '/getting-started/product-roadmap' },
-            { text: 'Founding Beta', link: '/product/founding-beta' },
+            { text: 'Founding Beta (closed)', link: '/product/founding-beta' },
             { text: 'Documentation Governance', link: '/developer-guide/documentation-governance' },
             { text: 'Local Demo Data', link: '/getting-started/local-demo-data' },
           ],
@@ -139,7 +139,7 @@ export default withMermaid(defineConfig({
         {
           text: 'Product',
           items: [
-            { text: 'Founding Beta', link: '/product/founding-beta' },
+            { text: 'Founding Beta (closed)', link: '/product/founding-beta' },
           ],
         },
       ],

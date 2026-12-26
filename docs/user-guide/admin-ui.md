@@ -54,7 +54,7 @@ Open **Platform → Client Outreach** to email workspace owners from Central. **
 
 ## Beta Applications
 
-Open **Platform → Beta Applications** to review the public Founding Beta intake.
+Open **Platform → Beta Applications** to review historical Founding Beta applications and resend outstanding invites. New public applications stay closed while **Founding Beta enabled** is off.
 
 - **Accept & send invite** changes the application to Accepted, creates a time-limited registration token, and emails the applicant.
 - **Copy link** copies the invite URL returned after issuing it so an operator can send it through an approved channel.

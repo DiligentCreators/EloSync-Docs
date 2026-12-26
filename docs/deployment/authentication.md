@@ -50,12 +50,12 @@ Enforced by `App\Rules\PasswordRule` on registration, reset, and change-password
 
 | Setting | Purpose |
 |---------|---------|
-| `registration_enabled` | Enables ordinary self-service workspace registration. Keep off for an invite-only beta. |
-| `founding_beta_enabled` | Shows the Founding Beta action on the registration-closed screen. It does not enable registration by itself. |
+| `registration_enabled` | Enables ordinary self-service workspace registration. Keep on for public launch. |
+| `founding_beta_enabled` | Shows the Founding Beta action on the registration-closed screen and re-opens public beta intake. It does not enable registration by itself. Keep off for public launch. |
 | `founding_beta_apply_url` | Absolute application URL for the registration-closed beta CTA (validated as URL). |
 | `founding_beta_invite_ttl_days` | Invite lifetime in days (**1–90**; runtime clamp matches). |
 
-The public application, invite preview/resend, and workspace registration endpoints are API routes using throttling and JSON. Marketing-site requests do not use Sanctum cookie authentication and therefore do not require a CSRF-cookie handshake; keep allowed CORS origins explicit.
+The public application, invite preview/resend, and workspace registration endpoints are API routes using throttling and JSON. `POST /public/beta-applications` returns **403** while Founding Beta is off. Marketing-site requests do not use Sanctum cookie authentication and therefore do not require a CSRF-cookie handshake; keep allowed CORS origins explicit.
 
 `SANCTUM_STATEFUL_DOMAINS` is only for first-party SPAs that intentionally use Sanctum's stateful cookie authentication. Do **not** add marketing or Vite development origins merely to make public beta requests work. Doing so unnecessarily makes those origins eligible for stateful-cookie handling; configure CORS for public cross-origin requests instead.
 
@@ -93,8 +93,8 @@ Production readiness checklists: [User security settings](/deployment/user-secur
 
 - [ ] `FRONTEND_URL` points at the production SPA
 - [ ] Mail delivers reset emails to a real inbox
-- [ ] Registration enabled/disabled matches business policy
-- [ ] Founding Beta CTA URL and invite lifetime match cohort policy
+- [ ] Registration enabled and Founding Beta enabled match public-launch policy
+- [ ] Outstanding Founding Beta invite lifetime still matches operator policy
 - [ ] Marketing/Vite origins are absent from `SANCTUM_STATEFUL_DOMAINS`
 - [ ] Password policy matches compliance requirements
 - [ ] Rate limiters confirmed under load

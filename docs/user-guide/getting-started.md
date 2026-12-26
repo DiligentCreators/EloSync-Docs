@@ -1,14 +1,13 @@
 # Getting started for workspace owners
 
-EloSync is in an invite-only Founding Beta. Access isn't open sign-up: you apply, we review your application, and accepted applicants get an invite link.
+Create a workspace, verify your email, and start with the included modules.
 
-## 1. Apply and accept your invite
-1. Apply at [elosync.com/beta](https://elosync.com/beta/).
-2. If your application is accepted, you'll receive an email with a workspace invite link.
-3. Open the link and register with **the same email address you applied with**. Registering with a different email fails.
-4. If the link expired or never arrived, go to [elosync.com/beta](https://elosync.com/beta/), open **Already accepted?**, enter your application email and choose **Resend invite**. Resending creates a new link, and the old one stops working.
+## 1. Create your workspace
+1. Open [Start free](https://app.elosync.com/#/register).
+2. Enter your company name, your name, your work email and a password.
+3. Registering creates the workspace and signs you in.
 
-Invite links expire after 14 days by default.
+If an operator has closed public registration, `/register` shows **Registration closed**. Existing Founding Beta invite links still work while those invites remain valid.
 
 ## 2. Verify your email and sign in
 - Verify your email when prompted. Unverified accounts can't open workspace pages.

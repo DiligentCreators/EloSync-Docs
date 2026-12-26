@@ -44,10 +44,10 @@ Related: [Founding Beta](/product/founding-beta) · [Authentication](/developer-
 | Ticket storage | Central-owned tables with `tenant_id` + submitting `user_id` |
 | Tenant submit / view own | Tenant API + tenant shell dialog |
 | Operator triage | Central API + Central nav (`feedback.*` permissions) |
-| Website Founding Beta applications | Separate public intake (`/api/central/v1/public/beta-applications`) — applications, not in-app feedback tickets |
+| Website Founding Beta applications | Separate public intake (`/api/central/v1/public/beta-applications`) — applications, not in-app feedback tickets. Closed with **403** while Founding Beta is off. |
 
 **Implemented:** in-app feedback APIs + Tenant Give Feedback dialog + Central Feedback inbox.  
-**Implemented:** public beta application intake used by `elosync.com/beta/` + Central Beta Applications triage.
+**Implemented:** public beta application intake + Central Beta Applications triage. Public launch closes new intake; leftover invite resend stays on `/beta/`.
 
 ---
 
