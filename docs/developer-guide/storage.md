@@ -25,8 +25,10 @@ Hard dependency: every pack → `storage` (`module_dependencies`). Permissions: 
 ## Allowance resolution
 
 1. If any active `storage-*` pack is entitled → that pack’s bytes
-2. Else if `storage` entitled → `free_bytes` (100 MiB)
+2. Else if `storage` entitled → `grandfather_bytes` (1 GiB) when `tenants.storage_base_grandfathered` is true, otherwise `free_bytes` (100 MiB)
 3. Else → `0` → `STORAGE_REQUIRED`
+
+`pricing:backfill-alacarte` sets `storage_base_grandfathered` on workspaces that already exist at cutover, then records that the cutover ran. A later re-run does not lift workspaces created after cutover. New workspaces stay on the 100 MB base. Packs still replace the base.
 
 ## Enforcement points
 

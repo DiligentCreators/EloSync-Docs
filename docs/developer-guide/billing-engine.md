@@ -62,6 +62,8 @@ For each tenant where next_billing_at <= now:
 
 Failed collection marks the workspace `billing_status=past_due` and emails the owner. Free core modules stay entitled. Yearly `renews_at` advances only after the renewal invoice is paid. The daily billing command also finalizes paid cancellations whose `ends_at` has passed. Manual settlement still marks the invoice paid immediately so existing demo and offline workspaces keep working.
 
+Legacy rows that still have `provider_subscription_id` stay off the consolidated invoice. `pricing:migrate-provider-subscriptions` (scheduled daily) cancels those provider subscriptions at period end, then clears the provider id while keeping the module active so the next consolidated invoice can bill it once. If the gateway later sends a subscription-cancelled webhook for a scheduled migration, the module stays active and moves onto the consolidated invoice instead of being removed.
+
 ## Webhooks
 
 - `POST /webhooks/gateways/{code}` → driver `parseWebhook` → `BillingEngine::handleGatewayEvent`

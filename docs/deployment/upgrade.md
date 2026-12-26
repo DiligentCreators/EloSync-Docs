@@ -17,6 +17,15 @@ php artisan up
 
 That is the complete path for catalog modules and tenant permission vocabulary changes that follow the platform pattern.
 
+## USD à-la-carte pricing backfill
+
+1. Deploy Backend and run `php artisan migrate --force` (adds `tenants.storage_base_grandfathered` — **do not** `db:seed`)
+2. Review `php artisan pricing:backfill-alacarte --dry-run`, then run `php artisan pricing:backfill-alacarte`. The command also sets `ai_monthly_included_credits` to 0 after converting leftover included balances to prepaid
+3. Re-run the same command to confirm it is idempotent. The first successful run records the storage-base cutover, so a later re-run does not give 1 GB to workspaces created after that run
+4. Review `php artisan pricing:migrate-provider-subscriptions --dry-run`. The command is also scheduled daily. It moves legacy provider subscriptions onto the consolidated invoice at period end and keeps the module active. A gateway cancel webhook for a scheduled migration also keeps the module active
+5. Do **not** run `catalog:sync-pricing` unless an operator decides to rewrite live catalog prices
+6. Existing workspaces keep free active installs and a 1 GB storage base until the paid-launch cutover. New workspaces use the 100 MB base
+
 ## Announcements 1.2.0 → 1.3.0 / Customer Portal 1.4.0 → 1.5.0 — multi-audience + portal delivery
 
 1. Deploy Backend and run `php artisan migrate --force` (audience columns, `announcement_portal_reads`, catalog bumps — **do not** `db:seed`)

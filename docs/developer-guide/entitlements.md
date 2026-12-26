@@ -56,13 +56,13 @@ One-time SKUs: `ai-credits-500` $4, `ai-credits-1k` $5, `ai-credits-5k` $20, `ai
 | `leads` | CRM pipeline — auto-installed (`source=included`) |
 | `tasks` | Work items — auto-installed (`source=included`) |
 | `todos` | Personal checklists — auto-installed (`source=included`) |
-| `storage` | 100 MB base allowance — auto-installed (`source=included`) |
+| `storage` | 100 MB base allowance for new workspaces — auto-installed (`source=included`). Existing workspaces keep 1 GB until cutover after `pricing:backfill-alacarte` |
 
 They are not cancellable by workspace owners (platform admin may **deactivate**).
 
 **Free Marketplace opt-in** (`is_default_included = false`, `is_billable = false`, price `$0`): Ask EloSync (`ai`). Tenants install it from Marketplace. Platform usage spends prepaid credits.
 
-**Paid Marketplace** (`is_billable = true`): Standard $2/$20, Mid $3/$30, Heavy $4/$40. Storage capacity packs replace the 100 MB base and require free `storage`. Credit packs and BYOK are one-time.
+**Paid Marketplace** (`is_billable = true`): Standard $2/$20, Mid $3/$30, Heavy $4/$40. Storage capacity packs replace the workspace free base and require free `storage`. Credit packs and BYOK are one-time.
 
 New default-included modules for **existing** production workspaces are registered via idempotent **data migrations** (`DefaultModuleRegistrar`), not `db:seed`. See [module-development production](/deployment/module-development).
 

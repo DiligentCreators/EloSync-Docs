@@ -17,7 +17,7 @@ Central settings (see `SystemSettingDefinitions` / `SystemSettingsSeeder`):
 
 | Key | Purpose |
 |-----|---------|
-| `ai_monthly_included_credits` | Full-month included grant after rollover / activation refresh |
+| `ai_monthly_included_credits` | Full-month included grant after rollover / activation refresh. Locked USD pricing defaults this to `0`. `pricing:backfill-alacarte` converts leftover included balances to prepaid and sets the grant to `0` |
 | `ai_tokens_per_credit` | Tokens per burned credit (minimum 1 credit per billable turn) |
 
 Pack sizes map in `config/ai-credits.php`:
