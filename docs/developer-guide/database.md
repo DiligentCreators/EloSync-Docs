@@ -591,7 +591,7 @@ Per-gateway catalog mapping (provider-agnostic price references):
 |--------|-------|
 | `tenant_id`, `module_id` | Unique pair |
 | `status` | `pending` \| `trial` \| `active` \| `expired` \| `cancelled` \| `suspended` |
-| `source` | `included` \| `purchased` \| `trial` |
+| `source` | `included` \| `purchased` \| `trial` \| `complimentary` |
 | `billing_cycle`, `price`, `currency`, `is_billable` | Snapshot for billing |
 | period timestamps | `trial_*`, `starts_at`, `ends_at`, `renews_at`, `cancelled_at` |
 | `provider`, `provider_subscription_id` | Gateway-facing refs |
@@ -616,6 +616,8 @@ Append-only events: `module_installed`, `module_purchase_pending`, `module_activ
 | `next_billing_at` | Next consolidated invoice run |
 | `billing_status` | `active` \| `past_due` |
 | `storage_base_grandfathered` | Existing workspaces keep the 1 GB storage base until paid-launch cutover. New workspaces stay `false` and use 100 MB |
+| `trial_ends_at` | Workspace trial end. One clock for the tenant; module install date does not restart it |
+| `complimentary_modules` | When true, all modules including storage packs and AI credits are free |
 
 Workspace profile columns include `company_name`, `workspace_name`, `slug`, `email`, `phone`, `logo_path`, `notes`, `timezone`, `currency`, `country`, `locale`. There is **no** `owner_id` or `address` column.
 
@@ -746,7 +748,7 @@ Catalog (see `App\Support\SystemSettingDefinitions`):
 | branding | `button_color`, `support_email`, `logo_path`, `app_logo_path`, `auth_logo_path`, `email_logo_path`, `favicon_path` |
 | security | `session_lifetime_minutes`, `password_min_length`, `password_require_uppercase`, `password_require_special` |
 | maintenance | `maintenance_mode`, `maintenance_message`, `maintenance_eta` |
-| billing | `invoice_prefix`, `proration_mode`, `trial_enabled`, `stripe_enabled`, `stripe_webhook_configured`, `default_payment_gateway` |
+| billing | `invoice_prefix`, `proration_mode`, `workspace_trial_enabled`, `workspace_trial_days`, `stripe_enabled`, `stripe_webhook_configured`, `default_payment_gateway` |
 
 Obsolete (removed by migration/seeder): `primary_color`, `queue_connection_display`, `filesystem_disk`, `feature_registration`, `feature_invites`, `default_plan_id`.
 

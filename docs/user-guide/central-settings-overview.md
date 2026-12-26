@@ -24,7 +24,7 @@ Payment gateway credentials live under **Billing → Payment Gateways** — not 
 | **Branding** | Button color, support email, App / Auth / Email / Invoice logos, favicon, auth page images (platform defaults for all workspaces) |
 | **Security** | Session timeout, password policy |
 | **Maintenance** | Tenant Application only |
-| **Billing** | Invoice prefix, proration, trial/Stripe flags, default gateway code |
+| **Billing** | Invoice prefix, proration, new workspace trial switch and days, Stripe flags, default gateway code |
 
 ## Runtime model
 

@@ -17,6 +17,12 @@ The platform does **not** sell plans or features. Licensing is based entirely on
 
 There are **no** plan tiers, plan modules, plan features, feature catalogs, or module usage limits (e.g. “100 leads”).
 
+Workspace licensing is tenant-level:
+
+- **Complimentary** (`tenants.complimentary_modules`): every module, storage pack, and AI credit pack is free. Complimentary wins over trial.
+- **Workspace trial**: Central **Settings → Billing** can start one trial on **new** workspaces (`workspace_trial_enabled`, `workspace_trial_days`). The clock is `tenants.trial_ends_at`, not the module install date. Normal modules install free until that date. Storage packs (`storage-10` … `storage-1000`) and AI credit packs (`ai-credits-*`) are unavailable during trial. The included `storage` 100 MB base stays. When the trial ends, paid billing starts and module access stays on.
+- Changing the Central trial setting does not put existing workspaces on trial. A Central admin can set complimentary or a trial end date on the tenant page.
+
 A purchased or included module makes a business domain **available** to the workspace. It does **not** grant every user access. Admins assign Spatie roles and permissions to control who can use that domain. Tenant role edit and the permissions matrix only list core permission groups plus groups for **installed** modules (see [Tenant RBAC](/developer-guide/tenant-rbac#role-assignment-ui-filter-entitlement)).
 
 ## Core Platform vs modules
@@ -115,6 +121,9 @@ Tenant Marketplace responses convert catalog amounts into the workspace currency
 | Required dependencies (`module_dependencies`, `is_optional=false`) | Must already be installed; marketplace detail returns `missing_required_modules` |
 | Non-billable module | `status=active` immediately, `source=included` if `is_default_included` else `purchased` |
 | Billable module (`is_billable` + price > 0) | `status=pending` until Billing Engine settles payment |
+| Complimentary workspace | Install activates immediately, `source=complimentary`, `is_billable=false`, price `0`. Paid dependencies auto-install. Checkout is skipped. Credit packs grant prepaid credits. |
+| Trial workspace + normal module | `status=trial`, `source=trial`, `is_billable=false`, price `0`, `trial_ends_at` = workspace date. No invoice. |
+| Trial workspace + storage pack or AI credit pack | `422` on purchase/install. Hidden from tenant Marketplace list; detail returns `404`. |
 
 Install body: `{ "module_id": int, "billing_cycle?": "monthly" | "yearly" }` (central) or `POST /marketplace/modules/{module}/purchase` with optional `billing_cycle` (tenant).
 

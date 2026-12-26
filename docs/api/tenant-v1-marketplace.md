@@ -10,9 +10,9 @@ Permissions: `marketplace.view` (browse), `marketplace.purchase` (install / subs
 
 | Method | Path | Permission | Behavior |
 |--------|------|------------|----------|
-| GET | `/modules` | `marketplace.view` | Paginated published catalog (`search`, `category_id`) + per-row install flags |
-| GET | `/modules/{module}` | `marketplace.view` | Detail + install state for the current workspace |
-| POST | `/modules/{module}/purchase` | `marketplace.purchase` | Install free module, activate a recurring module, or start one-time checkout |
+| GET | `/modules` | `marketplace.view` | Paginated published catalog (`search`, `category_id`) + per-row install flags. Trial workspaces omit storage packs and AI credit packs. Complimentary and trial responses present skip-charge modules as `is_billable=false`. |
+| GET | `/modules/{module}` | `marketplace.view` | Detail + install state for the current workspace. Trial cost SKUs return `404`. |
+| POST | `/modules/{module}/purchase` | `marketplace.purchase` | Install free module, activate a recurring module, or start one-time checkout. Trial cost SKUs return `422`. Complimentary installs grant packs and credits without payment. |
 | POST | `/modules/{module}/confirm-checkout` | `marketplace.purchase` | Confirm return from payment gateway |
 | POST | `/modules/{module}/cancel` | `marketplace.purchase` | Cancel a non-core module; paid modules stay active until the paid period ends |
 | GET | `/billing/summary` | `marketplace.view` | Workspace billing status, next invoice date, queued charges, open invoice |
