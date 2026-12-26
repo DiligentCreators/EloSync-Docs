@@ -1,3 +1,9 @@
+## Workspace marketplace and billing UI (2026-12-25)
+
+- **EloSync-Frontend:** Marketplace prices display in USD, including one-time credit packs and BYOK. Paid modules show a mid-cycle pro-rata note. Workspace billing page lists the next invoice, queued charges, and invoice history. Ask EloSync is labeled free. Storage settings show the 100 MB base, pack replacement, 3-month minimum, and usage breakdown. Central module form edits billing type and one-time USD price. Settings → AI lists the catalog pack slugs.
+- **EloSync-Backend:** Central module create and update refresh the row so availability defaults serialize.
+- **EloSync-Docs:** Marketplace, workspace billing, Ask EloSync $0 / BYOK unlock, and 100 MB storage notes.
+
 ## Consolidated workspace billing and mid-cycle pro-rata (2026-12-25)
 
 - **EloSync-Backend:** Recurring marketplace modules activate immediately. Mid-cycle pro-rata under $1.37 is queued and added to the next monthly workspace invoice. `billing:run-consolidated` invoices every billable recurring item, queued line, and due yearly renewal. Stripe collects the invoice total; Kelviq leaves the invoice open because checkout cannot charge a variable amount. Paid cancels keep the module until the paid period ends. Workspace billing summary, invoice list, and pay endpoints are tenant-scoped. Failed collection marks `past_due` without disabling free core modules. Invoices stay USD.

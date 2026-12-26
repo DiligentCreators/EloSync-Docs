@@ -58,11 +58,11 @@ When a module requires another module that is not installed yet, the detail draw
 | Tier | Modules |
 |------|---------|
 | **Included free** | Leads, Tasks, ToDos. On every workspace |
-| **Free to install** | Most Marketplace modules, including Contacts, Companies, Calendar, Meetings, Activities, Communication Templates, Opportunities, Quotations, Contracts, Invoices, Payments, Projects, Help Desk, Documents, Knowledge Base, the Finance modules and the HR modules |
-| **Paid add-ons** | Branded, Automation, WhatsApp Cloud, AI Assistant |
-| **Paid usage packs** | Storage capacity packs and AI credit packs (not modules) |
+| **Free to install** | Most Marketplace modules, including Contacts, Companies, Calendar, Meetings, Activities, Communication Templates, Opportunities, Quotations, Contracts, Invoices, Payments, Projects, Help Desk, Documents, Knowledge Base, Storage (100 MB), Ask EloSync, the Finance modules and the HR modules |
+| **Paid add-ons** | Branded, Automation, WhatsApp Cloud, and other billable catalog modules |
+| **Paid usage packs** | Storage capacity packs, one-time AI credit packs, and the $10 BYOK unlock |
 
-Marketplace shows paid prices in your **workspace currency** (Settings → General) as an approximate conversion from the USD catalog. **Checkout is still billed in the catalog currency (USD)** via the payment provider. Commercial flags live on the Central `modules` catalog.
+Marketplace shows paid prices in **USD**. One-time credit packs and the BYOK unlock show a one-time price. **Workspace billing** lists the monthly invoice, queued pro-rata charges under $1.37, and invoice history for the current workspace only. Commercial flags live on the Central `modules` catalog.
 
 Current prices for paid add-ons are on [elosync.com/pricing](https://elosync.com/pricing/) and in your workspace Marketplace. Full flags: [Entitlements](/developer-guide/entitlements).
 

@@ -52,11 +52,11 @@ php artisan storage:verify-pack-mappings
 
 Tenants cancel the active pack subscription, then purchase the new size. There is no automatic pack swap/proration helper in v1.
 
-**Warning:** after cancel, allowance falls back to free **1 GiB** immediately. If the workspace already uses more than 1 GiB, further uploads soft-block (`STORAGE_QUOTA_EXCEEDED`) until the new pack is active.
+**Warning:** after cancel, allowance falls back to free **100 MB** immediately. If the workspace already uses more than 100 MB, further uploads soft-block (`STORAGE_QUOTA_EXCEEDED`) until the new pack is active.
 
 ## Smoke checks
 
-1. Install free Storage from Marketplace → Settings → Storage shows 1 GB allowance.
+1. Install free Storage from Marketplace → Settings → Storage shows 100 MB allowance.
 2. Upload a Team Chat attachment (or install Team Chat and confirm companion Storage).
 3. Purchase a pack after cancelling any other pack; conflict message when a second pack is already active.
 4. Confirm branding logo upload still works without a pack.
