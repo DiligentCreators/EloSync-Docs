@@ -29,30 +29,25 @@ Business modules live in the `modules` catalog. **Commercial flags** (`is_defaul
 
 ### Published catalog (current)
 
+Locked USD catalog (`config/pricing.php`). Annual recurring prices are 10 × monthly. Live operator prices stay dashboard-owned until an operator applies `catalog:sync-pricing`.
+
 | Slug | Name | Default included | Billable | Monthly | Yearly |
 |------|------|------------------|----------|---------|--------|
 | `leads` | Leads | Yes | No | $0 | $0 |
 | `tasks` | Tasks | Yes | No | $0 | $0 |
-| `contacts` | Contacts | No (free opt-in) | No | $0 | $0 |
-| `companies` | Companies | No (free opt-in) | No | $0 | $0 |
-| `calendar` | Calendar | No (free opt-in) | No | $0 | $0 |
-| `meetings` | Meetings | No (free opt-in) | No | $0 | $0 |
-| `activities` | Activities | No (free opt-in) | No | $0 | $0 |
-| `opportunities` | Opportunities | No (free opt-in) | No | $0 | $0 |
-| `quotations` | Quotations | No (free opt-in) | No | $0 | $0 |
-| `contracts` | Contracts | No (free opt-in) | No | $0 | $0 |
-| `communication-templates` | Communication Templates | No (free opt-in) | No | $0 | $0 |
-| `email` | Email | No (free opt-in) | No | $0 | $0 |
-| `live-chat` | Live Chat | No (free opt-in) | No | $0 | $0 |
-| `team-chat` | Team Chat | No (free opt-in) | No | $0 | $0 |
-| `help-desk` | Help Desk | No (free opt-in) | No | $0 | $0 |
-| `branded` | Branded | No | **Yes** | **$29** | **$290** |
-| `storage` | Storage | No | No | $0 | $0 |
-| `storage-10` | Storage 10 GB | No | **Yes** | **$4** | **$40** |
-| `storage-50` | Storage 50 GB | No | **Yes** | **$12** | **$120** |
-| `storage-100` | Storage 100 GB | No | **Yes** | **$20** | **$200** |
-| `storage-500` | Storage 500 GB | No | **Yes** | **$75** | **$750** |
-| `storage-1000` | Storage 1000 GB | No | **Yes** | **$120** | **$1200** |
+| `todos` | ToDos | Yes | No | $0 | $0 |
+| `storage` | Storage | Yes | No | $0 | $0 |
+| `ai` | AI Assistant | No | No | $0 | $0 |
+| Standard modules | Contacts and other Standard SKUs | No | **Yes** | **$2** | **$20** |
+| Mid modules | Accounting, Help Desk, Email, and other Mid SKUs | No | **Yes** | **$3** | **$30** |
+| Heavy modules | `automation`, `whatsapp-cloud`, `live-chat`, `branded` | No | **Yes** | **$4** | **$40** |
+| `storage-10` | Storage 10 GB | No | **Yes** | **$2** | **$20** |
+| `storage-50` | Storage 50 GB | No | **Yes** | **$4** | **$40** |
+| `storage-100` | Storage 100 GB | No | **Yes** | **$6** | **$60** |
+| `storage-500` | Storage 500 GB | No | **Yes** | **$29** | **$290** |
+| `storage-1000` | Storage 1 TB | No | **Yes** | **$49** | **$490** |
+
+One-time SKUs: `ai-credits-500` $4, `ai-credits-1k` $5, `ai-credits-5k` $20, `ai-credits-20k` $71, `ai-byok` $10. Storage 500 GB and 1 TB have a 3-month minimum term.
 
 **Default-included** modules (`is_default_included = true`, `is_billable = false`):
 
@@ -61,12 +56,13 @@ Business modules live in the `modules` catalog. **Commercial flags** (`is_defaul
 | `leads` | CRM pipeline — auto-installed (`source=included`) |
 | `tasks` | Work items — auto-installed (`source=included`) |
 | `todos` | Personal checklists — auto-installed (`source=included`) |
+| `storage` | 100 MB base allowance — auto-installed (`source=included`) |
 
 They are not cancellable by workspace owners (platform admin may **deactivate**).
 
-**Free Marketplace opt-in** (`is_default_included = false`, `is_billable = false`, price `$0`): Contacts, Companies, Calendar, Meetings, Activities, Opportunities, Quotations, Contracts (Sales category), Communication Templates, Email / Live Chat (Communication category), Team Chat (Collaboration category), Help Desk (Operations category). Tenants install from Marketplace; owners can remove them. Quotations and Contracts require Opportunities first (hard `module_dependencies`).
+**Free Marketplace opt-in** (`is_default_included = false`, `is_billable = false`, price `$0`): Ask EloSync (`ai`). Tenants install it from Marketplace. Platform usage spends prepaid credits.
 
-**Paid Marketplace** (`is_billable = true`): Branded at USD **$29/month** or **$290/year** (custom domain + white-label notifications); Automation at **$29/$290**; Storage capacity packs (`storage-10` … `storage-1000`) as listed above (require free `storage`).
+**Paid Marketplace** (`is_billable = true`): Standard $2/$20, Mid $3/$30, Heavy $4/$40. Storage capacity packs replace the 100 MB base and require free `storage`. Credit packs and BYOK are one-time.
 
 New default-included modules for **existing** production workspaces are registered via idempotent **data migrations** (`DefaultModuleRegistrar`), not `db:seed`. See [module-development production](/deployment/module-development).
 

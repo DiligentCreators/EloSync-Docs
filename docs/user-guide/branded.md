@@ -8,8 +8,8 @@ Billable platform add-on (catalog slug `branded`):
 
 | Cycle | Price (USD) |
 |-------|-------------|
-| Monthly | **$29** |
-| Yearly | **$290** |
+| Monthly | **$4** |
+| Yearly | **$40** |
 
 Not default-included — purchase from Marketplace (`is_billable = true`). See [Entitlements](/developer-guide/entitlements) for the full catalog table.
 
