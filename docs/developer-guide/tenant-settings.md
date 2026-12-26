@@ -55,7 +55,7 @@ Leads group keys (Settings → Leads when Leads is installed; system defaults wh
 
 Resolve convert gates via `TenantSettingService::leadsConvertRequireOpportunity()` / `leadsConvertMinOpportunityAmount()`.
 
-Invoice PDF company/payment keys (`invoices` group, workspace-only — no Central fallback): `company_tagline`, `company_address`, `company_phone`, `company_website`, `invoice_payment_terms`, `invoice_bank_accounts` (json list of `{id, bank_name, account_name, account_number, iban, swift, enabled, sort_order}` — max 10; PDF/API show **enabled** only), legacy flat `invoice_bank_name` / `invoice_bank_account_name` / `invoice_bank_account_number` / `invoice_bank_iban` / `invoice_bank_swift` (still hydrate when `invoice_bank_accounts` is empty; synced from the first enabled account on write), `invoice_default_notes`, `invoice_default_terms_and_conditions`. Edited in SPA **Settings → Branding** (with logo / `button_color` / `support_email` when Branded is entitled). Visual overrides (`logo_path`, `favicon_path`, `button_color`, `auth_image_*_path`) require the **Branded** module — see [branded.md](/developer-guide/branded). General-group `tax_registration_id` is also included in the PDF company profile and cache fingerprint: when filled, invoice / quotation / estimate / pay-slip PDF seller headers print it; when blank, the line is omitted. `CustomerInvoicePdfService` (and peers including `MyPaySlipService`) embeds the tenant logo as a data URI (Dompdf remote URLs disabled) and includes these keys in the PDF cache fingerprint where caching applies. Empty document notes/terms fall back to `invoice_default_notes` / `invoice_default_terms_and_conditions` on invoice, quotation, and estimate PDFs. New invoices prefill terms from `invoice_default_terms_and_conditions`.
+Invoice PDF company/payment keys (`invoices` group, workspace-only — no Central fallback): `company_tagline`, `company_address`, `company_phone`, `company_website`, `invoice_payment_terms`, `invoice_bank_accounts` (json list of `{id, bank_name, account_name, account_number, iban, swift, enabled, sort_order}` — max 10; PDF/API show **enabled** only), legacy flat `invoice_bank_name` / `invoice_bank_account_name` / `invoice_bank_account_number` / `invoice_bank_iban` / `invoice_bank_swift` (still hydrate when `invoice_bank_accounts` is empty; synced from the first enabled account on write), `invoice_default_notes`, `invoice_default_terms_and_conditions`. Edited in SPA **Settings → Branding** (with logo / `button_color` / `support_email` when Branded is entitled). Visual overrides (`app_logo_path`, `auth_logo_path`, `email_logo_path`, `favicon_path`, `button_color`, `auth_image_*_path`) require the **Branded** module. Invoice / PDF `logo_path` and `watermark_logo_path` also allow **FBR Invoicing**. Public bootstrap `app_logo_url` / `auth_logo_url` / `email_logo_url` apply the dedicated chain, then the invoice logo; `logo_url` stays the invoice / PDF / share mark. FBR-only invoice logos do not leak onto App / Auth / Email URLs. `tenants.logo_path` stays the invoice / profile column and is not synced from App / Auth / Email uploads — see [branded.md](/developer-guide/branded). General-group `tax_registration_id` is also included in the PDF company profile and cache fingerprint: when filled, invoice / quotation / estimate / pay-slip PDF seller headers print it; when blank, the line is omitted. `CustomerInvoicePdfService` (and peers including `MyPaySlipService`) embeds the tenant logo as a data URI (Dompdf remote URLs disabled) and includes these keys in the PDF cache fingerprint where caching applies. Empty document notes/terms fall back to `invoice_default_notes` / `invoice_default_terms_and_conditions` on invoice, quotation, and estimate PDFs. New invoices prefill terms from `invoice_default_terms_and_conditions`.
 
 `team-chat.retention_days` is an integer under the `team-chat` group (Team Chat module). Allowed product values: **30**, **90**, **365**, or **0** (forever). Default when unset is **0** (keep forever). The scheduled command `team-chat:purge-expired` permanently deletes messages older than the window when `days > 0`; attachments are removed with those messages. Resolve via `TenantSettingService::get('team-chat.retention_days', 0, $tenant)`.
 
@@ -123,7 +123,7 @@ Secrets are encrypted with `Crypt` and masked as `********` in the admin API.
 | GET | `/api/tenant/v1/settings` | Resolved values + `source` / `is_overridden` |
 | PUT | `/api/tenant/v1/settings` | `{ "settings": { "key": value } }` |
 | POST | `/api/tenant/v1/settings/test-mail` | `{ "email": "…", "settings"?: {…} }` — structured result |
-| POST | `/api/tenant/v1/settings/branding/{asset}` | Multipart `file` under `tenants/{uuid}/branding/…`. Same asset slugs as Central. **Requires Branded** entitlement (403 otherwise). |
+| POST | `/api/tenant/v1/settings/branding/{asset}` | Multipart `file` under `tenants/{uuid}/branding/…`. Same asset slugs as Central (`logo`, `app-logo`, `auth-logo`, `email-logo`, `favicon`, `watermark`, `auth-image-*`). App / Auth / Email / favicon / auth images require **Branded** (403 otherwise). Invoice `logo` and PDF `watermark` also allow **FBR Invoicing**. |
 | GET | `/api/tenant/v1/email-logs` | Workspace-scoped delivery logs |
 | GET | `/api/tenant/v1/email-logs/{uuid}` | Show one log |
 
@@ -137,7 +137,7 @@ Requires tenancy (`X-Tenant-Domain` / domain) + `auth:tenant-api`.
 
 | Method | Path | Notes |
 |--------|------|-------|
-| GET | `/api/tenant/v1/public/settings` | Resolved branding + Central-inherited maintenance/password/session |
+| GET | `/api/tenant/v1/public/settings` | Resolved branding (`logo_url`, `app_logo_url`, `auth_logo_url`, `email_logo_url`, favicon, button color) + Central-inherited maintenance/password/session |
 
 ## Frontend
 
@@ -151,7 +151,7 @@ Requires tenancy (`X-Tenant-Domain` / domain) + `auth:tenant-api`.
 
 `tenant_settings`: `tenant_id`, `key`, `value`, `type`, `group`, unique `(tenant_id, key)`.
 
-Profile sync: saving `company_name`, `timezone`, `locale`, `currency`, `logo_path` also updates the `tenants` row. `workspace_name` is stored on the tenant (not as a KV override of Central).
+Profile sync: saving `company_name`, `timezone`, `locale`, `currency`, `logo_path` also updates the `tenants` row. App / Auth / Email logo keys do **not** sync to `tenants.logo_path`. `workspace_name` is stored on the tenant (not as a KV override of Central).
 
 ## Tests
 

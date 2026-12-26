@@ -6,7 +6,7 @@
 php artisan migrate
 ```
 
-Registers the billable `branded` catalog module (not auto-installed), syncs `branded.*` permissions, and adds domain verification columns.
+Registers the billable `branded` catalog module (not auto-installed), syncs `branded.*` permissions, and adds domain verification columns. Current catalog version is **1.1.0** (split App / Auth / Email logos). Production upgrades migrate only — do not `db:seed`.
 
 ## Environment (required for production)
 

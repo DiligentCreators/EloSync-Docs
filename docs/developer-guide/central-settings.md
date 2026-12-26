@@ -33,7 +33,7 @@ $settings->configurePasswordDefaults();
 | GET | `/api/central/v1/system-settings` | Masked secrets |
 | PUT | `/api/central/v1/system-settings` | `{ "settings": { "key": value } }` |
 | POST | `/api/central/v1/system-settings/test-mail` | `{ "email": "…", "settings"?: {…} }` — structured result; optional unsaved draft |
-| POST | `/api/central/v1/system-settings/branding/{asset}` | Multipart `file` → `FileUploadService`. Assets: `logo`, `favicon`, `auth-image-login`, `auth-image-register`, `auth-image-forgot-password`, `auth-image-reset-password`, `auth-image-email-verify` |
+| POST | `/api/central/v1/system-settings/branding/{asset}` | Multipart `file` → `FileUploadService`. Assets: `logo`, `app-logo`, `auth-logo`, `email-logo`, `favicon`, `auth-image-login`, `auth-image-register`, `auth-image-forgot-password`, `auth-image-reset-password`, `auth-image-email-verify` |
 | GET | `/api/central/v1/email-logs` | Filter by status/provider/date/search |
 | GET | `/api/central/v1/email-logs/{uuid}` | Show one log |
 
@@ -43,9 +43,9 @@ Empty / `********` secrets (`mail_password`, Postmark token, Mailgun secret) on 
 
 Mail keys include `mail_provider` (canonical; `mail_driver` mirrored), SMTP fields, `mail_reply_to`, `mail_timeout`, provider credentials, and `ops_notification_email`. That mailbox receives new feedback, beta applications, and self-service workspace signups. It is not part of the public bootstrap. An empty value sends none of those alerts. Runtime apply lives in `App\Services\Email\EmailManager`.
 
-Branding assets use the configured branding disk (`FILESYSTEM_BRANDING_DISK`, defaults to uploads). Logo/favicon under `branding/logos` / `branding/favicons`; auth panel images under `branding/auth-images/{asset}`. See [object-storage.md](/developer-guide/object-storage).
+Branding assets use the configured branding disk (`FILESYSTEM_BRANDING_DISK`, defaults to uploads). Invoice / PDF logos under `branding/logos`; App / Auth / Email logos under `branding/app-logos`, `branding/auth-logos`, `branding/email-logos`; favicon under `branding/favicons`; auth panel images under `branding/auth-images/{asset}`. See [object-storage.md](/developer-guide/object-storage).
 
-Public bootstrap includes `logo_url`, `favicon_url`, `button_color`, and `auth_image_*_url` for guest auth pages.
+Public bootstrap includes `logo_url` (invoice / PDF / share), `app_logo_url`, `auth_logo_url`, `email_logo_url`, `favicon_url`, `button_color`, and `auth_image_*_url`. Empty dedicated logos fall back to `logo_path`, then the default EloSync icon on consumers that need a mark. Existing installs receive the new Central keys from migration `2026_12_26_163803_add_split_branding_logo_settings` — do not `db:seed` in production.
 
 ## Public API
 
@@ -80,6 +80,7 @@ Tenant + Central password-reset and invite notifications use:
 
 ```bash
 php artisan test --compact tests/Feature/Central/Settings/SystemSettingsTest.php
+php artisan test --compact tests/Feature/Central/Settings/SplitBrandingLogosTest.php
 ```
 
 Playwright: `npm run test:e2e:settings` in `EloSync-Frontend`.

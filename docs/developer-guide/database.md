@@ -732,7 +732,7 @@ Key/value store for Central Application settings (`key` unique, `value`, `type`,
 
 Groups: `general`, `localization`, `mail`, `branding`, `security`, `maintenance`, `billing`.
 
-Sensitive values (`mail_password`) are encrypted at rest and masked in the admin API. Logo/favicon paths store relative object keys (`branding/logos`, `branding/favicons`) on the configured uploads disk (`public` locally / `s3` in production).
+Sensitive values (`mail_password`) are encrypted at rest and masked in the admin API. Logo/favicon paths store relative object keys (`branding/logos`, `branding/app-logos`, `branding/auth-logos`, `branding/email-logos`, `branding/favicons`) on the configured branding disk.
 
 `maintenance_mode` gates the **Tenant Application** only — never Laravel `artisan down` for Central.
 
@@ -743,7 +743,7 @@ Catalog (see `App\Support\SystemSettingDefinitions`):
 | general | `app_name`, `company_name`, `timezone`, `locale`, `currency`, `registration_enabled` |
 | localization | `date_format`, `time_format` |
 | mail | `mail_driver`, `mail_host`, `mail_port`, `mail_username`, `mail_password`, `mail_encryption`, `mail_from_name`, `mail_from_address` |
-| branding | `button_color`, `support_email`, `logo_path`, `favicon_path` |
+| branding | `button_color`, `support_email`, `logo_path`, `app_logo_path`, `auth_logo_path`, `email_logo_path`, `favicon_path` |
 | security | `session_lifetime_minutes`, `password_min_length`, `password_require_uppercase`, `password_require_special` |
 | maintenance | `maintenance_mode`, `maintenance_message`, `maintenance_eta` |
 | billing | `invoice_prefix`, `proration_mode`, `trial_enabled`, `stripe_enabled`, `stripe_webhook_configured`, `default_payment_gateway` |
