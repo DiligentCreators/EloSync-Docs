@@ -1,3 +1,25 @@
+## USD à-la-carte backfill and grandfathering (2026-12-26)
+
+- **EloSync-Backend:** `pricing:backfill-alacarte` installs missing free Storage, marks already-free active installs as grandfathered, keeps a 1 GB storage base on existing workspaces, converts leftover included AI credits to prepaid, sets monthly included AI credits to 0, and normalizes EloSync subscription and invoice currency to USD. The first successful run records the storage-base cutover so a later re-run does not give 1 GB to newer workspaces. `--dry-run` writes nothing. Catalog list prices are not rewritten. `pricing:migrate-provider-subscriptions` is scheduled daily: it cancels legacy provider subscriptions at period end, then clears the provider id while keeping the module active. A gateway cancel webhook for a scheduled migration also keeps the module active.
+- **EloSync-Frontend:** Settings → Storage shows the workspace free base from the usage API, so grandfathered workspaces display 1 GB instead of a hardcoded 100 MB label.
+- **EloSync-Docs:** Upgrade, storage, billing engine, entitlements, and database notes for the backfill commands and grandfather flag.
+
+## Marketing website USD à-la-carte pricing (2026-12-25)
+
+- **EloSync-Website:** `/pricing` lists the locked USD catalog: included Leads, Tasks, ToDos, and 100 MB Storage; Ask EloSync at $0; Standard $2, Mid $3, Heavy $4; storage packs with the 3-month minimum; one-time credit packs and the $10 BYOK unlock. Marketplace cards overlay those locked prices so an unsynced live catalog cannot show the old $29 rates.
+- **EloSync-Docs:** Getting started, entitlements, marketplace catalog tiers, Calendar, Meetings, and Branded prices.
+
+## Workspace marketplace and billing UI (2026-12-25)
+
+- **EloSync-Frontend:** Marketplace prices display in USD, including one-time credit packs and BYOK. Paid modules show a mid-cycle pro-rata note. Workspace billing page lists the next invoice, queued charges, and invoice history. Ask EloSync is labeled free. Storage settings show the 100 MB base, pack replacement, 3-month minimum, and usage breakdown. Central module form edits billing type and one-time USD price. Settings → AI lists the catalog pack slugs.
+- **EloSync-Backend:** Central module create and update refresh the row so availability defaults serialize.
+- **EloSync-Docs:** Marketplace, workspace billing, Ask EloSync $0 / BYOK unlock, and 100 MB storage notes.
+
+## Consolidated workspace billing and mid-cycle pro-rata (2026-12-25)
+
+- **EloSync-Backend:** Recurring marketplace modules activate immediately. Mid-cycle pro-rata under $1.37 is queued and added to the next monthly workspace invoice. `billing:run-consolidated` invoices every billable recurring item, queued line, and due yearly renewal. Stripe collects the invoice total; Kelviq leaves the invoice open because checkout cannot charge a variable amount. Paid cancels keep the module until the paid period ends. Workspace billing summary, invoice list, and pay endpoints are tenant-scoped. Failed collection marks `past_due` without disabling free core modules. Invoices stay USD.
+- **EloSync-Docs:** Billing Engine, Marketplace API, entitlements, Stripe Cashier, and database notes.
+
 ## Client Outreach targeting, templates, and email rendering (2026-12-24)
 
 - **EloSync-Backend:** Saving header or footer MJML keeps `{{logo_url}}` and `{{website_url}}`. Compiled designs keep complete Outlook table comments. Footer saves still require `{{unsubscribe_block}}`. Blank builder bodies, including the old placeholder text, are rejected. MJML text without a font size compiles at 13px. Header and footer editor payload includes preview values for the logo and website.

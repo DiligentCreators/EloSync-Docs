@@ -12,9 +12,12 @@ Permissions: `marketplace.view` (browse), `marketplace.purchase` (install / subs
 |--------|------|------------|----------|
 | GET | `/modules` | `marketplace.view` | Paginated published catalog (`search`, `category_id`) + per-row install flags |
 | GET | `/modules/{module}` | `marketplace.view` | Detail + install state for the current workspace |
-| POST | `/modules/{module}/purchase` | `marketplace.purchase` | Install free module or start paid checkout |
+| POST | `/modules/{module}/purchase` | `marketplace.purchase` | Install free module, activate a recurring module, or start one-time checkout |
 | POST | `/modules/{module}/confirm-checkout` | `marketplace.purchase` | Confirm return from payment gateway |
-| POST | `/modules/{module}/cancel` | `marketplace.purchase` | Remove / cancel a non-core installed module |
+| POST | `/modules/{module}/cancel` | `marketplace.purchase` | Cancel a non-core module; paid modules stay active until the paid period ends |
+| GET | `/billing/summary` | `marketplace.view` | Workspace billing status, next invoice date, queued charges, open invoice |
+| GET | `/billing/invoices` | `marketplace.view` | Paginated invoices for the current workspace only |
+| POST | `/billing/invoices/{invoice}/pay` | `marketplace.purchase` | Collect an open invoice that belongs to the current workspace |
 
 ### List row extras
 
@@ -41,6 +44,8 @@ Catalog prices are stored in `modules.currency` (typically **USD**). Tenant list
 | `price_converted` | `true` when amounts were converted from the catalog currency |
 
 If the FX provider is unavailable, amounts stay in the catalog currency (`price_converted: false`). **Checkout still charges the mapped Stripe (or gateway) Price in `billed_currency`** — conversion is display-only.
+
+The workspace Marketplace and billing screens display catalog amounts in **USD** (`base_*` prices, one-time price, and invoice totals). They do not show the workspace-currency conversion.
 
 Rates: `CurrencyConversionService` → `open.er-api.com` (configurable via `CURRENCY_FX_*` env), cached (~12h).
 
@@ -73,7 +78,9 @@ UI copy must keep these directions distinct: “no dependencies” means nothing
 
 - Default-included core modules (today: Leads, Tasks) cannot be cancelled by tenants.
 - Hard dependents must be removed first (e.g. remove Meetings before Calendar).
-- Cancel sets status `cancelled`, clears entitlements immediately, and cancels any live provider subscription.
+- Free or still-pending modules cancel immediately and drop entitlements.
+- Paid recurring modules stay `active` until `ends_at` (the paid period end). Entitlements remain until then. No refund by default.
+- A live provider subscription is cancelled at the gateway so legacy renewals stop.
 - Response includes refreshed `modules` entitlement slugs for the workspace.
 
 See [Entitlements](/developer-guide/entitlements) for install / cancel policy.

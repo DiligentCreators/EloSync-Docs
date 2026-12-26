@@ -110,8 +110,8 @@ Guides for workspace operators and Central admins using EloSync day to day.
 | [Live Chat](./live-chat) | Agent desk and website chat widget |
 | [Team Chat](./team-chat) | Channels, DMs, mentions, threads, attachments, retention |
 | [Branded](./branded) | Custom domain mapping and white-label notifications |
-| [Storage Overview](./storage-overview) | 1 GB free content storage + paid capacity packs |
-| [Storage](./storage) | Workspace content quota (1 GB free + capacity packs) |
+| [Storage Overview](./storage-overview) | 100 MB free content storage + paid capacity packs |
+| [Storage](./storage) | Workspace content quota (100 MB free + capacity packs) |
 | [Automation Overview](./automation-overview) | Automation module guides index |
 | [Automation](./automation) | Workflows, templates, runs, and permissions |
 | [Help Desk Overview](./help-desk-overview) | Help Desk module guides index |

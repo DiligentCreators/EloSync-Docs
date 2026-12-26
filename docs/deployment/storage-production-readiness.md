@@ -5,7 +5,7 @@
 | **Date** | 2026-08-13 |
 | **Re-verified** | 2026-08-13 (remediation pass) |
 | **Status** | **Go for production** after gateway pack mappings (ops) |
-| **Scope** | Free `storage` (1 GiB) + packs `storage-10`…`storage-1000` |
+| **Scope** | Free `storage` (100 MB) + packs `storage-10`…`storage-1000` |
 | **Branch** | `feature/storage-module-packs-3d4f` |
 | **Repos** | Backend [#105](https://github.com/DiligentCreators/EloSync-Backend/pull/105) · Frontend [#103](https://github.com/DiligentCreators/EloSync-Frontend/pull/103) · Docs [#127](https://github.com/DiligentCreators/EloSync-Docs/pull/127) |
 
@@ -84,7 +84,7 @@ Suggested merge order: **Backend → Frontend → Docs**.
 | 4 | Abandon pending pack in Marketplace, then Subscribe another size | QA | ☐ |
 | 5 | New workspace: import without Storage → install message; then install Storage | QA | ☐ |
 | 6 | Feedback screenshot + chat attach after Storage | QA | ☐ |
-| 7 | Pack cancel with used ≤ 1 GiB falls back to Free 1 GB | QA | ☐ |
+| 7 | Pack cancel with used ≤ 100 MB falls back to Free 100 MB | QA | ☐ |
 | 8 | Branding/avatar still work without Storage | QA | ☐ |
 | 9 | Pest Storage suite green in CI | Eng | ☑ |
 | 10 | `npm run test:e2e:storage` on staging | QA | ☐ |

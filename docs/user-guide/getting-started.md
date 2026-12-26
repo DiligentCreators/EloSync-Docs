@@ -18,9 +18,8 @@ Invite links expire after 14 days by default.
 The person who registers the workspace is its **Owner**, with full workspace access.
 
 ## 3. What's in your workspace from day one
-Every workspace includes **Leads**, **Tasks** and **ToDos** free.
-Many more modules are **free to install** from the Marketplace, such as Contacts, Companies, Calendar, Meetings, Opportunities, Quotations, Projects and Help Desk.
-**Branded**, **Automation**, **WhatsApp Cloud** and **AI Assistant** are optional paid add-ons. See [Pricing](https://elosync.com/pricing/).
+Every workspace includes **Leads**, **Tasks**, **ToDos**, and **Storage (100 MB)** free.
+**Ask EloSync** installs at **$0**. Other Marketplace modules are USD à-la-carte: Standard **$2/mo**, Mid **$3/mo**, Heavy **$4/mo**. Annual billing is 10 × monthly. See [Pricing](https://elosync.com/pricing/).
 
 ## 4. Invite your team
 1. Open **Administration → Users** and choose **New user**.

@@ -24,20 +24,18 @@ These postures can change over product releases without redesigning the module�
 
 | Category | Example modules | Notes |
 |----------|-----------------|-------|
-| CRM | Contacts, Companies, Calendar, Meetings, Activities, Communication Templates | Free Marketplace opt-in (`is_billable=false`, not default-included) |
-| CRM | WhatsApp Cloud (`whatsapp-cloud`) | Billable Marketplace (`$29` / `$290`, catalog **1.0.0**; Cloud API inbox MVP) |
-| Sales | Opportunities, Resellers, Reseller Payouts | Free Marketplace opt-in under category `sales`; Sales Pipeline is **not** a separate SKU |
-| Collaboration | Team Chat | Free Marketplace opt-in under category `collaboration` (`team-chat`, catalog **1.3.2**; not billable yet) |
-| Communication | Live Chat | Free Marketplace opt-in under category `communication` (`live-chat`, catalog **1.0.1**; website widget + agent inbox) |
-| Operations | Help Desk | Free Marketplace opt-in under category `operations` (`help-desk`; internal ticketing) |
-| Operations | Customer Portal | Free Marketplace opt-in under category `operations` (`customer-portal`; invite-only Contact hub; **hard dep** Contacts) |
-| Billing | Payment Gateways | Free Marketplace opt-in (`payment-gateways` **1.0.0**; workspace Stripe/Creem/Kelviq; **hard dep** Payments; optional Customer Portal) |
-| Operations | Knowledge Base, Projects | Free Marketplace opt-in under category `operations` (`knowledge-base`, `projects`; catalog **1.0.0**; KB internal-only; not billable) |
-| Operations | Assets | Free Marketplace opt-in under category `operations` (`assets`, catalog **1.0.0**; equipment/fixed-asset register; not billable; no hard deps) |
-| Operations | Documents | Free Marketplace opt-in under category `operations` (`documents`, catalog **1.0.0**; flat file library; not billable; **hard dep** on Storage) |
-| Storage | Storage (+ packs) | Free `storage` unlocks 1 GB; billable packs `storage-10` … `storage-1000` set total allowance (mutually exclusive) |
+| CRM | Contacts, Companies, Calendar, Meetings, Activities, Communication Templates | Standard Marketplace (`$2` / `$20`) |
+| CRM | WhatsApp Cloud (`whatsapp-cloud`) | Heavy Marketplace (`$4` / `$40`, catalog **1.0.0**; Cloud API inbox MVP) |
+| Sales | Opportunities, Reseller Payouts | Standard Marketplace; Resellers is Mid (`$3` / `$30`). Sales Pipeline is **not** a separate SKU |
+| Collaboration | Team Chat | Mid Marketplace (`$3` / `$30`, catalog **1.3.2**) |
+| Communication | Live Chat | Heavy Marketplace (`$4` / `$40`, catalog **1.0.1**; website widget + agent inbox) |
+| Operations | Help Desk | Mid Marketplace (`$3` / `$30`; internal ticketing) |
+| Operations | Customer Portal | Standard Marketplace (`$2` / `$20`; invite-only Contact hub; **hard dep** Contacts) |
+| Billing | Payment Gateways | Standard Marketplace (`payment-gateways` **1.0.0**; workspace Stripe/Creem/Kelviq; **hard dep** Payments; optional Customer Portal) |
+| Operations | Knowledge Base, Assets | Standard Marketplace; Projects and Documents are Mid |
+| Storage | Storage (+ packs) | Included `storage` unlocks 100 MB for new workspaces (existing workspaces keep 1 GB until cutover); billable packs `storage-10` … `storage-1000` set total allowance (mutually exclusive). 500 GB and 1 TB have a 3-month minimum term |
 
-Default-included today: **Leads**, **Tasks**, **ToDos** only. Paid examples: **Branded**, **Automation**, **Storage packs**. See [Entitlements](/developer-guide/entitlements).
+Default-included today: **Leads**, **Tasks**, **ToDos**, and **Storage**. Ask EloSync is `$0`. See [Entitlements](/developer-guide/entitlements).
 
 ## Long-term rules
 

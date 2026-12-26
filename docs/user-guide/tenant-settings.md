@@ -149,7 +149,7 @@ With the **Branded** marketplace module, logo and application name are also used
 
 ## Marketplace
 
-When Marketplace is enabled for the platform, **Settings → Marketplace** links to the catalog. From there you can **Install** free modules, **Subscribe** to paid ones, and **Remove** / **Cancel subscription** for opt-in modules you no longer need. Core modules (Leads, Tasks) cannot be removed. See [Tenant Application](/user-guide/tenant-application#marketplace-add--remove-modules).
+When Marketplace is enabled for the platform, **Settings → Marketplace** links to the catalog and to **Workspace billing**. From there you can **Install** free modules, **Subscribe** to paid ones, and **Remove** / **Cancel subscription** for opt-in modules you no longer need. A paid cancel keeps the module until the paid period ends. Core modules (Leads, Tasks) cannot be removed. Workspace billing shows the monthly USD invoice, queued pro-rata charges under $1.37, and invoice history for the current workspace. See [Tenant Application](/user-guide/tenant-application#marketplace-add--remove-modules).
 
 ## Leads
 
@@ -170,7 +170,7 @@ See [Leads](/user-guide/leads#convert).
 
 ## Storage
 
-When **Storage** is installed, **Settings → Storage** shows used / allowance bytes, the current pack (or Free 1 GB), and a link to upgrade in Marketplace. Workspace admins with **`storage.manage`** can also set **Upload limits** (allowed file types and separate max sizes for images, videos, and other files). See [Storage](/user-guide/storage).
+When **Storage** is installed, **Settings → Storage** shows used / allowance bytes, the usage breakdown, the current pack (or the free base for that workspace), and a link to upgrade in Marketplace. A paid pack replaces the free base. New workspaces start at 100 MB; grandfathered workspaces keep 1 GB until cutover. Workspace admins with **`storage.manage`** can also set **Upload limits** (allowed file types and separate max sizes for images, videos, and other files). See [Storage](/user-guide/storage).
 
 ## Domain (Branded module)
 

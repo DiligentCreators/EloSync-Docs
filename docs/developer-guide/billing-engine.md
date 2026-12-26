@@ -9,7 +9,8 @@ See also: [Payment Gateway Architecture](/developer-guide/payment-gateways-overv
 | Piece | Role |
 |-------|------|
 | `BillingEngine` | Orchestrates install → invoice → payment → activation |
-| `GatewayManager` | Resolves `PaymentGatewayInterface` drivers (`manual`, `stripe`) |
+| `WorkspaceBillingService` | Builds the monthly workspace invoice, queues sub-$1.37 pro-rata lines, and collects invoice totals |
+| `GatewayManager` | Resolves `PaymentGatewayInterface` drivers (`manual`, `stripe`, `kelviq`, …) |
 | `ManualGateway` | Synchronous settle (admin/manual payments) |
 | `StripeGateway` | Checkout + webhook normalization to `GatewayEvent` (**only** Cashier/Stripe touchpoint) |
 | `ProrationCalculator` | Mid-cycle purchase amount from workspace `proration_mode` |
@@ -34,11 +35,16 @@ Set per workspace (`tenants.proration_mode`) or default via system setting.
 ```
 POST /tenants/{tenant}/modules  →  ModuleSubscriptionService::install
   ├─ non-billable / included → status=active immediately
-  └─ billable → status=pending
+  ├─ recurring billable → activate immediately
+  │    ├─ pro-rata ≥ $1.37 (or yearly full price) → open invoice and collect the invoice total
+  │    └─ pro-rata < $1.37 → queue on `billing_pending_charges` for the next monthly invoice
+  └─ one-time billable → status=pending until payment
        ├─ persist payment_gateway_id on the subscription
-       ├─ manual gateway → draft invoice (proration line) → open → mark payment succeeded → activate
-       └─ other gateway → assert gateway price mapping when required → createCheckout (refs on CheckoutRequest) → redirect; webhook activates on success
+       ├─ manual gateway → draft invoice → open → mark payment succeeded → activate
+       └─ other gateway → assert gateway price mapping when required → createCheckout → webhook activates on success
 ```
+
+Queued lines wait for the monthly invoice even if several small charges later sum to $1.37 or more.
 
 ## Consolidated billing sequence
 
@@ -46,14 +52,17 @@ Command: `php artisan billing:run-consolidated` (scheduled daily in `routes/cons
 
 ```
 For each tenant where next_billing_at <= now:
-  1. Collect active, billable workspace_module_subscriptions that are platform-managed
-     (no payment gateway, or gateway does not supportRecurring())
-  2. Skip invoice creation if none (recurring-gateway renewals stay with the provider)
-  3. Create draft invoice with one line per subscription (type=module)
-  4. Open invoice
-  5. Record payment; auto-succeed on manual gateway only
+  1. Finalize paid cancellations whose `ends_at` has passed
+  2. Collect every active billable recurring subscription, due yearly renewal, and queued pro-rata line
+  3. Skip subscriptions that still have a legacy `provider_subscription_id` so they are not billed twice
+  4. Create one draft invoice for the billing period, then open it
+  5. Collect the invoice total: Manual settles immediately; Stripe uses payment-mode Checkout or a saved payment method; Kelviq leaves the invoice open because checkout is plan-identifier only
   6. Advance next_billing_at by one month (anchor day 1–28)
 ```
+
+Failed collection marks the workspace `billing_status=past_due` and emails the owner. Free core modules stay entitled. Yearly `renews_at` advances only after the renewal invoice is paid. The daily billing command also finalizes paid cancellations whose `ends_at` has passed. Manual settlement still marks the invoice paid immediately so existing demo and offline workspaces keep working.
+
+Legacy rows that still have `provider_subscription_id` stay off the consolidated invoice. `pricing:migrate-provider-subscriptions` (scheduled daily) cancels those provider subscriptions at period end, then clears the provider id while keeping the module active so the next consolidated invoice can bill it once. If the gateway later sends a subscription-cancelled webhook for a scheduled migration, the module stays active and moves onto the consolidated invoice instead of being removed.
 
 ## Webhooks
 
