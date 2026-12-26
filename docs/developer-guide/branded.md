@@ -43,16 +43,18 @@ Central / public registration never accept a client `domain`. `TenantService` al
 
 ## Brand chrome
 
-- SPA visual overrides (`logo_path`, `favicon_path`, `button_color`, `auth_image_*_path`) resolve tenant overrides **only when** `BrandedDomainService::tenantHasBranded()`; otherwise Central wins (writes/uploads return 403 without Branded). Shared helper: `App\Support\BrandingAssets`.
-- Guest auth layout uses public bootstrap `auth_image_*_url` (per page; falls back to login image, then decorative panel).
+- SPA visual overrides (`app_logo_path`, `auth_logo_path`, `email_logo_path`, `favicon_path`, `button_color`, `auth_image_*_path`) resolve tenant overrides **only when** `BrandedDomainService::tenantHasBranded()`; otherwise Central wins (writes/uploads return 403 without Branded). Invoice / PDF `logo_path` also allows FBR Invoicing. Shared helper: `App\Support\BrandingAssets`.
+- Guest auth layout uses public bootstrap `auth_logo_url` (horizontal mark) and `auth_image_*_url` (per page; falls back to login image, then decorative panel). Sidebar / portal use `app_logo_url` as a round mark.
+- Empty App / Auth / Email logos fall back to the invoice logo, then the EloSync default icon. FBR-only invoice logos stay on `logo_url` and documents.
 - `App\Support\BrandedMail::apply()` on tenant and central mail notifications
-  - **Branded entitled:** tenant `applicationName`, `logoUrl`, `buttonColor`, frontend URL, `brandedShowPoweredBy=true`
-  - **Otherwise / Central:** central `SystemSettingService` app name + logo (platform/EloSync chrome) + default button color; if central `logo_path` is empty, falls back to `FRONTEND_URL` + `config('branding.default_icon')` (press-kit `/brand/elosync-app-icon-light.png`); `brandedShowPoweredBy=false`
+  - **Branded entitled:** tenant `applicationName`, `emailLogoUrl` (email logo → invoice logo), `buttonColor`, frontend URL, `brandedShowPoweredBy=true`
+  - **Otherwise / Central:** central `SystemSettingService` app name + email logo (platform/EloSync chrome) + default button color; if central email and invoice logos are empty, falls back to `FRONTEND_URL` + `config('branding.default_icon')` (press-kit `/brand/elosync-app-icon-light.png`); `brandedShowPoweredBy=false`
+- Tenant mail CSS `.logo` is horizontal (`height/width: auto`, `max-width: 160px`, `max-height: 75px`) instead of a 75×75 square crop.
 - Professional notification bodies: `App\Support\Mail\NotificationMailView` + Blade under `resources/views/emails/notifications/` (detail rows, plain ~200-char excerpts, action-first CTAs such as **View task**)
 - Digests: `resources/views/emails/crm/` + same BrandedMail chrome/footer flags
 - Published `resources/views/vendor/mail/html/message.blade.php` (+ button) for legacy markdown chrome / Powered by footer
 - `EmailConfigResolver` overrides From name when branded is active
-- `PlatformNotificationPayloadMapper` uses tenant logo/favicon + title prefix **only when Branded is active**; otherwise default web push icon/badge from `config('webpush.*')` (same press-kit path)
+- `PlatformNotificationPayloadMapper` uses tenant App logo, then favicon, then invoice logo + title prefix **only when Branded is active**; otherwise default web push icon/badge from `config('webpush.*')` (same press-kit path)
 
 ## Cancel / deactivate
 
@@ -67,5 +69,5 @@ Central / public registration never accept a client `domain`. `TenantService` al
 
 ## Tests
 
-- Pest: `tests/Feature/Tenant/Branded/BrandedDomainTest.php`, `tests/Feature/Notifications/BrandedNotificationPayloadTest.php`, `tests/Feature/Notifications/BrandedMailChromeTest.php`, `tests/Unit/DomainRuleTest.php`, `tests/Unit/PlatformDomainClassifierTest.php`
+- Pest: `tests/Feature/Tenant/Branded/BrandedDomainTest.php`, `tests/Feature/Notifications/BrandedNotificationPayloadTest.php`, `tests/Feature/Notifications/BrandedMailChromeTest.php`, `tests/Feature/Central/Settings/SplitBrandingLogosTest.php`, `tests/Unit/DomainRuleTest.php`, `tests/Unit/PlatformDomainClassifierTest.php`
 - Playwright: `npm run test:e2e:branded` (Domain tab hidden without module)

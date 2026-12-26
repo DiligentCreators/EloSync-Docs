@@ -17,7 +17,7 @@ If an operator turns **Registration enabled** off, `/register` shows the Registr
 1. Open `/login`.
 2. Enter your email and password. On a workspace domain the host already selects the workspace.
 3. Optionally enable **Keep me signed in for 30 days** to extend your session to about 30 days on the server. You stay signed in across browser tabs even when this is unchecked; your workspace session length still applies until the token expires.
-4. Guest auth pages show the form on the left and a full-bleed image on the right (Central Branding defaults; workspaces with [Branded](/user-guide/branded) may override the images).
+4. Guest auth pages show the form on the left (horizontal Auth logo above the form) and a full-bleed image on the right (Central Branding defaults; workspaces with [Branded](/user-guide/branded) may override the logo and images).
 5. Verify your email when prompted; unverified accounts cannot open protected workspace pages. On the verify-email gate, **Sign out** ends the session and returns you to `/login` (or `/central/login` for Central).
 6. After success you land on `/dashboard`.
 

@@ -1,6 +1,6 @@
 # Branded — User Guide
 
-The **Branded** marketplace module lets a workspace map a **custom domain** and use its own visual identity (logo, favicon, button color, auth page images) plus brand name / logo in emails and web push notifications.
+The **Branded** marketplace module lets a workspace map a **custom domain** and use its own visual identity (App, Auth, Email, and Invoice / PDF logos, favicon, button color, auth page images) plus brand name / email logo in emails and App logo in web push notifications.
 
 ## Pricing
 
@@ -49,16 +49,16 @@ Platform subdomains (for example `acme.localhost`) stay managed by Central — t
 
 While Branded is active:
 
-- **Settings → Branding** can override logo, favicon, button color, and per-page auth panel images (login, register, forgot password, reset password, email verify). Leave blank to inherit Central.
-- Tenant emails use your application / company name, logo, and button color in the mail chrome.
+- **Settings → Branding** can override App / Auth / Email / Invoice logos, favicon, button color, and per-page auth panel images (login, register, forgot password, reset password, email verify). Leave blank to inherit Central. Empty App / Auth / Email logos reuse the invoice logo, then the EloSync default icon.
+- Tenant emails use your application / company name, email logo, and button color in the mail chrome. Horizontal email logos are allowed.
 - The email footer shows your brand copyright plus a small **Powered by EloSync** line.
-- Web push notifications use your logo / favicon and prefix titles with your application name.
+- Web push notifications use your App logo, then favicon, then invoice logo, and prefix titles with your application name.
 
 Without Branded:
 
-- The SPA and guest auth pages always use **Central** platform logo, favicon, button color, and auth images (even if older tenant overrides exist in storage).
-- Settings → Branding still shows **support email** and invoice company profile; visual uploads are hidden with a Marketplace upsell.
-- Tenant emails use the **platform (EloSync) logo and app name** from Central branding — not a blank text-only header (and no “Powered by” line). Custom domains remain Branded-only.
+- The SPA and guest auth pages always use **Central** App / Auth logos, favicon, button color, and auth images (even if older tenant overrides exist in storage).
+- Settings → Branding still shows **support email** and invoice company profile. Invoice / PDF logo stays available with **FBR Invoicing**. App / Auth / Email uploads stay hidden with a Marketplace upsell.
+- Tenant emails use the **platform (EloSync) email logo and app name** from Central branding — not a blank text-only header (and no “Powered by” line). Custom domains remain Branded-only. An FBR invoice logo is not used as the sidebar, auth, or mail mark.
 
 Notification emails (assignments, mentions, verify/reset, digests) use a professional card layout with a primary action button such as **View task** or **Verify Email Address**.
 

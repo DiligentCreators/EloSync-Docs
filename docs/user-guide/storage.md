@@ -46,7 +46,7 @@ Cancelling a pack returns the workspace to its free base (100 MB for new workspa
 
 **Not included**
 
-- Workspace / Central branding logos and favicons
+- Workspace / Central App, Auth, Email, and Invoice logos and favicons
 - Profile avatars
 - Soft-deleted Documents (until restored; force-delete removes the object)
 

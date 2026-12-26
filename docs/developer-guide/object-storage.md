@@ -8,7 +8,7 @@ Production file uploads use Laravel’s filesystem abstraction with an S3-compat
 |---------|----------|
 | Default disk | `FILESYSTEM_DISK` (`public` locally, `s3` in production) |
 | Uploads disk | `FILESYSTEM_UPLOADS_DISK` (defaults to `FILESYSTEM_DISK`) — imports, attachments, exports |
-| Branding disk | `FILESYSTEM_BRANDING_DISK` (defaults to uploads disk) — logo/favicon only |
+| Branding disk | `FILESYSTEM_BRANDING_DISK` (defaults to uploads disk) — App / Auth / Email / Invoice logos and favicon |
 | Avatar disk | `FILESYSTEM_AVATAR_DISK` (default `public`) — profile photos only; never follows S3 |
 | Upload entrypoint | `App\Services\Storage\FileUploadService` (+ `UserAvatarService` for avatars) |
 | DB values | Relative object keys only (e.g. `branding/logos/….png`) |
@@ -22,8 +22,14 @@ Stancl’s `FilesystemTenancyBootstrapper` remaps only the private `local` disk.
 
 ```text
 branding/logos/
+branding/app-logos/
+branding/auth-logos/
+branding/email-logos/
 branding/favicons/
 tenants/{tenant_uuid}/branding/logos/
+tenants/{tenant_uuid}/branding/app-logos/
+tenants/{tenant_uuid}/branding/auth-logos/
+tenants/{tenant_uuid}/branding/email-logos/
 tenants/{tenant_uuid}/branding/favicons/
 tenants/{tenant_uuid}/feedback/       # feedback screenshots (quota-counted)
 tenants/{tenant_uuid}/documents/      # Documents module (quota-counted)

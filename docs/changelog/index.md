@@ -1,3 +1,10 @@
+## Split branding logos: App, Auth, Email (2026-12-26)
+
+- **EloSync-Backend:** Central and tenant branding now store dedicated `app_logo_path`, `auth_logo_path`, and `email_logo_path` uploads. Public bootstrap adds `app_logo_url`, `auth_logo_url`, and `email_logo_url`. Empty dedicated logos fall back to the invoice / PDF `logo_path`, then the EloSync default icon. Channel Branded overrides inherit Central when unset. FBR-only invoice logos stay on documents and `logo_url`. Tenant mail CSS allows a horizontal email mark. Maintenance 503 uses the Auth logo. Web push prefers the App logo. Migrate inserts missing Central rows and bumps branded **1.0.0 → 1.1.0** (**do not** `db:seed`). Pest: `SplitBrandingLogosTest`.
+- **EloSync-Frontend:** Settings → Branding uploads App (circle preview), Auth, and Email logos. Existing Logo is labeled **Invoice / PDF logo**. Sidebar and portal use the round App logo. Auth and guest pages use the horizontal Auth logo. Invoice share pages still use `logo_url`.
+- **EloSync-Mobile:** Login, forgot password, and verify email fetch workspace branding and show the Auth logo in a horizontal mark. In-app header, native icon, splash, and FCM native notifications are unchanged. Logo upload remains web-only.
+- **EloSync-Docs:** Central/tenant settings, Branded, API, object storage, mobile, upgrade, and this changelog.
+
 ## Public launch and open registration (2026-12-26)
 
 - **EloSync-Website:** Founding Beta CTAs are removed. **Start free** opens `https://app.elosync.com/#/register`. `/pricing` and module pages describe public registration and the USD à-la-carte catalog. `/beta/` stays reachable for old links, explains that applications are closed, and still offers invite resend for already-accepted applicants.

@@ -205,7 +205,7 @@ Tenant **Audit Logs** (`GET /tenants/{tenant}/audit-logs`, `tenants.read`) inclu
 
 | Method | Path | Notes |
 |--------|------|-------|
-| GET | `/public/settings` | Unauthenticated bootstrap (branding, formats, registration/Founding Beta/maintenance flags). No secrets. |
+| GET | `/public/settings` | Unauthenticated bootstrap (branding including `logo_url`, `app_logo_url`, `auth_logo_url`, `email_logo_url`, formats, registration/Founding Beta/maintenance flags). No secrets. |
 | GET | `/public/stats` | Unauthenticated marketing Trust metrics: `workspaces` (active non-archived), `module_installations` (active/trial subscriptions), `published_modules`, `uptime_percent`, `currency` (platform default). |
 | GET | `/public/modules` | Unauthenticated marketing catalog: `{ currency, modules[] }` with `availability` (`available` / `in-progress` / `planned`), `pricing` (`included` / `free` / `paid` when available), and prices in **catalog `modules.currency`** (not workspace default `system_settings.currency`). Excludes deprecated. |
 | POST | `/public/beta-applications` | Public beta intake, throttled 10/min. Returns the application UUID. Returns **403** while `founding_beta_enabled` is off. |
@@ -215,7 +215,7 @@ Tenant **Audit Logs** (`GET /tenants/{tenant}/audit-logs`, `tenants.read`) inclu
 | GET | `/system-settings` | All admin settings (secrets masked). Response `meta.mail_webhook` includes webhook URL + event catalog when the active provider supports webhooks. |
 | PUT | `/system-settings` | `{ "settings": { "key": value } }` — per-key validation; may include `mail_webhook_events` / `mail_webhook_secret` |
 | POST | `/system-settings/test-mail` | `{ "email": "…" }` — sends test mail using runtime SMTP config |
-| POST | `/system-settings/branding/{asset}` | Multipart `file` upload. Assets: `logo`, `favicon`, `auth-image-login`, `auth-image-register`, `auth-image-forgot-password`, `auth-image-reset-password`, `auth-image-email-verify` |
+| POST | `/system-settings/branding/{asset}` | Multipart `file` upload. Assets: `logo` (invoice / PDF), `app-logo`, `auth-logo`, `email-logo`, `favicon`, `auth-image-login`, `auth-image-register`, `auth-image-forgot-password`, `auth-image-reset-password`, `auth-image-email-verify` |
 | GET | `/integrations/meta-lead-ads` | Platform Meta Lead Ads credentials summary (secrets masked). Requires `system-settings.list` (`Gate::authorize` on `SystemSetting`, same as WhatsApp Cloud). |
 | PUT | `/integrations/meta-lead-ads` | Update Meta Lead Ads App ID / secret / webhook verify token / Graph version. Requires `system-settings.update`. |
 | GET | `/integrations/whatsapp-cloud` | Platform WhatsApp Cloud credentials summary. Requires `system-settings.list`. |
@@ -233,7 +233,7 @@ Settings groups: `general`, `localization`, `mail`, `branding`, `security`, `mai
 | general | `app_name`, `company_name`, `timezone`, `locale`, `currency`, `registration_enabled`, `founding_beta_enabled`, `founding_beta_apply_url`, `founding_beta_invite_ttl_days` | App title/config, tenant defaults, self-service registration, registration-closed beta CTA, invite lifetime |
 | localization | `date_format`, `time_format` | Central SPA formatters |
 | mail | `mail_provider`, SMTP / Postmark / Mailgun credentials, `mail_webhook_secret`, `mail_webhook_events`, From identity, `ops_notification_email` | Laravel mail + delivery webhooks. `ops_notification_email` receives new feedback, beta applications, and self-service workspace signups. It is omitted from the public bootstrap. |
-| branding | `button_color`, `support_email`, `logo_path`, `favicon_path`, `auth_image_*_path` | SPA CSS/`document.title`/sidebar/auth panels; support footer on tenant-facing emails |
+| branding | `button_color`, `support_email`, `logo_path`, `app_logo_path`, `auth_logo_path`, `email_logo_path`, `favicon_path`, `auth_image_*_path` | SPA CSS/`document.title`/sidebar/auth panels; email chrome; support footer on tenant-facing emails. Empty App / Auth / Email logos fall back to `logo_path`. |
 | security | `session_lifetime_minutes`, `password_min_length`, `password_require_uppercase`, `password_require_special` | Session lifetime; centralized `PasswordRule` / `Password::defaults()` |
 | maintenance | `maintenance_mode`, `maintenance_message`, `maintenance_eta` | **Tenant Application only** (`tenant.available` middleware). Central stays up. |
 | billing | `invoice_prefix`, `proration_mode`, `default_payment_gateway`, `trial_enabled`, `stripe_enabled`, `stripe_webhook_configured` | Billing engine / invoices |

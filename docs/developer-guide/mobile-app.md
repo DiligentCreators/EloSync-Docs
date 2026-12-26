@@ -127,7 +127,7 @@ Workspace resolution (`InitializeTenancy` on the backend):
 - Optional `workspace` body or `X-Tenant-Domain` header disambiguates branding (`GET /public/settings`) and remains accepted on auth endpoints.
 - After login, tenant context is carried by the Bearer token.
 
-Forgot password on mobile sends **email** (workspace is optional, matching sign-in).
+Forgot password on mobile sends **email** (workspace is optional, matching sign-in). Login, forgot-password, and verify-email fetch `GET /public/settings` (with optional workspace hint) and render `auth_logo_url` in `AuthShell` as a horizontal mark. Older payloads without that key still use `logo_url`. In-app header, native icon, splash, and FCM native notification branding do not follow these uploads. Logo upload remains web-only.
 
 ## Authorization gates
 

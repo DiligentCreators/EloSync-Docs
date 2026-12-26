@@ -126,7 +126,13 @@ Password length / uppercase / special-character rules stay under Central Setting
 |-------|----------|
 | **Button color** | Primary buttons, accents, and invoice PDF chrome for this workspace. |
 | **Support email** | Shown in tenant-facing emails and on invoice PDFs when set. |
-| **Logo / Favicon** | Upload immediately. Logo is embedded on invoice PDFs. If unset, the app falls back to Central branding when uploaded, otherwise the EloSync press-kit App Store light icon. Invoice PDFs omit the logo until you upload one. |
+| **App logo** | Square mark shown as a circle on the sidebar and customer portal after login. Requires **Branded**. Leave unset to inherit Central. |
+| **Auth logo** | Horizontal mark allowed. Used on staff auth, portal auth, maintenance, registration-closed, and quotation / contract accept pages. Requires **Branded**. |
+| **Email logo** | Horizontal mark allowed. Used in tenant mail chrome. Requires **Branded**. |
+| **Invoice / PDF logo** | Used on invoice / quotation / estimate PDFs and guest share pages. Available with **Branded** or **FBR Invoicing**. Invoice PDFs omit the logo until you upload one. An FBR-only invoice logo is not reused as the sidebar, auth, or mail mark. |
+| **Favicon** | Browser tab icon. Requires **Branded**. |
+
+Empty App / Auth / Email logos fall back to Central, then the invoice logo, then the EloSync default icon. Logo upload is web-only.
 
 ### Invoice company profile
 
@@ -145,7 +151,7 @@ Bank name, account name/number, IBAN, and SWIFT/BIC. If any field is set, the PD
 
 Hints under fields show when a value is still inheriting the Central default (branding color/email) or is unset.
 
-With the **Branded** marketplace module, logo and application name are also used in email chrome and web push. See [Branded](/user-guide/branded).
+With the **Branded** marketplace module, the email logo (or invoice logo fallback) and application name are also used in email chrome. Web push uses the App logo, then favicon, then invoice logo. See [Branded](/user-guide/branded).
 
 ## Marketplace
 

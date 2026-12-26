@@ -6,7 +6,7 @@ Tenant workspace app for **iOS** and **Android**. Sign in with the same email an
 
 1. Open the EloSync app (development build or store release when available).
 2. Enter your **email** and **password**.
-3. Optional: workspace slug for branded login or if directed by your administrator.
+3. Optional: workspace slug for branded login or if directed by your administrator. The login, forgot-password, and verify-email screens show the workspace Auth logo when one is uploaded.
 4. Complete **email verification** if prompted.
 5. If your account has **two-factor authentication** turned on, enter the 6-digit code from your authenticator app (or a recovery code) on the follow-up screen to finish signing in.
 

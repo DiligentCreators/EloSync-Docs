@@ -17,6 +17,14 @@ php artisan up
 
 That is the complete path for catalog modules and tenant permission vocabulary changes that follow the platform pattern.
 
+## Split branding logos — branded 1.0.0 → 1.1.0
+
+1. Deploy Backend and run `php artisan migrate --force` (inserts Central `app_logo_path` / `auth_logo_path` / `email_logo_path` rows and bumps branded **1.1.0** — **do not** `db:seed`)
+2. Confirm catalog: branded **1.1.0**
+3. Deploy Frontend after production build; hard-refresh SPA. Settings → Branding shows App / Auth / Email uploads; the existing Logo field is **Invoice / PDF logo**
+4. Existing installs keep working without new uploads: empty dedicated logos fall back to the invoice logo, then the EloSync default icon. Channel workspaces inherit Central until they upload
+5. Smoke: Central Branding uploads; Central login uses Auth logo; sidebar uses round App logo; a Branded workspace can override; an FBR-only invoice logo does not replace the sidebar mark
+
 ## Public launch — open registration
 
 1. Deploy Backend, Frontend, Website, and Docs. Run `php artisan migrate --force` (**do not** `db:seed`). The launch migration sets **Registration enabled** on and **Founding Beta enabled** off, and clears the settings cache.
