@@ -67,7 +67,9 @@ Paginated list endpoints populate `meta` (`current_page`, `last_page`, `per_page
 | POST | `/tenants/{tenant}/clear-user-lockout` | `tenants.update` | Body: `email` (required). Clears login lockout for any user in that workspace. 422 if email is missing from the workspace or the user is soft-deleted. Throttled `10/min`. Audited as `workspace_user_lockout_cleared`. |
 | POST | `/tenants/{tenant}/branded-domain/mark-ssl-provisioned` | `tenants.update` | After Forge / proxy TLS is live for the workspace custom domain |
 | GET | `/tenants/{tenant}/entitlements` | `tenants.read` | `{ core, modules }` — licensing only |
-| POST | `/tenants/{tenant}/modules` | `module-subscriptions.create` | Install module — body: `module_id`, optional `billing_cycle` |
+| POST | `/tenants/{tenant}/modules` | `module-subscriptions.create` | Install module — body: `module_id`, optional `billing_cycle`. Complimentary and trial installs skip checkout. Trial workspaces reject storage packs and AI credit packs with `422`. |
+| POST | `/tenants/{tenant}/complimentary` | `tenants.update` | Body: `enabled` boolean. On: convert active/pending/trial modules to complimentary, waive unpaid draft/open invoices and queued charges. Paid invoices stay paid. Off: existing complimentary rows stay free; later installs follow normal or trial rules. |
+| POST | `/tenants/{tenant}/trial` | `tenants.update` | Body: `trial_ends_at` nullable date. Sets or clears the workspace trial. Rejected while complimentary is on. |
 | GET | `/tenants/{tenant}/invoices` | `invoices.list` | Paginated workspace invoices |
 | GET | `/tenants/{tenant}/payments` | `payments.list` | Paginated workspace payments |
 | GET | `/tenants/{tenant}/impersonation-sessions` | `impersonation.list` | Paginated sessions for this workspace (reason, admin, start/end; no token) |
@@ -236,7 +238,7 @@ Settings groups: `general`, `localization`, `mail`, `branding`, `security`, `mai
 | branding | `button_color`, `support_email`, `logo_path`, `app_logo_path`, `auth_logo_path`, `email_logo_path`, `favicon_path`, `auth_image_*_path` | SPA CSS/`document.title`/sidebar/auth panels; email chrome; support footer on tenant-facing emails. Empty App / Auth / Email logos fall back to `logo_path`. |
 | security | `session_lifetime_minutes`, `password_min_length`, `password_require_uppercase`, `password_require_special` | Session lifetime; centralized `PasswordRule` / `Password::defaults()` |
 | maintenance | `maintenance_mode`, `maintenance_message`, `maintenance_eta` | **Tenant Application only** (`tenant.available` middleware). Central stays up. |
-| billing | `invoice_prefix`, `proration_mode`, `default_payment_gateway`, `trial_enabled`, `stripe_enabled`, `stripe_webhook_configured` | Billing engine / invoices |
+| billing | `invoice_prefix`, `proration_mode`, `default_payment_gateway`, `workspace_trial_enabled`, `workspace_trial_days`, `invoices_recurring_generation_enabled` | Billing engine / invoices. New-workspace trial defaults: enabled `false`, days `30` (min 1, max 365). |
 
 Removed: `primary_color`, `feature_registration`, `feature_invites`, `queue_connection_display`, `filesystem_disk`.
 

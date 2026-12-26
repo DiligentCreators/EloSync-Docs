@@ -78,8 +78,8 @@ Tabbed layout:
 
 | Tab | Content | APIs |
 |-----|---------|------|
-| **Overview** | Contact, domain, localization, logo, timeline | `GET /tenants/{id}` |
-| **Modules** | Installed subscriptions — status, source, price; cancel/deactivate actions | `installed_modules` on tenant, `/module-subscriptions/...` |
+| **Overview** | Contact, domain, localization, logo, timeline, **Complimentary** switch, trial end date | `GET /tenants/{id}`, `POST /tenants/{id}/complimentary`, `POST /tenants/{id}/trial` |
+| **Modules** | Installed subscriptions — status, source (`included` / `purchased` / `trial` / `complimentary`), price; cancel/deactivate actions. Trial tenants cannot install storage packs or AI credit packs. Complimentary installs hide the billing cycle. | `installed_modules` on tenant, `/module-subscriptions/...` |
 | **Billing** | Invoice and payment history tables | `/tenants/{id}/invoices`, `/tenants/{id}/payments` |
 | **Impersonation** | Central impersonation session history (reason, admin, start/end, duration). Status badges: **Active**, **Ended**, or **Expired** (open session past `expires_at`). Gated by `impersonation.list`; restricted empty state when missing. Failed fetch shows **ErrorState** with retry. | `GET /tenants/{id}/impersonation-sessions` (`impersonation.list`) |
 | **Audit Logs** | Platform audit trail for the workspace (`activity` log name `platform`). `properties` in the table are **allowlisted** (reason, session ids, duration, tenant/actor/ip — no before/after blobs). Gated by `tenants.read`; restricted empty state when missing. Failed fetch shows **ErrorState** with retry. | `GET /tenants/{id}/audit-logs` (`tenants.read`) |
@@ -122,7 +122,7 @@ Tabs: General, Localization, Mail, Branding, Security, Maintenance, Billing.
 | **Branding** | Button color (CSS `--primary`), support email, App / Auth / Email / Invoice logo and favicon uploads, auth page panel images with preview |
 | **Security** | Session timeout minutes; min password length; require uppercase letter; require special character |
 | **Maintenance** | Tenant-only. Central remains operational. Optional ETA. |
-| **Billing** | Invoice prefix, proration mode, default gateway, trial/Stripe flags |
+| **Billing** | Invoice prefix, proration mode, default gateway, **New workspace trial** switch and trial days, Stripe flags |
 
 Public routes: `/register` shows the dedicated “We are not currently accepting new registrations.” page when registration is off. `/maintenance` renders branded tenant maintenance copy from public settings.
 

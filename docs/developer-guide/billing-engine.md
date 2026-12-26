@@ -9,6 +9,8 @@ See also: [Payment Gateway Architecture](/developer-guide/payment-gateways-overv
 | Piece | Role |
 |-------|------|
 | `BillingEngine` | Orchestrates install → invoice → payment → activation |
+| `WorkspaceLicensingService` | Complimentary / trial / cost-SKU rules for install and Marketplace |
+| `WorkspaceComplimentaryService` | Central complimentary toggle, tenant trial override, unpaid waive, trial expiry conversion |
 | `WorkspaceBillingService` | Builds the monthly workspace invoice, queues sub-$1.37 pro-rata lines, and collects invoice totals |
 | `GatewayManager` | Resolves `PaymentGatewayInterface` drivers (`manual`, `stripe`, `kelviq`, …) |
 | `ManualGateway` | Synchronous settle (admin/manual payments) |
@@ -49,6 +51,8 @@ Queued lines wait for the monthly invoice even if several small charges later su
 ## Consolidated billing sequence
 
 Command: `php artisan billing:run-consolidated` (scheduled daily in `routes/console.php`).
+
+Before charging, the command converts expired workspace trials: `source=trial` and `is_billable=false` rows become purchased/billable at the catalog price. Complimentary workspaces stay non-billable. Then:
 
 ```
 For each tenant where next_billing_at <= now:

@@ -1,3 +1,9 @@
+## Workspace complimentary licensing and trial (2026-12-26)
+
+- **EloSync-Backend:** Central can mark a tenant complimentary so every module, storage pack, and AI credit pack stays free. New customer workspaces can start one trial from Settings → Billing (`workspace_trial_enabled`, `workspace_trial_days`, default off / 30 days). Trial modules are free until `tenants.trial_ends_at`; storage packs and AI credit packs are unavailable during trial. Complimentary wins over trial. `billing:run-consolidated` converts expired trial modules to paid billing before charging. Migrate adds `tenants.complimentary_modules` and the new settings keys (**do not** `db:seed`). Pest: `WorkspaceComplimentaryTrialTest`.
+- **EloSync-Frontend:** Settings → Billing has the new-workspace trial controls. Tenant details can toggle complimentary and set or clear the trial end date. Marketplace hides storage and AI credit packs during trial and uses free-install copy for complimentary and trial workspaces.
+- **EloSync-Docs:** Entitlements, billing engine, Central settings, admin UI, tenant Marketplace, Central API, tenant Marketplace API, database, and this changelog.
+
 ## Split branding logos: App, Auth, Email (2026-12-26)
 
 - **EloSync-Backend:** Central and tenant branding now store dedicated `app_logo_path`, `auth_logo_path`, and `email_logo_path` uploads. Public bootstrap adds `app_logo_url`, `auth_logo_url`, and `email_logo_url`. Empty dedicated logos fall back to the invoice / PDF `logo_path`, then the EloSync default icon. Channel Branded overrides inherit Central when unset. FBR-only invoice logos stay on documents and `logo_url`. Tenant mail CSS allows a horizontal email mark. Maintenance 503 uses the Auth logo. Web push prefers the App logo. Migrate inserts missing Central rows and bumps branded **1.0.0 → 1.1.0** (**do not** `db:seed`). Pest: `SplitBrandingLogosTest`.
