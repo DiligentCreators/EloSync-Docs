@@ -8,7 +8,7 @@ Production file uploads use Laravel’s filesystem abstraction with an S3-compat
 |---------|----------|
 | Default disk | `FILESYSTEM_DISK` (`public` locally, `s3` in production) |
 | Uploads disk | `FILESYSTEM_UPLOADS_DISK` (defaults to `FILESYSTEM_DISK`) — imports, attachments, exports |
-| Branding disk | `FILESYSTEM_BRANDING_DISK` (defaults to uploads disk) — App / Auth / Email / Invoice logos and favicon |
+| Branding disk | `FILESYSTEM_BRANDING_DISK` (defaults to uploads disk) — App / Auth / Email / Invoice logos, favicon, and Client Outreach images |
 | Avatar disk | `FILESYSTEM_AVATAR_DISK` (default `public`) — profile photos only; never follows S3 |
 | Upload entrypoint | `App\Services\Storage\FileUploadService` (+ `UserAvatarService` for avatars) |
 | DB values | Relative object keys only (e.g. `branding/logos/….png`) |
@@ -38,7 +38,7 @@ tenants/{tenant_uuid}/whatsapp/{conversation_id}/  # WhatsApp Cloud media (quota
 tenants/{tenant_uuid}/users/{user_id}/avatars/
 central/logos/
 central/branding/
-central/outreach/                    # Client Outreach email images
+central/outreach/                    # Client Outreach email images (branding/public disk)
 central/users/{user_id}/avatars/
 team-chat/{tenant_uuid}/{conversation_id}/   # chat attachments (quota-counted)
 imports/{tenant_uuid}/                       # lead import CSVs + error reports (quota-counted)
@@ -86,7 +86,7 @@ The same `s3` disk works with AWS S3, Cloudflare R2, MinIO, and DigitalOcean Spa
 
 ### Branding + avatars on local public disk
 
-Keep logos/favicons and **profile avatars** on the API server while other uploads stay on S3:
+Keep logos/favicons, Client Outreach images, and **profile avatars** on the API server while other uploads stay on S3:
 
 ```env
 FILESYSTEM_DISK=s3
@@ -100,7 +100,7 @@ php artisan storage:link
 php artisan config:clear
 ```
 
-Branding and avatar URLs resolve as `{APP_URL}/storage/{key}`. After switching branding from S3 → `public`, **re-upload** logo/favicon (existing S3 keys will not resolve on the public disk).
+Branding, outreach, and avatar URLs resolve as `{APP_URL}/storage/{key}`. After switching branding from S3 → `public`, **re-upload** logo/favicon and any campaign image that was stored on S3 (existing S3 keys will not resolve on the public disk).
 
 **Zero-downtime / multi-release:** persist `storage/app/public` (and the `public/storage` symlink via `artisan storage:link`) across releases. On Laravel Forge zero-downtime deploys, `storage` is shared between releases by default — do not wipe it in the deploy script. On multi-instance hosts, mount a shared volume at `storage/app/public` so avatars and branding survive deploy swaps.
 
@@ -120,16 +120,16 @@ Required when branding, avatars, or uploads use the `public` disk. Keep the syml
 
 ## Migrating existing local files
 
-After pointing production at S3, copy existing `storage/app/public` objects **except** profile avatars (`*/avatars/*` keys are skipped — they stay on the public disk):
+After pointing production at S3, copy existing `storage/app/public` objects **except** profile avatars (`*/avatars/*`) and Client Outreach images (`central/outreach/`). Those keys stay on the public disk:
 
 ```bash
 # Preview
 php artisan storage:migrate-to-s3 --dry-run
 
-# Copy (idempotent — skips keys that already exist and all /avatars/ paths)
+# Copy (idempotent — skips keys that already exist, all /avatars/ paths, and central/outreach/)
 php artisan storage:migrate-to-s3
 
-# Force re-upload (still skips avatars)
+# Force re-upload (still skips avatars and Client Outreach images)
 php artisan storage:migrate-to-s3 --force
 ```
 
@@ -139,7 +139,7 @@ Database paths are already relative keys and do **not** need rewriting when dire
 
 ## Workspace quota (Storage module)
 
-Content uploads on the uploads disk are gated by [`WorkspaceStorageService`](/developer-guide/storage) when the free **Storage** module (or a capacity pack) is entitled. Branding and avatars stay on the VPS disks and are **not** counted toward quota. See [Storage](/user-guide/storage-overview).
+Content uploads on the uploads disk are gated by [`WorkspaceStorageService`](/developer-guide/storage) when the free **Storage** module (or a capacity pack) is entitled. Branding, Client Outreach images, and avatars stay on the VPS disks and are **not** counted toward quota. See [Storage](/user-guide/storage-overview).
 
 ## Application usage
 
@@ -155,7 +155,7 @@ Controllers must not call `store()` / `Storage::disk('public')` directly for use
 
 ## Workspace content quota
 
-Tenant **content** uploads (Team Chat attachments, feedback screenshots, lead imports) are gated by the [Storage](/developer-guide/storage) marketplace module (`WorkspaceStorageService` + `config/storage.php`). Branding and avatars stay on the VPS disks above and **do not** count toward that quota.
+Tenant **content** uploads (Team Chat attachments, feedback screenshots, lead imports) are gated by the [Storage](/developer-guide/storage) marketplace module (`WorkspaceStorageService` + `config/storage.php`). Branding, Client Outreach images, and avatars stay on the VPS disks above and **do not** count toward that quota.
 
 ## Security
 
@@ -169,8 +169,8 @@ Tenant **content** uploads (Team Chat attachments, feedback screenshots, lead im
 2. Set `FILESYSTEM_DISK=s3` and `AWS_*` on the app server / secrets store.
 3. Set `FILESYSTEM_BRANDING_DISK=public` (avatars already default to `public` via `FILESYSTEM_AVATAR_DISK`). Run `php artisan storage:link`, confirm `APP_URL` is the public HTTPS API origin, and keep `storage/app/public` on shared storage for zero-downtime deploys.
 4. Deploy code with `league/flysystem-aws-s3-v3`.
-5. Run `php artisan storage:migrate-to-s3` once (or `--dry-run` first) when migrating local objects to S3 — avatar keys under `*/avatars/*` are skipped.
-6. Smoke-test Central + tenant logo/favicon + profile avatar upload, replace, delete, and public URLs (`curl -I` the returned `logo_url` / `avatar_url`).
+5. Run `php artisan storage:migrate-to-s3` once (or `--dry-run` first) when migrating local objects to S3 — avatar keys under `*/avatars/*` and Client Outreach images under `central/outreach/` are skipped.
+6. Smoke-test Central + tenant logo/favicon + profile avatar upload, replace, delete, and public URLs (`curl -I` the returned `logo_url` / `avatar_url`). Upload a Client Outreach image and confirm the returned URL is `{APP_URL}/storage/central/outreach/...` and `curl -I` returns 200.
 7. Confirm SPA `img` tags receive absolute URLs from the API (no hardcoded Vite-host `/storage` paths).
 
 ## Related

@@ -21,7 +21,7 @@ Catalog versions: **1.0.0** for each slug.
 2. Confirm `CatalogSeeder` is **not** required in production
 3. Map Stripe/Creem products for each pack × monthly/yearly in Central → Payment Gateways → Product Mapping
 4. Prefer a **dedicated Wasabi/S3 bucket** for EloSync content (keep SQL backups out of the sellable pool)
-5. Confirm env (content on S3/Wasabi; branding/avatars stay on the VPS `public` disk):
+5. Confirm env (content on S3/Wasabi; branding, Client Outreach images, and avatars stay on the VPS `public` disk):
 
 ```env
 FILESYSTEM_DISK=s3
