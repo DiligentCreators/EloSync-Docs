@@ -1,3 +1,9 @@
+## Client Outreach image upload (2026-12-27)
+
+- **EloSync-Frontend:** Uploading an image in the Client Outreach builder now applies it to the selected image, checks that the hosted URL loads, and restores saved images in the picker when a template, campaign, or header/footer is reopened.
+- **EloSync-Backend:** `POST /client-campaigns/assets` returns the hosted URL only when the stored file exists. Saving MJML keeps the image `src` in the compiled email HTML. Sent outreach mail embeds stored campaign images and the default header icon, so those images stay in the message. Email log preview and resend keep the embedded image. Pest: `EmailCampaignBuilderTest`, `ClientCampaignTest`.
+- **EloSync-Docs:** Client Outreach, Central API, and object storage notes for campaign image uploads.
+
 ## Workspace complimentary licensing and trial (2026-12-26)
 
 - **EloSync-Backend:** Central can mark a tenant complimentary so every module, storage pack, and AI credit pack stays free. New customer workspaces can start one trial from Settings → Billing (`workspace_trial_enabled`, `workspace_trial_days`, default off / 30 days). Trial modules are free until `tenants.trial_ends_at`; storage packs and AI credit packs are unavailable during trial. Complimentary wins over trial. `billing:run-consolidated` converts expired trial modules to paid billing before charging. Migrate adds `tenants.complimentary_modules` and the new settings keys (**do not** `db:seed`). Pest: `WorkspaceComplimentaryTrialTest`.

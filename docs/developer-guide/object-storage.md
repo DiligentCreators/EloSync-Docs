@@ -38,6 +38,7 @@ tenants/{tenant_uuid}/whatsapp/{conversation_id}/  # WhatsApp Cloud media (quota
 tenants/{tenant_uuid}/users/{user_id}/avatars/
 central/logos/
 central/branding/
+central/outreach/                    # Client Outreach email images
 central/users/{user_id}/avatars/
 team-chat/{tenant_uuid}/{conversation_id}/   # chat attachments (quota-counted)
 imports/{tenant_uuid}/                       # lead import CSVs + error reports (quota-counted)
