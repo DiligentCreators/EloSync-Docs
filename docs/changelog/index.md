@@ -1,3 +1,8 @@
+## Client Outreach public image storage (2026-12-27)
+
+- **EloSync-Backend:** `POST /client-campaigns/assets` stores campaign images on the branding/public disk, so the returned URL is publicly readable like a logo. `storage:migrate-to-s3` leaves `central/outreach/` on the public disk. Sent mail still embeds that public image when other uploads stay on S3. Pest: `EmailCampaignBuilderTest`, `MigrateStorageToS3CommandTest`.
+- **EloSync-Docs:** Client Outreach, Central API, and object storage notes for public campaign image storage.
+
 ## Client Outreach image upload (2026-12-27)
 
 - **EloSync-Frontend:** Uploading an image in the Client Outreach builder now applies it to the selected image, checks that the hosted URL loads, and restores saved images in the picker when a template, campaign, or header/footer is reopened.

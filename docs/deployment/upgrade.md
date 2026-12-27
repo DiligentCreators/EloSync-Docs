@@ -996,6 +996,8 @@ php artisan queue:restart
 
 Keep the scheduler running so `client-campaigns:process-due` can start scheduled campaigns and due drip steps every five minutes. Enable Central mail webhook events for delivered, opened, and clicked if you want those stats. After deploy, open **Header & footer** and save once if you want the shared chrome recompiled from MJML. The save keeps `{{logo_url}}`, `{{website_url}}`, and `{{unsubscribe_block}}`.
 
+Campaign images now store on the branding/public disk, the same disk as logos. Confirm `FILESYSTEM_BRANDING_DISK=public`, `php artisan storage:link`, and that `storage/app/public` stays on shared storage across zero-downtime deploys. New uploads resolve as `{APP_URL}/storage/central/outreach/...`. Re-upload a campaign image that was saved earlier on S3, because that old URL will not resolve on the public disk. `storage:migrate-to-s3` leaves `central/outreach/` on the public disk.
+
 ## Related
 
 - [Release Process](/deployment/release-process)
