@@ -264,7 +264,7 @@ Central-only owner campaigns. Audience and mail go to the workspace owner email,
 | GET | `/client-campaigns/audience-options` | Published modules and tenant country codes for the audience picker. Requires `client-campaigns.create` or `client-campaigns.update`. |
 | GET | `/client-campaigns/templates` | Paginated reusable templates. Filters `search`, `category`. Requires `client-campaigns.list`. |
 | POST | `/client-campaigns/templates` | Create a template. Body: `name`, `category` (`announcement`/`offer`/`greeting`/`drip`), `subject`, `body_html`, optional `mjml` and `design_json`. Requires `client-campaigns.create`. |
-| POST | `/client-campaigns/assets` | Upload a campaign image (`file`, JPG/PNG/WEBP/GIF, max 2 MB). Returns a hosted `url`. Requires `client-campaigns.create` or `client-campaigns.update`. Throttled 20/min. |
+| POST | `/client-campaigns/assets` | Upload a campaign image (`file`, JPG/PNG/WEBP/GIF, max 2 MB). Returns a hosted `url` only after the file is stored. Sent outreach mail embeds that stored image. Email log preview and resend keep the embedded image. Requires `client-campaigns.create` or `client-campaigns.update`. Throttled 20/min. |
 | GET | `/client-campaigns/templates/{uuid}` | Template detail. Requires `client-campaigns.read`. |
 | PUT | `/client-campaigns/templates/{uuid}` | Update a template. Requires `client-campaigns.update`. |
 | DELETE | `/client-campaigns/templates/{uuid}` | Delete a template. Requires `client-campaigns.delete`. |
