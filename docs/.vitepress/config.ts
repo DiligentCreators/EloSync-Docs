@@ -477,6 +477,7 @@ export default withMermaid(defineConfig({
             { text: 'Upgrade Guide', link: '/deployment/upgrade' },
             { text: 'Release Process', link: '/deployment/release-process' },
             { text: 'Notification System', link: '/deployment/notifications' },
+            { text: 'Client Outreach ZIP Import Readiness (2027-01-02)', link: '/deployment/client-outreach-zip-import-production-readiness' },
             { text: 'RC1 Production Readiness', link: '/deployment/rc1-production-readiness' },
             { text: 'Phase 7 HR Production Readiness', link: '/deployment/hr-phase7-production-readiness' },
             { text: 'Phase 7 HR Security Audit', link: '/deployment/hr-phase7-security-audit' },

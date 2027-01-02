@@ -25,6 +25,32 @@ Each message uses the shared email header and footer. Open **Templates** to save
 
 Placeholders in the header and footer: `{{logo_url}}`, `{{brand_name}}`, `{{company_name}}`, `{{website_url}}`, `{{website_label}}`, and `{{unsubscribe_block}}`. Keep `{{unsubscribe_block}}` in the footer. Saving the header and footer needs `system-settings.update`. Images in the builder must be uploaded to Central public storage, the same disk used for branding logos. Double-click an image, upload a JPG, PNG, WEBP, or GIF up to 2 MB, and the selected image updates on the canvas. Reopening a saved template or campaign keeps that hosted image. When the campaign is sent, EloSync embeds that stored image in the message, so the recipient does not have to download it from this server. Email log preview and resend keep that embedded image. An image URL that is not stored here stays a remote link. The builder warns when a design approaches Gmail's clip size.
 
+## Import a design from a ZIP
+
+Templates, campaign emails, the header, and the footer each have **Copy all placeholders** and **Upload ZIP** above the builder.
+
+1. Choose **Copy all placeholders**. The copied text lists the placeholders for that email part and the rules below, so you can paste it into any AI tool.
+2. Choose **Upload ZIP** and select the file. The header and footer are uploaded separately.
+3. Check the preview and any warnings, then save. Uploading replaces the design in the form, but nothing is saved until you save.
+
+The same ZIP rules apply everywhere:
+
+```text
+any-name.zip
+├── any-name.html     exactly one HTML file, with any name
+└── images/           optional JPG, PNG, WEBP, or GIF images
+```
+
+- The ZIP can be up to 10 MB with up to 100 files. The HTML can be up to 500 KB and each image up to 2 MB. Other file types, including SVG, are rejected.
+- Use images as `<img src="images/file-name.png">`. An image that is missing from the ZIP stops the import.
+- Put CSS in a `<style>` tag or in style attributes. It is converted to inline CSS. Media queries, CSS background images, web fonts, linked stylesheets, and scripts are removed.
+- Build the layout with tables. EloSync places the design inside an outer table, but it does not rebuild flex, grid, or floated layouts as tables. It shows a warning instead.
+- A footer must contain `{{unsubscribe_block}}`. An email body needs some text, not only images.
+
+Images are saved on the same public storage as builder images. An unchanged image is reused. A changed image is saved as a new file even when its name is the same, so emails and campaigns that already use the old image keep it.
+
+An imported design opens as a preview with its HTML, not in the drag-and-drop builder. Use **Replace ZIP** to upload a new version, or **Start over in builder** to return to an empty builder.
+
 ## Create and send
 
 1. Open **Platform → Client Outreach**. Use **Templates** to create, edit, duplicate, or delete reusable emails. Use **Header & footer** when you want to change the shared email HTML.
