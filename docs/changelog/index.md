@@ -1,3 +1,10 @@
+## Client Outreach ZIP import (2027-01-02)
+
+- **EloSync-Backend:** `POST /client-campaigns/import-zip` turns a ZIP with one HTML file and images into sanitized HTML with inline CSS for an email body, header, or footer. Images are stored on the branding/public disk by content hash, so unchanged images are reused and changed images never replace one that an earlier email uses. Saving an imported header or footer clears the previous builder design. ZIP uploads have their own rate limit, so they do not use up test sends. No migration or new dependency. Pest: `EmailZipImportTest`.
+- **EloSync-Backend (security):** Updated `livewire/livewire`, `masterminds/html5`, `egulias/email-validator`, `league/commonmark`, `nette/utils`, and `spomky-labs/cbor-php` to patched versions. Run `composer install` on deploy.
+- **EloSync-Frontend:** Templates, campaigns, header, and footer have **Copy all placeholders** and **Upload ZIP**. Imported designs open as a preview with editable HTML instead of the drag-and-drop builder. Playwright: `client-campaigns.zip-import.spec.ts`.
+- **EloSync-Docs:** Client Outreach, Central API, Playwright, [production readiness](/deployment/client-outreach-zip-import-production-readiness), and this changelog.
+
 ## Client Outreach public image storage (2026-12-27)
 
 - **EloSync-Backend:** `POST /client-campaigns/assets` stores campaign images on the branding/public disk, so the returned URL is publicly readable like a logo. `storage:migrate-to-s3` leaves `central/outreach/` on the public disk. Sent mail still embeds that public image when other uploads stay on S3. Pest: `EmailCampaignBuilderTest`, `MigrateStorageToS3CommandTest`.
